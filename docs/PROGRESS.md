@@ -36,8 +36,22 @@
 - **Contract v2 fix deployed:** after a recovery cancel, recovery is locked for 7 days (`recoveryLockedUntil`) to prevent EVM-only grief-loop re-arming. Re-deployed and re-verified.
 - v2: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7` (SBT `0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE`), deploy tx `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`, Sourcify exact match. Full v2 smoke txs recorded.
 
+### Cycle 2 — 2026-12-31
+- Added MIT LICENSE, CI workflow (Foundry + app tests/build), Pages deploy workflow.
+- Polished frontend (premium dark UI, hero 2-factor story, PQ Saver Passport, live proof strip, mobile).
+- Added demo shotlist/submission copy, onchain status/precompile scripts.
+- Created public repo https://github.com/tejas0111/pq-vault-xlayer and pushed `feat/pq-vault`.
+- GitHub Pages workflow triggered (build+deploy in progress at time of log).
+- Fixed judge-flagged issues: submission copy errors, input-parse crash, SBT label, rotation UI surfaced in packet.
+
+### Remaining blockers (external/manual)
+- Real external users/onchain activity needs outreach/posts from user's X/Telegram accounts.
+- Premium 60-90s narrated demo video needs screen capture + voice/render + upload.
+- Final Google Form submission is manual.
+- Pages URL needs workflow completion: https://tejas0111.github.io/pq-vault-xlayer/
+
 ### Next target
-- Get real external users (small deposits/check-ins) via X Layer/PQ20/Telegram outreach; record evidence.
-- Record demo video and deploy frontend publicly.
-- Improve commercialization copy honestly (security vault beta, not yield product).
-- Re-run judges after improvements.
+- Confirm Pages/CI green.
+- Record demo video using `docs/DEMO_VIDEO_SHOTLIST.md`.
+- Drive real user txs (small deposits/check-ins) and record addresses/txs.
+- Re-run 3 fresh brutal judges, fix lowest scores, repeat.
