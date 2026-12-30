@@ -60,7 +60,12 @@ cast call $VAULT "quoteFee(uint256)(uint256)" 1000000000000000000 --rpc-url $RPC
 - `docs/DEMO_VIDEO_SHOTLIST.md` — 60-90s narrated shotlist for final premium recording.
 
 ## Live site
-- Netlify preview: https://pq-vault-xlayer-2026.netlify.app (HTTP 200 verified)
+- Netlify preview: https://tejas0111.github.io/pq-vault-xlayer/ (HTTP 200 verified)
 - Mobile screenshot: `docs/screenshots/live-mobile.png`
 - Desktop screenshot: `docs/screenshots/live-desktop.png`
 - GitHub Pages workflow queued; gh-pages configured. Public Pages URL may lag behind Actions queue.
+
+## Live site (verified)
+- GitHub Pages: https://tejas0111.github.io/pq-vault-xlayer/ (HTTP 200; assets 200; CI+Pages green on latest push)
+- Mobile screenshot: `docs/screenshots/pages-mobile.png`
+- Local mobile/desktop screenshots: `docs/screenshots/vault-mobile.png`, `docs/screenshots/live-desktop.png`

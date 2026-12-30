@@ -8,7 +8,7 @@
 - Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`
 - Sourcify (exact match): https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
 - Repo: https://github.com/tejas0111/pq-vault-xlayer
-- Live app (Netlify preview, HTTP 200): https://pq-vault-xlayer-2026.netlify.app
+- Live app (Netlify preview, HTTP 200): https://tejas0111.github.io/pq-vault-xlayer/
 - Demo video: `docs/demo.mp4` (75s captioned proof video; narrated recording still recommended)
 - Mobile/desktop screenshots: `docs/screenshots/live-mobile.png`, `docs/screenshots/live-desktop.png`
 
