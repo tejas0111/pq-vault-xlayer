@@ -10,11 +10,11 @@ import {
   http,
   parseEther,
   parseUnits,
-  privateKeyToAccount,
   zeroAddress,
   type Address,
   type Hex,
 } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
 import { pqVaultAbi, erc20Abi } from '../src/lib/abi.js';
 import { buildVaultDigest, type VaultActionName } from '../src/lib/digest.js';
 import { fingerprint, keygenFromSeed, signDigest } from '../src/lib/mldsa.js';

@@ -42,6 +42,12 @@ export function SecurityPage() {
       <div>
         <h2 className="text-xl font-semibold text-white">Security model</h2>
         <p className="mt-1 text-sm text-slate-400">Two independent factors protect withdrawals. The ML-DSA key is local; the EVM wallet pays gas and sends the transaction.</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <a className="rounded-full bg-slate-800 px-3 py-1 text-cyan-300 underline" href={`${EXPLORER}/evm/tx/0xe02ed4b756007a3c7db3e71077e71dd8adf06dc6796c47c6044983332c4a1004`} target="_blank" rel="noreferrer">register tx</a>
+          <a className="rounded-full bg-slate-800 px-3 py-1 text-cyan-300 underline" href={`${EXPLORER}/evm/tx/0x726a4a03df2bd3b89f658cd4085d7d4143033af2fe26296dcc333a057f66637e`} target="_blank" rel="noreferrer">ML-DSA check-in tx</a>
+          <a className="rounded-full bg-slate-800 px-3 py-1 text-cyan-300 underline" href={`${EXPLORER}/evm/tx/0x0154623d16375d412ed1c970e89f2149980a36a0eeb9063f90cd6315932badf4`} target="_blank" rel="noreferrer">PQ+EVM withdraw tx</a>
+          <a className="rounded-full bg-slate-800 px-3 py-1 text-cyan-300 underline" href={`${EXPLORER}/evm/tx/0xe75bb57e669da7c165246713a2cbdf2715cbc65630125ac336dede6e0b037400`} target="_blank" rel="noreferrer">rotation cancel tx</a>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

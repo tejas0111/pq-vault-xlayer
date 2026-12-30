@@ -18,7 +18,7 @@ export const publicClient = createPublicClient({
 });
 
 export const VAULT_ADDRESS = (import.meta.env.VITE_VAULT_ADDRESS ??
-  '0x0000000000000000000000000000000000000000') as Address;
+  '0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A') as Address;
 
 export const USDT_ADDRESS = '0x1E4a5963aBFD975d8c9021ce480b42188849D41d' as const;
 export const EXPLORER = 'https://www.okx.com/web3/explorer/xlayer';

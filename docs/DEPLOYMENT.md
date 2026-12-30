@@ -51,3 +51,12 @@ Then `cd app && pnpm dev`.
 - Estimated gas: ~2,450,552
 - Estimated cost: ~0.000098 OKB at ~0.04 gwei
 - Simulation completed successfully.
+
+
+## Deployed
+
+- PQVault: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- PQVaultSBT: `0x00ADC9eC92c265a98D8013066fA1aA7120923841`
+- Deploy tx: `0x9f5a965520562112c3014556714003f036c07417d8beed9c82bb1c1f373bcd5d`
+- Sourcify: https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A
+- Deployer/fee recipient: `0x2e421d2f1CFffEcD0C13bfF645778ED04DEC41eC`

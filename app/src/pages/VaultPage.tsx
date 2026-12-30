@@ -236,6 +236,14 @@ export function VaultPage() {
       <KeyPanel />
 
       <div className="space-y-5">
+        <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 text-sm text-slate-200">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-300">Live on X Layer mainnet</span>
+            <a className="text-xs text-cyan-300 underline" href={`${EXPLORER}/evm/address/${VAULT_ADDRESS}`} target="_blank" rel="noreferrer">Vault contract</a>
+            <a className="text-xs text-cyan-300 underline" href="https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A" target="_blank" rel="noreferrer">Sourcify verified</a>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">ML-DSA-65 precompile <code className="text-slate-300">0x786C617965720000000000000000000000000100</code> · 0.25% fee · 20 OKB / 20,000 USDT caps · SBT + daily PQ check-in</p>
+        </div>
         {!wallet.address && <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-sm text-slate-400">Connect OKX Wallet or MetaMask to open your vault.</div>}
         {wallet.address && wallet.chainId !== 196 && (
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-200">

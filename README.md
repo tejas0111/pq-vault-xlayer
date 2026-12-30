@@ -20,13 +20,30 @@ X Layer has live ML-DSA-65 verification, but official PQ smart accounts have no 
 
 | Item | Address |
 |---|---|
-| PQVault | `<fill after deploy>` |
-| PQVaultSBT | deployed by PQVault constructor; read `vault.sbt()` |
+| PQVault | `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A` |
+| PQVaultSBT | `0x00ADC9eC92c265a98D8013066fA1aA7120923841` |
 | USDT | `0x1E4a5963aBFD975d8c9021ce480b42188849D41d` |
 | ML-DSA-65 precompile | `0x786C617965720000000000000000000000000100` |
 | Chain ID | `196` |
 | RPC | `https://rpc.xlayer.tech` (fallback `https://xlayerrpc.okx.com`) |
 | Explorer | `https://www.okx.com/web3/explorer/xlayer` |
+
+## Live mainnet proof
+
+- Deploy tx: `0x9f5a965520562112c3014556714003f036c07417d8beed9c82bb1c1f373bcd5d`
+- PQVault: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- PQVaultSBT: `0x00ADC9eC92c265a98D8013066fA1aA7120923841`
+- Sourcify: https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A
+
+Smoke transactions (real mainnet):
+- register: `0xe02ed4b756007a3c7db3e71077e71dd8adf06dc6796c47c6044983332c4a1004`
+- depositOKB: `0x9c8b814d932d5212e50256e114744c28293654a82db60a1d22e6706f905544f6`
+- checkIn (ML-DSA): `0x726a4a03df2bd3b89f658cd4085d7d4143033af2fe26296dcc333a057f66637e`
+- withdrawOKB (ML-DSA + EVM): `0x0154623d16375d412ed1c970e89f2149980a36a0eeb9063f90cd6315932badf4`
+- initiateRotation: `0x65447514a1a2cff9ddb4a73cdcf5cbdb12f1948279e1f6d81293c00851c33abe`
+- cancelPending: `0xe75bb57e669da7c165246713a2cbdf2715cbc65630125ac336dede6e0b037400`
+- initiateRecovery: `0x0574a7911d34b8c32b0f468f464b7c277cca65c74abece1d27d83f141dbf4024`
+- cancelPending recovery: `0xa194cf5c9312f7d4394af4f73a698d86c8d22512fb542a1bab616487d7e30aee`
 
 ## Verify
 

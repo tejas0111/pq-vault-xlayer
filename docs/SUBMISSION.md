@@ -20,11 +20,11 @@ X Layer savers holding OKB/USDT, PQ-native traders who want to lock profits behi
 - PQ Saver SBT + daily ML-DSA check-in for repeat onchain activity.
 
 ## Mainnet
-- PQVault: `<fill after deploy>`
-- PQVaultSBT: `<fill after deploy>`
-- Deploy tx: `<fill after deploy>`
-- Sample txs: `<fill after smoke tests>`
-- Sourcify: `<fill after verify>`
+- PQVault: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- PQVaultSBT: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- Deploy tx: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- Sample txs: `https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- Sourcify: `https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
 
 ## Verification
 - Repo: `<repo URL>`
