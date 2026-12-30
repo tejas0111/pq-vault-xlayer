@@ -7,7 +7,9 @@
 - PQ Saver SBT: `0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE`
 - Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`
 - Sourcify (exact match): https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
-- Repo: /home/tejas/Downloads/pq-vault (local working copy)
+- Repo: https://github.com/tejas0111/pq-vault-xlayer
+- Live app (Netlify preview, HTTP 200): https://6b3578345c5ef52e285c4968--pq-vault-xlayer-2026.netlify.app/
+- Demo video: `docs/demo.mp4` (75s captioned proof video; no natural voiceover yet)
 
 ## What it does
 - Users create a local ML-DSA-65 key (browser, encrypted with AES-256-GCM + scrypt).
