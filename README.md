@@ -1,8 +1,38 @@
 # PQ Vault
 
+![CI](https://github.com/tejas0111/pq-vault-xlayer/actions/workflows/ci.yml/badge.svg)
+
 A capped OKB/USDT savings vault on X Layer mainnet where **withdrawals require both the bound EVM wallet and a valid ML-DSA-65 signature**, with time-delayed PQ-key rotation/recovery.
 
 **One-line pitch:** A stolen EVM key alone cannot drain your savings.
+
+## Fresh clone quickstart
+
+Prerequisites: git, [Foundry](https://book.getfoundry.sh/) (`forge`), Node 24, and pnpm 11. `forge-std` is a git submodule, so initialize it after cloning. CI (`.github/workflows/ci.yml`) runs the same Foundry and app checks on push and pull requests.
+
+```bash
+git clone https://github.com/tejas0111/pq-vault-xlayer.git
+cd pq-vault-xlayer
+git submodule update --init --recursive
+
+# Contracts: expect 12 passed
+forge test -vvv
+
+# App tests + build: expect 4 passed, then a Vite build
+cd app
+pnpm install --frozen-lockfile
+printf 'VITE_VAULT_ADDRESS=0xD433724AA55800bAF2cbfB61790db84a79e0E2E7\n' > .env
+pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts
+pnpm build
+
+# Optional read-only check of the live ML-DSA-65 precompile (no funds spent)
+pnpm exec tsx scripts/verify-precompile.ts
+
+# Run locally
+pnpm dev
+```
+
+`app/.env` is gitignored and the frontend only needs the public `VITE_VAULT_ADDRESS`; never put a private key or seed phrase in it. The pre-filled address is the live X Layer mainnet vault listed below. Open the dev URL and connect OKX Wallet or MetaMask on X Layer mainnet (chain 196).
 
 ## Architecture
 
@@ -124,3 +154,7 @@ cd app && VAULT=0xD433724AA55800bAF2cbfB61790db84a79e0E2E7 pnpm exec tsx scripts
 - `script/Deploy.s.sol` — deployment script.
 - `app/` — Vite + React frontend.
 - `docs/` — spec, plan, verification, demo script, submission pack.
+
+## License
+
+MIT License. Copyright (c) 2026 PQ Vault contributors. See [LICENSE](LICENSE).

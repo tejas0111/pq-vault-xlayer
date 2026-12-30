@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { hexToBytes, zeroAddress, type Hex } from 'viem';
+import { Check, ExternalLink, Hourglass, KeyRound, RefreshCw, Undo2 } from 'lucide-react';
 import { useKeyring } from '../keyring/KeyringProvider.js';
 import { useEvmWallet } from '../wallet/EvmWalletProvider.js';
 import { EXPLORER, VAULT_ADDRESS, publicClient } from '../config.js';
@@ -123,15 +124,28 @@ export function RotationPage() {
   }
 
   if (!vaultReady) {
-    return <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-amber-200">Set <code>VITE_VAULT_ADDRESS</code> after deployment.</div>;
+    return (
+      <div className="rounded-2xl border border-warn/30 bg-warn/[0.06] p-5 text-sm text-warn">
+        Set <code className="code-inline">VITE_VAULT_ADDRESS</code> after deployment.
+      </div>
+    );
   }
 
   if (!wallet.address) {
-    return <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-sm text-slate-400">Connect your EVM wallet to manage rotation.</div>;
+    return (
+      <div className="card text-sm leading-relaxed text-mute">
+        Connect your EVM wallet to manage rotation. Rotation lives in the header — connect OKX Wallet or MetaMask, then come
+        back here.
+      </div>
+    );
   }
 
   if (wallet.chainId !== 196) {
-    return <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 text-sm text-amber-200">Switch to X Layer mainnet (chain 196).</div>;
+    return (
+      <div className="rounded-2xl border border-warn/30 bg-warn/[0.06] p-5 text-sm text-warn">
+        Switch to X Layer mainnet (chain 196).
+      </div>
+    );
   }
 
   const pending = !!account && account.pendingKeyHash !== ZERO;
@@ -140,104 +154,176 @@ export function RotationPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold text-white">Key rotation & recovery</h2>
-        <p className="mt-1 text-sm text-slate-400">
-          Normal rotation needs your EVM wallet + current PQ key and waits 48h. Recovery needs only your EVM wallet and waits 7 days; your current PQ key can cancel either one before finalization.
+      <header className="max-w-3xl">
+        <p className="eyebrow">Key lifecycle</p>
+        <h2 className="mt-2 text-[clamp(1.8rem,4.2vw,2.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-bone">
+          Key rotation <span className="font-serif font-normal italic text-signal">&amp; recovery</span>
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-mute sm:text-[15px]">
+          Normal rotation needs your EVM wallet + current PQ key and waits 48h. Recovery needs only your EVM wallet and waits
+          7 days; your current PQ key can cancel either one before finalization.
         </p>
-      </div>
+      </header>
 
       {pending && account && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-medium text-amber-200">{kind} pending</p>
-              <p className="mt-1 break-all font-mono text-xs text-slate-300">new key {account.pendingKeyHash}</p>
-              <p className="mt-1 text-sm text-amber-100">Finalize in: {formatRemaining(remaining)}</p>
+        <section className="rounded-2xl border border-warn/35 bg-warn/[0.06] p-5 sm:p-6" aria-label="Pending key change">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <Hourglass size={15} className="text-warn" aria-hidden="true" />
+                <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-warn">{kind} pending</p>
+              </div>
+              <p className="mt-3 font-mono text-[clamp(1.35rem,4vw,1.9rem)] font-semibold leading-none tracking-[-0.03em] text-bone">
+                Finalize in: <span className="text-warn">{formatRemaining(remaining)}</span>
+              </p>
+              <p className="mt-3 break-all font-mono text-[11px] text-mute">new key {account.pendingKeyHash}</p>
+              <p className="mt-3 max-w-2xl text-xs leading-relaxed text-bone-dim">
+                Cancellation is permissionless when signed by the current PQ key. After finalization, lock and import the new
+                key backup.
+              </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row xl:flex-col 2xl:flex-row">
               <button
+                type="button"
                 disabled={busy || !signer}
                 onClick={() => void run('Pending rotation cancelled', () => cancelPending(signer!, wallet.address!))}
-                className="rounded-xl border border-slate-600 px-4 py-2 text-sm text-slate-100 disabled:opacity-40"
+                className="btn btn-ghost"
               >
-                Cancel with current PQ key
+                <Undo2 size={15} aria-hidden="true" /> Cancel with current PQ key
               </button>
               <button
+                type="button"
                 disabled={busy || !tx || remaining > 0n}
                 onClick={() => void run('Rotation finalized', () => finalizePending(tx!, wallet.address!))}
-                className="rounded-xl bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40"
+                className="btn btn-warn"
               >
-                Finalize
+                <Check size={15} aria-hidden="true" /> Finalize
               </button>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
-            Cancellation is permissionless when signed by the current PQ key. After finalization, lock and import the new key backup.
-          </p>
-        </div>
+        </section>
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
-          <h3 className="font-medium text-white">1. Create the new PQ key</h3>
-          <p className="mt-1 text-xs text-slate-400">The new key is generated locally and downloaded as an encrypted backup. It is not active until you finalize.</p>
+        <section className="card" aria-labelledby="rotation-step-1">
+          <div className="flex items-center gap-2.5">
+            <span className="step-num" aria-hidden="true">
+              01
+            </span>
+            <h3 id="rotation-step-1" className="text-base font-semibold tracking-[-0.015em] text-bone">
+              Create the new PQ key
+            </h3>
+          </div>
+          <p className="mt-2.5 text-xs leading-relaxed text-mute">
+            The new key is generated locally and downloaded as an encrypted backup. It is not active until you finalize.
+          </p>
+          <label htmlFor="new-key-pass" className="mono-label mt-4">
+            New key backup passphrase · 10+ characters
+          </label>
           <input
+            id="new-key-pass"
             value={newPass}
             onChange={(e) => setNewPass(e.target.value)}
             type="password"
             placeholder="New key backup passphrase (10+ chars)"
-            className="mt-3 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-400"
+            autoComplete="new-password"
+            className="field mt-1.5"
           />
-          <button disabled={busy || newPass.length < 10} onClick={() => void generateNewKey()} className="mt-3 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">
-            Generate + download new key backup
+          <button
+            type="button"
+            disabled={busy || newPass.length < 10}
+            onClick={() => void generateNewKey()}
+            className="btn btn-signal mt-3 w-full sm:w-auto"
+          >
+            <KeyRound size={15} aria-hidden="true" /> Generate + download new key backup
           </button>
           {newPublicKey && (
-            <div className="mt-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs text-emerald-200">
-              <p>New public key ready:</p>
-              <p className="mt-1 break-all font-mono">{newPublicKey}</p>
-              <p className="mt-2 text-amber-300">Keep the downloaded backup file and passphrase safe. If you lose both, the new key cannot be recovered.</p>
+            <div className="mt-4 rounded-xl border border-ok/25 bg-ok/[0.06] p-3.5 text-xs text-ok">
+              <p className="font-medium">New public key ready:</p>
+              <p className="mt-1.5 break-all font-mono text-[11px] leading-relaxed text-bone-dim">{newPublicKey}</p>
+              <p className="mt-2.5 leading-relaxed text-warn">
+                Keep the downloaded backup file and passphrase safe. If you lose both, the new key cannot be recovered.
+              </p>
             </div>
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
-          <h3 className="font-medium text-white">2. Initiate</h3>
-          <div className="mt-3 space-y-4">
-            <div>
+        <section className="card" aria-labelledby="rotation-step-2">
+          <div className="flex items-center gap-2.5">
+            <span className="step-num" aria-hidden="true">
+              02
+            </span>
+            <h3 id="rotation-step-2" className="text-base font-semibold tracking-[-0.015em] text-bone">
+              Initiate
+            </h3>
+          </div>
+          <div className="mt-4 space-y-3">
+            <div className="rounded-xl border border-line bg-ink-950/50 p-3.5">
               <button
+                type="button"
                 disabled={busy || !signer || !newPublicKey || pending}
                 onClick={() => void run('Normal rotation initiated', () => initiateRotation(signer!, hexToBytes(newPublicKey!)))}
-                className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40"
+                className="btn btn-bone w-full sm:w-auto"
               >
-                Initiate normal rotation (EVM + current PQ key)
+                <RefreshCw size={15} aria-hidden="true" /> Initiate normal rotation (EVM + current PQ key)
               </button>
-              <p className="mt-1 text-xs text-slate-500">48-hour delay. Current PQ key can cancel before finalization.</p>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-mute">
+                48-hour delay. Current PQ key can cancel before finalization.
+              </p>
             </div>
-            <div className="rounded-xl border border-slate-800 p-3">
+            <div className="rounded-xl border border-warn/25 bg-warn/[0.04] p-3.5">
               <button
+                type="button"
                 disabled={busy || !tx || !newPublicKey || pending}
                 onClick={() => void run('Recovery initiated', () => initiateRecovery(tx!, hexToBytes(newPublicKey!)))}
-                className="rounded-xl border border-amber-500/40 px-4 py-2 text-sm font-semibold text-amber-200 disabled:opacity-40"
+                className="btn btn-ghost-warn w-full sm:w-auto"
               >
                 Initiate recovery (EVM wallet only)
               </button>
-              <p className="mt-1 text-xs text-slate-500">7-day delay. Use if the current PQ key is lost. A stolen EVM key can initiate this, but the current PQ key can cancel permissionlessly before finalization.</p>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-mute">
+                7-day delay. Use if the current PQ key is lost. A stolen EVM key can initiate this, but the current PQ key can
+                cancel permissionlessly before finalization.
+              </p>
             </div>
           </div>
         </section>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-xs text-slate-400">
-        <p className="font-medium text-slate-200">Current key</p>
-        <p className="mt-1 break-all font-mono">{account?.pqKeyHash ?? '—'}</p>
-        <p className="mt-2">Nonce {account?.pqNonce.toString() ?? '—'} · last check-in day {account?.lastCheckInDay.toString() ?? '—'} · streak {account?.streak.toString() ?? '—'}</p>
+      <section className="rounded-2xl border border-line bg-ink-900/50 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
+            <p className="mono-label">Current key</p>
+            <p className="mt-2 break-all font-mono text-[11.5px] leading-relaxed text-bone-dim">{account?.pqKeyHash ?? '—'}</p>
+          </div>
+          <dl className="flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <dt className="mono-label">Nonce</dt>
+              <dd className="mt-1 font-mono text-sm text-bone">{account?.pqNonce.toString() ?? '—'}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Last check-in day</dt>
+              <dd className="mt-1 font-mono text-sm text-bone">{account?.lastCheckInDay.toString() ?? '—'}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Streak</dt>
+              <dd className="mt-1 font-mono text-sm text-bone">{account?.streak.toString() ?? '—'}</dd>
+            </div>
+          </dl>
+        </div>
         {lastTx && (
-          <p className="mt-2 text-emerald-300">
-            Last tx: <a className="underline" href={`${EXPLORER}/evm/tx/${lastTx}`} target="_blank" rel="noreferrer">{lastTx.slice(0, 12)}…</a>
+          <p className="mt-4 border-t border-line pt-3 text-xs text-ok">
+            Last tx:{' '}
+            <a
+              className="inline-flex items-center gap-1 font-mono underline decoration-ok/40 underline-offset-4 hover:decoration-ok"
+              href={`${EXPLORER}/evm/tx/${lastTx}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {lastTx.slice(0, 12)}… <ExternalLink size={11} aria-hidden="true" />
+            </a>
           </p>
         )}
-      </div>
+      </section>
     </div>
   );
 }
