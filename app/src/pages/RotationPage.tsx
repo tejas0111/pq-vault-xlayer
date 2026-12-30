@@ -11,6 +11,7 @@ import {
   initiateRecovery,
   initiateRotation,
   readAccount,
+  readRecoveryLockedUntil,
   type VaultAccount,
   type VaultSigner,
   type VaultTx,
@@ -44,6 +45,7 @@ export function RotationPage() {
   const wallet = useEvmWallet();
   const keyring = useKeyring();
   const [account, setAccount] = useState<VaultAccount | null>(null);
+  const [lockedUntil, setLockedUntil] = useState<bigint>(0n);
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
   const [newPass, setNewPass] = useState('');
   const [newPublicKey, setNewPublicKey] = useState<Hex | null>(null);
@@ -55,7 +57,12 @@ export function RotationPage() {
   const refresh = useCallback(async () => {
     if (!wallet.address || !vaultReady) return;
     try {
-      setAccount(await readAccount(publicClient, VAULT_ADDRESS, wallet.address));
+      const [a, lock] = await Promise.all([
+        readAccount(publicClient, VAULT_ADDRESS, wallet.address),
+        readRecoveryLockedUntil(publicClient, VAULT_ADDRESS, wallet.address),
+      ]);
+      setAccount(a);
+      setLockedUntil(lock);
     } catch (e) {
       console.error(e);
     }
@@ -274,7 +281,7 @@ export function RotationPage() {
             <div className="rounded-xl border border-warn/25 bg-warn/[0.04] p-3.5">
               <button
                 type="button"
-                disabled={busy || !tx || !newPublicKey || pending}
+                disabled={busy || !tx || !newPublicKey || pending || lockedUntil > BigInt(now)}
                 onClick={() => void run('Recovery initiated', () => initiateRecovery(tx!, hexToBytes(newPublicKey!)))}
                 className="btn btn-ghost-warn w-full sm:w-auto"
               >
@@ -307,6 +314,10 @@ export function RotationPage() {
             <div>
               <dt className="mono-label">Streak</dt>
               <dd className="mt-1 font-mono text-sm text-bone">{account?.streak.toString() ?? '—'}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Recovery lockout</dt>
+              <dd className="mt-1 font-mono text-sm text-bone">{lockedUntil > 0n ? (lockedUntil > BigInt(now) ? 'active until ' + new Date(Number(lockedUntil) * 1000).toUTCString() : 'expired') : 'none'}</dd>
             </div>
           </dl>
         </div>

@@ -9,19 +9,19 @@ import { decodeOutput, encodeVerifyInput, ML_DSA_PRECOMPILE, signDigest, verifyD
 const PROOF_TXS = [
   {
     label: 'register tx',
-    href: `${EXPLORER}/evm/tx/0xe02ed4b756007a3c7db3e71077e71dd8adf06dc6796c47c6044983332c4a1004`,
+    href: `${EXPLORER}/evm/tx/0xcda38e2ddc2c0d06ada10dce7d0ac3ef6fe86c8d229b3e11b74de962431af421`,
   },
   {
     label: 'ML-DSA check-in tx',
-    href: `${EXPLORER}/evm/tx/0x726a4a03df2bd3b89f658cd4085d7d4143033af2fe26296dcc333a057f66637e`,
+    href: `${EXPLORER}/evm/tx/0xb37b8af2119554157e50a21cf63b2aea2ba419fa0cd355f719a40e6a01dcbf6c`,
   },
   {
     label: 'PQ+EVM withdraw tx',
-    href: `${EXPLORER}/evm/tx/0x0154623d16375d412ed1c970e89f2149980a36a0eeb9063f90cd6315932badf4`,
+    href: `${EXPLORER}/evm/tx/0x4bef2f9690e9b6ce408689494bb48e568e2e62be8d33cf76ade3c2c11162ff44`,
   },
   {
     label: 'rotation cancel tx',
-    href: `${EXPLORER}/evm/tx/0xe75bb57e669da7c165246713a2cbdf2715cbc65630125ac336dede6e0b037400`,
+    href: `${EXPLORER}/evm/tx/0x949661a6b964e28257e732af166dc4365f5f7011935531b40fa451fb8a1e3cd8`,
   },
 ] as const;
 

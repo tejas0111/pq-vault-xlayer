@@ -114,6 +114,15 @@ export async function readVaultMeta(publicClient: PublicClient, vault: Address):
   };
 }
 
+export async function readRecoveryLockedUntil(publicClient: PublicClient, vault: Address, account: Address): Promise<bigint> {
+  return publicClient.readContract({
+    address: vault,
+    abi: pqVaultAbi,
+    functionName: 'recoveryLockedUntil',
+    args: [account],
+  }) as Promise<bigint>;
+}
+
 export async function readSbtBalance(publicClient: PublicClient, vault: Address, account: Address): Promise<bigint> {
   const sbt = (await publicClient.readContract({
     address: vault,
@@ -136,7 +145,10 @@ async function submit(signer: VaultTx, data: Hex, value = 0n): Promise<Hex> {
     value,
     chain: signer.walletClient.chain,
   });
-  await signer.publicClient.waitForTransactionReceipt({ hash });
+  const receipt = await signer.publicClient.waitForTransactionReceipt({ hash });
+  if (receipt.status !== 'success') {
+    throw new Error(`Transaction reverted: ${hash}`);
+  }
   return hash;
 }
 
@@ -207,7 +219,8 @@ export async function depositUSDT(signer: VaultSigner, amount: bigint): Promise<
     data: encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args: [signer.vault, amount] }),
     chain: signer.walletClient.chain,
   });
-  await signer.publicClient.waitForTransactionReceipt({ hash: approveHash });
+  const approveReceipt = await signer.publicClient.waitForTransactionReceipt({ hash: approveHash });
+  if (approveReceipt.status !== 'success') throw new Error(`Approve transaction reverted: ${approveHash}`);
   return submit(signer, encodeFunctionData({ abi: pqVaultAbi, functionName: 'depositUSDT', args: [amount] }));
 }
 

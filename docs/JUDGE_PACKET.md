@@ -9,7 +9,8 @@
 - Sourcify (exact match): https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
 - Repo: https://github.com/tejas0111/pq-vault-xlayer
 - Live app (Netlify preview, HTTP 200): https://6b3578345c5ef52e285c4968--pq-vault-xlayer-2026.netlify.app/
-- Demo video: `docs/demo.mp4` (75s captioned proof video; no natural voiceover yet)
+- Demo video: `docs/demo.mp4` (75s captioned proof video; narrated recording still recommended)
+- Mobile/desktop screenshots: `docs/screenshots/live-mobile.png`, `docs/screenshots/live-desktop.png`
 
 ## What it does
 - Users create a local ML-DSA-65 key (browser, encrypted with AES-256-GCM + scrypt).
@@ -54,4 +55,4 @@
 - 7-day recovery race: stolen EVM key can initiate recovery; current PQ key can cancel within window.
 - No yield; no admin/upgrade.
 - User traction is early; smoke txs are real but not broad user adoption.
-- No demo video yet.
+- Demo video: `docs/demo.mp4` (75s captioned proof video; narrated recording still recommended).

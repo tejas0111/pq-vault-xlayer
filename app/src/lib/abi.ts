@@ -24,6 +24,7 @@ export const pqVaultAbi = parseAbi([
   'function MAX_USDT_TVL() view returns (uint256)',
   'function ROTATION_DELAY() view returns (uint64)',
   'function RECOVERY_DELAY() view returns (uint64)',
+  'function recoveryLockedUntil(address) view returns (uint64)',
 ]);
 
 export const sbtAbi = parseAbi([

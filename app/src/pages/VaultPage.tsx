@@ -584,6 +584,7 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
   const payload = keyring.payload;
   const registered = !!payload && !!account && account.pqKeyHash.toLowerCase() === payload.fingerprint.toLowerCase();
   const hasOtherKey = !!payload && !!account && account.pqKeyHash !== ZERO && !registered;
+  const accountRegistered = !!account && account.pqKeyHash !== ZERO;
 
   async function run(label: string, fn: () => Promise<Hex>) {
     setBusy(true);
@@ -736,6 +737,19 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                     <p>This EVM account is bound to a different PQ key. Import the original key backup to use it.</p>
                   </div>
                 </div>
+              )}
+
+              {accountRegistered && account && !registered && (
+                <section className="card">
+                  <p className="eyebrow text-signal">Account (read-only)</p>
+                  <h2 className="mt-2 text-xl font-semibold tracking-[-0.025em] text-bone">Vault balances</h2>
+                  <p className="mt-2 text-sm text-mute">Unlock the registered PQ key to sign withdrawals/check-ins. Balances are readable onchain.</p>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl bg-slate-900/70 p-3"><p className="text-xs uppercase tracking-wide text-slate-500">OKB balance</p><p className="mt-1 text-lg font-semibold text-white">{fmtOkb(account.okbBalance)}</p></div>
+                    <div className="rounded-xl bg-slate-900/70 p-3"><p className="text-xs uppercase tracking-wide text-slate-500">USDT balance</p><p className="mt-1 text-lg font-semibold text-white">{fmtUsdt(account.usdtBalance)}</p></div>
+                  </div>
+                  <p className="mt-3 text-xs text-slate-500">Registered PQ key hash: <span className="font-mono text-slate-300">{account.pqKeyHash.slice(0,10)}…{account.pqKeyHash.slice(-8)}</span></p>
+                </section>
               )}
 
               {registered && account && (
