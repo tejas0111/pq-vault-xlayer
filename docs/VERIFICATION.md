@@ -54,3 +54,7 @@ cast call $VAULT "totalOkb()(uint256)" --rpc-url $RPC
 cast call $VAULT "totalUsdt()(uint256)" --rpc-url $RPC
 cast call $VAULT "quoteFee(uint256)(uint256)" 1000000000000000000 --rpc-url $RPC
 ```
+
+## Demo/video
+- `docs/demo.mp4` — 75s captioned proof video generated from real screenshots/tx evidence (no voiceover).
+- `docs/DEMO_VIDEO_SHOTLIST.md` — 60-90s narrated shotlist for final premium recording.
