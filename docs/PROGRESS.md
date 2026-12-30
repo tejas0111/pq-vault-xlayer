@@ -55,3 +55,21 @@
 - Record demo video using `docs/DEMO_VIDEO_SHOTLIST.md`.
 - Drive real user txs (small deposits/check-ins) and record addresses/txs.
 - Re-run 3 fresh brutal judges, fix lowest scores, repeat.
+
+### Cycle 3 — 2026-12-31 (cont.)
+- Fresh-clone verification passed: `/tmp/pq-vault-fresh` clone + `forge test` 12/12, app vitest 4/4, app build.
+- Local mobile/desktop screenshots captured from built app (`docs/screenshots/vault.png`, `docs/screenshots/vault-mobile.png`).
+- 75s captioned proof demo MP4 rendered (`docs/demo.mp4`, 930KB, 75s). No natural voiceover (no TTS tool available) — shotlist ready for narrated recording.
+- Pushed to https://github.com/tejas0111/pq-vault-xlayer; Pages configured (gh-pages branch) and workflow triggered, but Actions runs remain queued and public URL returns 404 at check time. Local built artifact verified.
+
+### Evidence
+- `gh run list --repo tejas0111/pq-vault-xlayer --limit 3` shows queued runs.
+- `curl -I https://tejas0111.github.io/pq-vault-xlayer/` => 404 (queued build).
+- `ffprobe docs/demo.mp4` => duration 75s.
+- Fresh clone tests: 12/12 forge, 4/4 vitest, build pass.
+
+### Blockers (external)
+- GitHub Actions queue delay prevents live Pages verification.
+- Natural voiceover needs TTS/recording tool or human recording.
+- Real external users need outreach from user accounts.
+- Final hackathon submission is manual.
