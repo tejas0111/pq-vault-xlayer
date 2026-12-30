@@ -58,3 +58,9 @@ cast call $VAULT "quoteFee(uint256)(uint256)" 1000000000000000000 --rpc-url $RPC
 ## Demo/video
 - `docs/demo.mp4` — 75s captioned proof video generated from real screenshots/tx evidence (no voiceover).
 - `docs/DEMO_VIDEO_SHOTLIST.md` — 60-90s narrated shotlist for final premium recording.
+
+## Live site
+- Netlify preview: https://6b3578345c5ef52e285c4968--pq-vault-xlayer-2026.netlify.app (HTTP 200 verified)
+- Mobile screenshot: `docs/screenshots/live-mobile.png`
+- Desktop screenshot: `docs/screenshots/live-desktop.png`
+- GitHub Pages workflow queued; gh-pages configured. Public Pages URL may lag behind Actions queue.
