@@ -62,14 +62,28 @@
 - 75s captioned proof demo MP4 rendered (`docs/demo.mp4`, 930KB, 75s). No natural voiceover (no TTS tool available) — shotlist ready for narrated recording.
 - Pushed to https://github.com/tejas0111/pq-vault-xlayer; Pages configured (gh-pages branch) and workflow triggered, but Actions runs remain queued and public URL returns 404 at check time. Local built artifact verified.
 
+### Cycle 2 judge scores (fresh, 3 subagents)
+- Sponsor engineer: 3/10 commercialization, 2/10 activity, 7/10 PQ, 6/10 completeness (18/40).
+- Veteran judge: 4/10 commercialization, 3/10 activity, 7/10 PQ, 6/10 completeness (20/40).
+- Skeptical user: 3/10 commercialization, 2/10 activity, 7/10 PQ, 6/10 completeness (18/40).
+
+### Fixes after judges
+- Receipt status checked before success toast (fixes reverted-tx-shows-success).
+- Read-only balance view when PQ key locked/missing.
+- Recovery lockout visible in UI; recovery initiation disabled while locked.
+- Stale proof tx links fixed in Security page.
+- Netlify prod live URL verified (HTTP 200): https://pq-vault-xlayer-2026.netlify.app/
+
 ### Evidence
 - `gh run list --repo tejas0111/pq-vault-xlayer --limit 3` shows queued runs.
+- `curl -I https://pq-vault-xlayer-2026.netlify.app/` => 200.
 - `curl -I https://tejas0111.github.io/pq-vault-xlayer/` => 404 (queued build).
 - `ffprobe docs/demo.mp4` => duration 75s.
 - Fresh clone tests: 12/12 forge, 4/4 vitest, build pass.
+- Mobile+desktop screenshots: `docs/screenshots/live-mobile.png`, `docs/screenshots/live-desktop.png`.
 
 ### Blockers (external)
-- GitHub Actions queue delay prevents live Pages verification.
-- Natural voiceover needs TTS/recording tool or human recording.
-- Real external users need outreach from user accounts.
+- GitHub Actions queue delay prevents live Pages verification (alternate path: Netlify prod live).
+- Natural voiceover needs TTS/recording tool or human recording (no TTS installed).
+- Real external users need outreach from user accounts (cannot fake).
 - Final hackathon submission is manual.
