@@ -77,6 +77,13 @@ X Layer has live ML-DSA-65 verification, but official PQ smart accounts have no 
 ## Live app
 
 - https://tejas0111.github.io/pq-vault-xlayer/
+- Netlify backup: https://pq-vault-xlayer-2026.netlify.app/
+
+## Demo
+
+- 84s narrated proof video: `docs/demo.mp4`
+- Shotlist: `docs/DEMO_VIDEO_SHOTLIST.md`
+- Mobile screenshot: `docs/screenshots/pages-mobile.png`
 
 ## Live mainnet proof
 
