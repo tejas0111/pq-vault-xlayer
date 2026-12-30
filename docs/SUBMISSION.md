@@ -36,7 +36,7 @@ X Layer savers holding OKB/USDT, PQ-native traders who want to lock profits behi
 - Repo: `https://github.com/tejas0111/pq-vault-xlayer`
 - Commands: `forge test -vvv`; `cd app && pnpm vitest run ... && pnpm build`
 - Live app: `https://tejas0111.github.io/pq-vault-xlayer/`
-- Demo video: `docs/demo.mp4 (75s captioned proof video; voiceover recording still recommended)`
+- Demo video: `docs/demo.mp4 (84s narrated proof video, AAC voiceover + real screenshots/tx evidence)`
 
 ## Honest notes
 Unaudited beta; hard caps; no yield; EVM key loss freezes funds in v1; both keys compromised loses funds; recovery has a 7-day race window. PQ Saver SBT/points have no monetary value. User/onchain targets are modest and real: 10–30 depositors, real mainnet txs, no fabricated metrics.

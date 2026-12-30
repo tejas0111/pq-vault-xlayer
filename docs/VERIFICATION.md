@@ -56,7 +56,7 @@ cast call $VAULT "quoteFee(uint256)(uint256)" 1000000000000000000 --rpc-url $RPC
 ```
 
 ## Demo/video
-- `docs/demo.mp4` — 75s captioned proof video generated from real screenshots/tx evidence (no voiceover).
+- `docs/demo.mp4` — 84s narrated proof video (AAC voiceover) with real screenshots and mainnet tx evidence.
 - `docs/DEMO_VIDEO_SHOTLIST.md` — 60-90s narrated shotlist for final premium recording.
 
 ## Live site
