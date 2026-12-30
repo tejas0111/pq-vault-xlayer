@@ -6,6 +6,8 @@
 - **Deadline:** 2027-01-06 23:59 UTC
 - **Working name:** PQ Vault
 
+> **Implementation update (2026-12-30):** After a harsh activity/commercial review, the shipped contract adds a small real activity layer while keeping the security core: caps raised to **20 OKB + 20,000 USDT**, a **PQ Saver SBT** minted on first deposit, and a **daily ML-DSA check-in** with onchain streak/points. The contract and repo code are the source of truth; see `docs/VERIFICATION.md` and `README.md`. Points/SBT have no monetary value.
+
 ## 1. One-line pitch
 
 **A capped OKB/USDT savings vault on X Layer where a withdrawal needs both your bound EVM wallet and a valid ML-DSA signature — plus time-delayed PQ-key rotation and recovery.**
