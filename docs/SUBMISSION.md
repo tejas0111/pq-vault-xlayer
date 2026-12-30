@@ -35,7 +35,7 @@ X Layer savers holding OKB/USDT, PQ-native traders who want to lock profits behi
 ## Verification
 - Repo: `https://github.com/tejas0111/pq-vault-xlayer`
 - Commands: `forge test -vvv`; `cd app && pnpm vitest run ... && pnpm build`
-- Live app: `https://6b3578345c5ef52e285c4968--pq-vault-xlayer-2026.netlify.app`
+- Live app: `https://pq-vault-xlayer-2026.netlify.app`
 - Demo video: `docs/demo.mp4 (75s captioned proof video; voiceover recording still recommended)`
 
 ## Honest notes

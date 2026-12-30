@@ -41,7 +41,7 @@
 - Polished frontend (premium dark UI, hero 2-factor story, PQ Saver Passport, live proof strip, mobile).
 - Added demo shotlist/submission copy, onchain status/precompile scripts.
 - Created public repo https://github.com/tejas0111/pq-vault-xlayer and pushed `feat/pq-vault`.
-- Netlify preview deployed and verified: https://6b3578345c5ef52e285c4968--pq-vault-xlayer-2026.netlify.app (HTTP 200; mobile+desktop screenshots captured). GitHub Pages/CI runs were queued; gh-pages configured.
+- Netlify preview deployed and verified: https://pq-vault-xlayer-2026.netlify.app (HTTP 200; mobile+desktop screenshots captured). GitHub Pages/CI runs were queued; gh-pages configured.
 - Fixed judge-flagged issues: submission copy errors, input-parse crash, SBT label, rotation UI surfaced in packet.
 
 ### Remaining blockers (external/manual)

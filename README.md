@@ -74,6 +74,10 @@ X Layer has live ML-DSA-65 verification, but official PQ smart accounts have no 
 | RPC | `https://rpc.xlayer.tech` (fallback `https://xlayerrpc.okx.com`) |
 | Explorer | `https://www.okx.com/web3/explorer/xlayer` |
 
+## Live app
+
+- https://pq-vault-xlayer-2026.netlify.app/
+
 ## Live mainnet proof
 
 - Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`
