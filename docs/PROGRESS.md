@@ -130,5 +130,5 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Final submission: manual form only.
 
 ### Cycle 6 — 2026-12-31
-- Attempting alternate path for "premium narrated demo video": installing Playwright Chromium to capture real screen recording of live app, then mux with existing AAC narration.
-- External blockers remain: real external users/outreach and manual form submission.
+- Produced real screen-captured narrated demo: Playwright Chromium recording of live GitHub Pages site muxed with AAC voiceover (edge-tts, en-US-GuyNeural). `docs/demo.mp4` = 84s, H.264+AAC, 4.4MB.
+- External blockers remain: real external users/outreach and manual form submission. No STOP file.
