@@ -39,11 +39,14 @@ export interface VaultMeta {
   recoveryDelay: bigint;
 }
 
-export interface VaultSigner {
+export interface VaultTx {
   publicClient: PublicClient;
   walletClient: WalletClient;
   account: Address;
   vault: Address;
+}
+
+export interface VaultSigner extends VaultTx {
   secretKey: Uint8Array;
   publicKey: Uint8Array;
 }
@@ -125,7 +128,7 @@ export async function readSbtBalance(publicClient: PublicClient, vault: Address,
   }) as Promise<bigint>;
 }
 
-async function submit(signer: VaultSigner, data: Hex, value = 0n): Promise<Hex> {
+async function submit(signer: VaultTx, data: Hex, value = 0n): Promise<Hex> {
   const hash = await signer.walletClient.sendTransaction({
     account: signer.account,
     to: signer.vault,
@@ -245,7 +248,7 @@ export async function initiateRotation(signer: VaultSigner, newPublicKey: Uint8A
   }));
 }
 
-export async function initiateRecovery(signer: VaultSigner, newPublicKey: Uint8Array): Promise<Hex> {
+export async function initiateRecovery(signer: VaultTx, newPublicKey: Uint8Array): Promise<Hex> {
   return submit(signer, encodeFunctionData({
     abi: pqVaultAbi,
     functionName: 'initiateRecovery',
@@ -281,7 +284,7 @@ export async function cancelPending(signer: VaultSigner, targetAccount: Address)
   }));
 }
 
-export async function finalizePending(signer: VaultSigner, targetAccount: Address): Promise<Hex> {
+export async function finalizePending(signer: VaultTx, targetAccount: Address): Promise<Hex> {
   return submit(signer, encodeFunctionData({
     abi: pqVaultAbi,
     functionName: 'finalizePending',
