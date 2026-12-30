@@ -4,6 +4,22 @@ A capped OKB/USDT savings vault on X Layer mainnet where **withdrawals require b
 
 **One-line pitch:** A stolen EVM key alone cannot drain your savings.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User browser] -->|create/import ML-DSA key| K[Local encrypted key vault]
+  U -->|connect wallet| W[OKX Wallet / MetaMask]
+  W -->|send tx + pay gas| C[PQVault contract]
+  K -->|sign action digest| S[ML-DSA-65 signature]
+  S --> W
+  C -->|pk||sig||digest| P[ML-DSA-65 precompile 0x786c...0100]
+  P -->|valid 1 / invalid 0| C
+  C -->|first deposit| B[PQ Saver SBT]
+  C -->|daily PQ check-in| PTS[Onchain streak / points]
+  C -->|withdraw net - 0.25% fee| U
+```
+
 ## Why this exists
 
 X Layer has live ML-DSA-65 verification, but official PQ smart accounts have no key-rotation selectors and there is no simple consumer vault requiring two independent factors to move long-lived savings. PQ Vault protects OKB/USDT with:
@@ -71,6 +87,16 @@ pnpm dev
 ```
 
 Open the local URL, connect OKX Wallet or MetaMask on X Layer mainnet (chain 196), create/import an ML-DSA key, register it, and deposit.
+
+## Useful scripts
+
+```bash
+# verify ML-DSA precompile on X Layer mainnet (no funds spent)
+cd app && pnpm exec tsx scripts/verify-precompile.ts
+
+# run mainnet smoke flow (needs funded PRIVATE_KEY in ../.env; spends small OKB)
+cd app && VAULT=0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A pnpm exec tsx scripts/smoke.ts
+```
 
 ## How it works
 
