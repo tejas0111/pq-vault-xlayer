@@ -63,5 +63,5 @@ _Captured: 2026-12-30/31 (session). Sources linked; facts marked verified vs inf
 - X Layer explorer: https://www.okx.com/web3/explorer/xlayer
 - quantumcrypto.dev X Layer report: https://www.quantumcrypto.dev/news/2026-12-30-xlayer-pumpfun-pq-hackathon-wallet-sdk-gaps/
 - Safe on X Layer: https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/safe-wallet
-- Deployed PQ Vault (this project): https://www.okx.com/web3/explorer/xlayer/evm/address/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A
-- Sourcify PQ Vault: https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A
+- Deployed PQ Vault (this project): https://www.okx.com/web3/explorer/xlayer/evm/address/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
+- Sourcify PQ Vault: https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7

@@ -3,10 +3,10 @@
 ## Submission
 - Project: **PQ Vault**
 - One-liner: A capped OKB/USDT savings vault on X Layer where a stolen EVM key alone cannot drain your savings.
-- Live mainnet contract: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
-- PQ Saver SBT: `0x00ADC9eC92c265a98D8013066fA1aA7120923841`
-- Deploy tx: `0x9f5a965520562112c3014556714003f036c07417d8beed9c82bb1c1f373bcd5d`
-- Sourcify (exact match): https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A
+- Live mainnet contract: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`
+- PQ Saver SBT: `0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE`
+- Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`
+- Sourcify (exact match): https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
 - Repo: /home/tejas/Downloads/pq-vault (local working copy)
 
 ## What it does
@@ -15,16 +15,23 @@
 - Deposit OKB or USDT (capped: 20 OKB / 20,000 USDT). First deposit mints a soulbound PQ Saver SBT.
 - Withdraw requires **both**: bound EVM wallet (`msg.sender`) + valid ML-DSA-65 signature verified via X Layer precompile `0x786C617965720000000000000000000000000100`.
 - Daily ML-DSA check-in creates repeat onchain activity (streak/points, no monetary value).
-- Normal rotation: EVM + current PQ key, 48h delay. Recovery: EVM only, 7-day delay. Current PQ key can cancel either permissionlessly before finalization.
+- Normal rotation: EVM + current PQ key, 48h delay. Recovery: EVM only, 7-day delay. Current PQ key can cancel either permissionlessly before finalization. v2 fix: after a recovery cancel, recovery is locked for 7 days to prevent EVM-only grief-loop re-arming.
 - 0.25% withdrawal fee to immutable fee recipient. No admin, no upgrade, no yield.
 
+## Frontend surfaces (read these too)
+- `app/src/App.tsx` — tabs: Vault / Rotation / Security / Docs
+- `app/src/pages/VaultPage.tsx` — connect, key vault, register, deposit/withdraw, check-in, SBT status, live tx links
+- `app/src/pages/RotationPage.tsx` — rotation/recovery initiate/cancel/finalize UI with countdown
+- `app/src/pages/SecurityPage.tsx` — threat model, mainnet precompile verify, real tx proof links
+- `app/src/pages/DocsPage.tsx` — usage, verification commands, disclosures
+
 ## Real mainnet proof (smoke txs)
-- register: `0xe02ed4b756007a3c7db3e71077e71dd8adf06dc6796c47c6044983332c4a1004`
-- depositOKB: `0x9c8b814d932d5212e50256e114744c28293654a82db60a1d22e6706f905544f6`
-- checkIn (ML-DSA): `0x726a4a03df2bd3b89f658cd4085d7d4143033af2fe26296dcc333a057f66637e`
-- withdrawOKB (EVM+PQ): `0x0154623d16375d412ed1c970e89f2149980a36a0eeb9063f90cd6315932badf4`
-- rotation initiate/cancel: `0x65447514a1a2cff9ddb4a73cdcf5cbdb12f1948279e1f6d81293c00851c33abe` / `0xe75bb57e669da7c165246713a2cbdf2715cbc65630125ac336dede6e0b037400`
-- recovery initiate/cancel: `0x0574a7911d34b8c32b0f468f464b7c277cca65c74abece1d27d83f141dbf4024` / `0xa194cf5c9312f7d4394af4f73a698d86c8d22512fb542a1bab616487d7e30aee`
+- register: `0xcda38e2ddc2c0d06ada10dce7d0ac3ef6fe86c8d229b3e11b74de962431af421`
+- depositOKB: `0x0ecf2bc50fa87aa848e214763b21d5f8dd7fee05e9c7c7ae96e9f72c443b2ad7`
+- checkIn (ML-DSA): `0xb37b8af2119554157e50a21cf63b2aea2ba419fa0cd355f719a40e6a01dcbf6c`
+- withdrawOKB (EVM+PQ): `0x4bef2f9690e9b6ce408689494bb48e568e2e62be8d33cf76ade3c2c11162ff44`
+- rotation initiate/cancel: `0xfb51c243f4e35fee8a3e49db3d5c5bd33cc4363aa92d0da857b428ec1e579a7c` / `0x949661a6b964e28257e732af166dc4365f5f7011935531b40fa451fb8a1e3cd8`
+- recovery initiate/cancel: `0x6ff9b024ddf27522c46ee9e142a598c125102a4c911970b871426aadb1db2188` / `0xc20b20bf6622c49d05fbddb6ba588ea9d27765d2c8c0dd2724f93218e12a7ee2`
 
 ## Verification
 - `forge test -vvv` => 12/12 pass.

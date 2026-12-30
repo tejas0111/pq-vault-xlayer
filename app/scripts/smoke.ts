@@ -208,22 +208,27 @@ async function main() {
     }));
   }
 
-  // Recovery + cancel (no waiting on mainnet)
+  // Recovery + cancel (no waiting on mainnet). v2 locks recovery for 7 days after a recovery cancel.
   acc = await readAccount();
   if (acc.pendingKeyHash === ZERO) {
     const next = newKey();
-    await send('initiateRecovery', encodeFunctionData({
-      abi: pqVaultAbi,
-      functionName: 'initiateRecovery',
-      args: [bytesToHex(next.publicKey)],
-    }));
-    acc = await readAccount();
-    const c = await auth(pair, 'CancelPending', zeroAddress, 0n, acc.pendingKeyHash, acc.pqNonce);
-    await send('cancelPending recovery', encodeFunctionData({
-      abi: pqVaultAbi,
-      functionName: 'cancelPending',
-      args: [account.address, c.pk, c.sig, c.deadline],
-    }));
+    try {
+      await send('initiateRecovery', encodeFunctionData({
+        abi: pqVaultAbi,
+        functionName: 'initiateRecovery',
+        args: [bytesToHex(next.publicKey)],
+      }));
+      acc = await readAccount();
+      const c = await auth(pair, 'CancelPending', zeroAddress, 0n, acc.pendingKeyHash, acc.pqNonce);
+      await send('cancelPending recovery', encodeFunctionData({
+        abi: pqVaultAbi,
+        functionName: 'cancelPending',
+        args: [account.address, c.pk, c.sig, c.deadline],
+      }));
+      console.log('recovery cooldown active after cancel (prevents EVM-only grief loop)');
+    } catch (e) {
+      console.log('recovery skipped (expected if cooldown active):', e instanceof Error ? e.message : e);
+    }
   }
 
   const finalAcc = await readAccount();

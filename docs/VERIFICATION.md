@@ -19,10 +19,10 @@ Result: **4 tests passed**; TypeScript + Vite build succeed.
 
 ## Mainnet deployment
 
-- PQVault: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
-- PQVaultSBT: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
-- Deploy tx: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
-- Sourcify: `0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A`
+- PQVault: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`
+- PQVaultSBT: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`
+- Deploy tx: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`
+- Sourcify: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`
 
 ## Mainnet smoke transactions
 
@@ -36,8 +36,8 @@ Fill with real hashes only after running. Do not fabricate.
 | Withdraw OKB | `<tx>` | EVM + PQ signature; fee accrued |
 | Deposit USDT | `<tx>` | approve + deposit |
 | Withdraw USDT | `<tx>` | EVM + PQ signature |
-| Initiate normal rotation | `<tx>` | https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A 48h |
-| Cancel https://sourcify.dev/server/v2/contract/196/0xFeCd2982812F51cAbAfE06c26139a4Bf853A4f4A | `<tx>` | permissionless with old PQ key |
+| Initiate normal rotation | `<tx>` | https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7 48h |
+| Cancel https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7 | `<tx>` | permissionless with old PQ key |
 | Initiate recovery | `<tx>` | EVM only; 7d |
 | Cancel recovery | `<tx>` | permissionless with old PQ key |
 

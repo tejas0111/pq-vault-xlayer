@@ -228,8 +228,10 @@ export function VaultPage() {
     );
   }
 
-  const okbFee = withdrawOkbAmount ? (parseEther(withdrawOkbAmount) * 25n) / 10_000n : 0n;
-  const usdtFee = withdrawUsdtAmount ? (parseUnits(withdrawUsdtAmount, 6) * 25n) / 10_000n : 0n;
+  const okbFee = (() => { try { return withdrawOkbAmount ? (parseEther(withdrawOkbAmount) * 25n) / 10_000n : 0n; } catch { return 0n; } })();
+  const usdtFee = (() => { try { return withdrawUsdtAmount ? (parseUnits(withdrawUsdtAmount, 6) * 25n) / 10_000n : 0n; } catch { return 0n; } })();
+  const okbNet = (() => { try { return withdrawOkbAmount ? parseEther(withdrawOkbAmount) - okbFee : 0n; } catch { return 0n; } })();
+  const usdtNet = (() => { try { return withdrawUsdtAmount ? parseUnits(withdrawUsdtAmount, 6) - usdtFee : 0n; } catch { return 0n; } })();
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
@@ -258,7 +260,7 @@ export function VaultPage() {
                   <h2 className="text-lg font-semibold text-white">Vault account</h2>
                   <p className="mt-1 font-mono text-xs text-slate-400">{wallet.address}</p>
                 </div>
-                {sbtBalance > 0n && <span className="rounded-full bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-200">PQ Saver SBT #{BigInt(wallet.address).toString()}</span>}
+                {sbtBalance > 0n && <span className="rounded-full bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-200">PQ Saver SBT minted</span>}
               </div>
               {!payload && <p className="mt-3 text-sm text-amber-300">Create or unlock a PQ key on the left first.</p>}
               {payload && !account && <p className="mt-3 text-sm text-slate-400">Loading account…</p>}
@@ -303,14 +305,14 @@ export function VaultPage() {
                       <label className="text-xs text-slate-400">OKB</label>
                       <div className="mt-1 flex gap-2">
                         <input value={okbAmount} onChange={(e) => setOkbAmount(e.target.value)} placeholder="0.1" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-400" />
-                        <button disabled={busy || !signer || !okbAmount} onClick={() => { const parsed = parseEther(okbAmount); void run('OKB deposited', () => depositOKB(signer!, parsed)); setOkbAmount(''); }} className="rounded-xl bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Deposit</button>
+                        <button disabled={busy || !signer || !okbAmount} onClick={() => { try { const parsed = parseEther(okbAmount); void run('OKB deposited', () => depositOKB(signer!, parsed)); setOkbAmount(''); } catch { toast.error('Enter a valid OKB amount'); } }} className="rounded-xl bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Deposit</button>
                       </div>
                     </div>
                     <div>
                       <label className="text-xs text-slate-400">USDT (approve + deposit)</label>
                       <div className="mt-1 flex gap-2">
                         <input value={usdtAmount} onChange={(e) => setUsdtAmount(e.target.value)} placeholder="10" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-400" />
-                        <button disabled={busy || !signer || !usdtAmount} onClick={() => { const parsed = parseUnits(usdtAmount, 6); void run('USDT deposited', () => depositUSDT(signer!, parsed)); setUsdtAmount(''); }} className="rounded-xl bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Deposit</button>
+                        <button disabled={busy || !signer || !usdtAmount} onClick={() => { try { const parsed = parseUnits(usdtAmount, 6); void run('USDT deposited', () => depositUSDT(signer!, parsed)); setUsdtAmount(''); } catch { toast.error('Enter a valid USDT amount'); } }} className="rounded-xl bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Deposit</button>
                       </div>
                     </div>
                   </div>
@@ -324,17 +326,17 @@ export function VaultPage() {
                       <label className="text-xs text-slate-400">OKB</label>
                       <div className="mt-1 flex gap-2">
                         <input value={withdrawOkbAmount} onChange={(e) => setWithdrawOkbAmount(e.target.value)} placeholder="0.05" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-400" />
-                        <button disabled={busy || !signer || !withdrawOkbAmount} onClick={() => { const parsed = parseEther(withdrawOkbAmount); void run('OKB withdrawn', () => withdrawOKB(signer!, parsed)); setWithdrawOkbAmount(''); }} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Withdraw</button>
+                        <button disabled={busy || !signer || !withdrawOkbAmount} onClick={() => { try { const parsed = parseEther(withdrawOkbAmount); void run('OKB withdrawn', () => withdrawOKB(signer!, parsed)); setWithdrawOkbAmount(''); } catch { toast.error('Enter a valid OKB amount'); } }} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Withdraw</button>
                       </div>
-                      {withdrawOkbAmount && <p className="mt-1 text-xs text-slate-500">Fee {fmtOkb(okbFee)} · net {fmtOkb(parseEther(withdrawOkbAmount) - okbFee)}</p>}
+                      {withdrawOkbAmount && <p className="mt-1 text-xs text-slate-500">Fee {fmtOkb(okbFee)} · net {fmtOkb(okbNet >= 0n ? okbNet : 0n)}</p>}
                     </div>
                     <div>
                       <label className="text-xs text-slate-400">USDT</label>
                       <div className="mt-1 flex gap-2">
                         <input value={withdrawUsdtAmount} onChange={(e) => setWithdrawUsdtAmount(e.target.value)} placeholder="10" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-400" />
-                        <button disabled={busy || !signer || !withdrawUsdtAmount} onClick={() => { const parsed = parseUnits(withdrawUsdtAmount, 6); void run('USDT withdrawn', () => withdrawUSDT(signer!, parsed)); setWithdrawUsdtAmount(''); }} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Withdraw</button>
+                        <button disabled={busy || !signer || !withdrawUsdtAmount} onClick={() => { try { const parsed = parseUnits(withdrawUsdtAmount, 6); void run('USDT withdrawn', () => withdrawUSDT(signer!, parsed)); setWithdrawUsdtAmount(''); } catch { toast.error('Enter a valid USDT amount'); } }} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-40">Withdraw</button>
                       </div>
-                      {withdrawUsdtAmount && <p className="mt-1 text-xs text-slate-500">Fee {fmtUsdt(usdtFee)} · net {fmtUsdt(parseUnits(withdrawUsdtAmount, 6) - usdtFee)}</p>}
+                      {withdrawUsdtAmount && <p className="mt-1 text-xs text-slate-500">Fee {fmtUsdt(usdtFee)} · net {fmtUsdt(usdtNet >= 0n ? usdtNet : 0n)}</p>}
                     </div>
                   </div>
                 </div>

@@ -43,6 +43,7 @@ contract PQVault {
     }
 
     mapping(address => Account) public accounts;
+    mapping(address => uint64) public recoveryLockedUntil;
     uint256 public totalOkb;
     uint256 public totalUsdt;
     uint256 public accruedFeesOkb;
@@ -240,6 +241,7 @@ contract PQVault {
         Account storage a = accounts[msg.sender];
         if (a.pqKeyHash == bytes32(0)) revert NotRegistered();
         if (a.pendingKeyHash != bytes32(0)) revert PendingExists();
+        if (block.timestamp < recoveryLockedUntil[msg.sender]) revert NotReady();
         if (newPk.length != 1952) revert InvalidLength();
         bytes32 newKh = keccak256(newPk);
         if (newKh == bytes32(0) || newKh == a.pqKeyHash) revert InvalidKey();
@@ -254,11 +256,15 @@ contract PQVault {
         Account storage a = accounts[account];
         if (a.pendingKeyHash == bytes32(0)) revert NoPending();
         if (block.timestamp >= a.pendingEta) revert Expired();
+        uint8 kind = a.pendingKind;
         _authorize(a, account, pk, sig, Action.CancelPending, address(0), 0, a.pendingKeyHash, deadline);
         bytes32 cancelled = a.pendingKeyHash;
         a.pendingKeyHash = bytes32(0);
         a.pendingEta = 0;
         a.pendingKind = 0;
+        if (kind == 2) {
+            recoveryLockedUntil[account] = uint64(block.timestamp + RECOVERY_DELAY);
+        }
         emit RotationCancelled(account, cancelled);
     }
 

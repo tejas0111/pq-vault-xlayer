@@ -61,7 +61,7 @@ export function SecurityPage() {
         </div>
         <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
           <p className="text-xs uppercase tracking-wide text-cyan-400">Recovery</p>
-          <p className="mt-2 text-sm text-slate-300">EVM wallet alone initiates; 7-day delay. The current PQ key can cancel permissionlessly before finalization.</p>
+          <p className="mt-2 text-sm text-slate-300">EVM wallet alone initiates; 7-day delay. The current PQ key can cancel permissionlessly before finalization. After a recovery cancel, recovery is locked for 7 days to prevent grief-loop re-arming.</p>
         </div>
       </div>
 
