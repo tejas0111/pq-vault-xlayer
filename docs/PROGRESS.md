@@ -128,3 +128,7 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Real external users/onchain growth: cannot post from user accounts / cannot fake metrics. Alternate path: live public app + clear try flow + real smoke txs + submission copy ready.
 - Premium human screen-recorded voiceover: no recording/TTS human pipeline. Alternate path: 84s narrated AAC video generated from real screenshots/tx evidence + shotlist for human re-record.
 - Final submission: manual form only.
+
+### Cycle 6 — 2026-12-31
+- Attempting alternate path for "premium narrated demo video": installing Playwright Chromium to capture real screen recording of live app, then mux with existing AAC narration.
+- External blockers remain: real external users/outreach and manual form submission.
