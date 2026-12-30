@@ -97,3 +97,23 @@
 - Natural-voiceover 60-90s demo video: no TTS/recording tool available; silent 75s captioned MP4 exists plus shotlist. Needs human recording/TTS.
 - Real external users/onchain growth: needs outreach from user accounts; cannot fake.
 - Final hackathon submission: manual Google Form.
+
+### Cycle 3 — judges (fresh)
+- Sponsor engineer: 3/10 commercialization, 2/10 activity, 8/10 PQ, 7/10 completeness (20/40).
+- Veteran judge: 4/10 commercialization, 3/10 activity, 7/10 PQ, 6/10 completeness (20/40).
+- Skeptical user: 3/10 commercialization, 2/10 activity, 6/10 PQ, 4/10 completeness (15/40).
+
+### Lowest-score flaws (unresolved)
+- No real external users/onchain growth (external outreach needed).
+- Commercialization weak by design (capped beta, no yield).
+- Recovery grief-loop/7-day race and EVM-key-loss freeze remain inherent to v2 design (v2 added 7-day lockout after recovery cancel; full fix needs v3 contract redesign + redeploy + migration).
+- Demo is narrated proof MP4, not live screen-recorded human voiceover.
+
+### Blockers (documented, alternate path taken)
+- Natural voiceover: no TTS/recording tool available; produced 84s narrated AAC MP4 + shotlist. Needs human recording.
+- External users: cannot outreach from user accounts or fake metrics. Needs user to post in Telegram/X.
+- GitHub Pages queue was bypassed with Netlify prod (live, verified).
+- Final submission: manual.
+
+### Decision
+Stop grinding code changes that risk the verified mainnet deployment. Remaining wins require external human actions (outreach, voiceover recording, form submission).
