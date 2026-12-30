@@ -117,3 +117,14 @@
 
 ### Decision
 Stop grinding code changes that risk the verified mainnet deployment. Remaining wins require external human actions (outreach, voiceover recording, form submission).
+
+### Cycle 5 — 2026-12-31 (final autonomous pass)
+- Confirmed GitHub Pages live (HTTP 200, assets 200) and CI/Pages green.
+- Confirmed demo video is 84s with H.264 + AAC audio track (`ffprobe`).
+- Netlify backup live.
+- No STOP file; deadline not passed.
+
+### External blockers (same blocker, alternate paths taken)
+- Real external users/onchain growth: cannot post from user accounts / cannot fake metrics. Alternate path: live public app + clear try flow + real smoke txs + submission copy ready.
+- Premium human screen-recorded voiceover: no recording/TTS human pipeline. Alternate path: 84s narrated AAC video generated from real screenshots/tx evidence + shotlist for human re-record.
+- Final submission: manual form only.
