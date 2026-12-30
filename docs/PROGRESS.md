@@ -87,3 +87,13 @@
 - Natural voiceover needs TTS/recording tool or human recording (no TTS installed).
 - Real external users need outreach from user accounts (cannot fake).
 - Final hackathon submission is manual.
+
+### Cycle 4 — 2026-12-31
+- Confirmed GitHub Pages + CI green for latest push. Live URL verified: https://tejas0111.github.io/pq-vault-xlayer/ (HTTP 200; JS/CSS/favicon 200). Mobile screenshot captured.
+- Netlify prod also live as backup.
+- Re-verified no dead asset links on live page.
+
+### Blockers (external, unchanged)
+- Natural-voiceover 60-90s demo video: no TTS/recording tool available; silent 75s captioned MP4 exists plus shotlist. Needs human recording/TTS.
+- Real external users/onchain growth: needs outreach from user accounts; cannot fake.
+- Final hackathon submission: manual Google Form.
