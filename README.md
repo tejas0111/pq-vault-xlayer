@@ -115,6 +115,14 @@ Full commands, outputs, tx hashes and untested paths: [docs/VERIFICATION.md](doc
 | RPC | `https://rpc.xlayer.tech` (fallback `https://xlayerrpc.okx.com`) |
 | Explorer | `https://www.okx.com/web3/explorer/xlayer` |
 
+
+## Try it / verify
+
+- **Browser:** https://tejas0111.github.io/pq-vault-xlayer/ (X Layer mainnet, chain 196)
+- **Step-by-step:** [`docs/TRY_IT.md`](docs/TRY_IT.md)
+- **Public pilot log (real users only):** [`docs/PILOT.md`](docs/PILOT.md)
+- **Onchain status script:** `cd app && npx tsx scripts/status.ts`
+- **Precompile proof:** `cd app && npx tsx scripts/verify-precompile.ts`
 ## Live mainnet proof
 
 Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e`
