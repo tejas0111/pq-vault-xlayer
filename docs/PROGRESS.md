@@ -165,3 +165,7 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Fixes this pass: 85s narrated demo, web UX/onchain proof panel, repo/docs cleanup, recovery-lockout test (13/13), v2 copy consistency, TRY_IT.md, Pages live.
 - Alternate traction path taken (no fake metrics): public try-it + onchain verification flow (docs/TRY_IT.md, app proof panel, status/verify scripts), honest smoke-test labeling.
 - External blocker (repeated): real outreach/users requires user accounts; cannot fabricate. Manual form submission required.
+
+### Cycle 9 — 2026-12-31
+- Produced real screen-captured live-site walkthrough video (Playwright on GitHub Pages) muxed with AAC narration: docs/demo.mp4 (86.7s, 1920x1080 H.264+AAC). Also saved as docs/demo-screen.mp4.
+- Alternate traction path remains documented (TRY_IT.md); external outreach/users still blocked.
