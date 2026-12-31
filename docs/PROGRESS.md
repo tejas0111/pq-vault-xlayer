@@ -201,3 +201,7 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Scores stuck ~17-20/40 across 10+ judge cycles. Root cause: commercialization/traction criteria require external users/revenue evidence; cannot fake.
 - Strategy change: reposition as B2B/team-treasury pilot (clear buyer, pilot CTA, verifiable proof flow) instead of generic "savers" pitch; keep product honest/unaudited.
 - Action this cycle: sharpen B2B pilot positioning in README/TRY_IT/PILOT docs.
+
+### Cycle 16 — judges
+- Fresh judges: 19/40 sponsor, 19/40 veteran, 21/40 skeptic (avg ~4.9/10). Slightly higher on PQ/completeness; traction still 1-3/10.
+- Strategy change (no 10-cycle score gain): B2B pilot positioning. Blocker remains external outreach/users.
