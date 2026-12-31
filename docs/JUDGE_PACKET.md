@@ -93,6 +93,6 @@ Finalize-after-ETA (48h/7d) and USDT deposit/withdraw are covered by Foundry tes
 - If both the EVM and PQ keys are stolen, funds can be withdrawn.
 - 7-day recovery race: a stolen EVM key can initiate recovery; the current PQ key can cancel within the window. After a cancel, recovery is locked for 7 days; this lockout is enforced onchain and covered by a Foundry test (`warp`, not exercised on mainnet).
 - Onchain activity is early: smoke txs are real but there are no external users, TVL or revenue metrics yet.
-- Demo film: motion graphics plus live-site stills with real TTS narration. It is not a screen recording and performs no wallet transaction on camera; the onchain evidence is the 9 real transactions, Sourcify and the test suites. Scenes 01–02 are labelled illustrations.
+- Demo film: motion graphics plus live-site stills with real TTS narration. It is screen-captured live-site walkthrough (not a live wallet-transaction recording) and performs no wallet transaction on camera; the onchain evidence is the 9 real transactions, Sourcify and the test suites. Scenes 01–02 are labelled illustrations.
 - The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout) is live on GitHub Pages. A connected-wallet browser walkthrough was not fully recorded; the 86.7s demo is a real live-site screen capture with AAC narration.
 - Mobile screenshots at 390px show right-edge clipping in the hero text; desktop flows are unaffected.
