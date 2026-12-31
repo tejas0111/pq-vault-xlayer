@@ -192,3 +192,7 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 ### Cycle 14 — 2026-12-31
 - Re-verified: Pages 200, forge 13/13. No new non-blocked score-moving work remains without external users/outreach or human-recorded demo.
 - Blocker documented repeatedly. Standing by for user-provided outreach/tx evidence or form submission.
+
+### Cycle 15 — 2026-12-31
+- Added README try-it/verify/pilot links. Re-verified Pages 200, tests green.
+- No further non-blocked score-moving work identified (external outreach/users required).
