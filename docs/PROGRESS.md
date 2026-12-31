@@ -183,3 +183,8 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 ### Cycle 11 — 2026-12-31
 - Added docs/PILOT.md: honest public pilot log (empty) + verifiable participation instructions.
 - No fake users/txs added. Outreach remains user-action blocked.
+
+### Cycle 12 — 2026-12-31
+- Aligned demo specs across README/JUDGE_PACKET/VERIFICATION/SUBMISSION to actual 86.7s 6.1MB screen-captured AAC video.
+- No new code changes; tests still green (13/13, 4/4).
+- Blocker unchanged: real external user outreach/txs and manual form submission (user action only).
