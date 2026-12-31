@@ -169,3 +169,8 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 ### Cycle 9 — 2026-12-31
 - Produced real screen-captured live-site walkthrough video (Playwright on GitHub Pages) muxed with AAC narration: docs/demo.mp4 (86.7s, 1920x1080 H.264+AAC). Also saved as docs/demo-screen.mp4.
 - Alternate traction path remains documented (TRY_IT.md); external outreach/users still blocked.
+
+### Cycle 9 — judges
+- Fresh judges: 17/40 sponsor, 17/40 veteran, 20/40 skeptic (avg ~4.5/10). PQ strength consistent; traction/commercialization still lowest.
+- Demo upgraded to 86.7s screen-captured live-site + AAC narration.
+- External blocker unchanged: real user outreach/txs and manual form submission require user action.
