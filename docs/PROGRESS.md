@@ -148,3 +148,9 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 **Unresolved / not claimed.** The UX pass is in the working tree and **not on the public Pages build yet** (`dfce621` serves the older bundle); it publishes on the next push. Wallet-gated flows were verified by code review + build, not by a connected-wallet browser run. No external users, TVL growth, revenue or audit. No hosted video URL (upload `docs/demo.mp4` when the form asks).
 
 **Blockers (external, unchanged).** Real outreach/users need the user's own X/Telegram accounts; final Google Form submission is manual; a human-recorded screen walkthrough has not been produced.
+
+### Cycle 7 — 2026-12-31 (judge/fix loop)
+- Fresh judges: 15/40, 18/40, 19/40 (avg ~4.3/10). PQ praised; traction/users and commercialization remain lowest.
+- Fixes: added recovery-lockout Foundry test (now 13/13), fixed v2 wording, made proof-panel check-in note read-only/honest, rebuilt/pushed.
+- Live Pages bundle updated (index-BXcQf2eW.js contains "Live onchain proof").
+- Blocked (external, documented): real external user outreach/txs (cannot fake); human screen-recorded voiceover if required (84s AAC narrated demo exists); manual Google Form submission.
