@@ -9,7 +9,7 @@ git submodule update --init --recursive
 forge test -vvv
 ```
 
-Result (2026-12-31): **12 passed, 0 failed, 0 skipped** (`test/PQVault.t.sol:PQVaultTest`).
+Result (2026-12-31): **13 passed, 0 failed, 0 skipped** (`test/PQVault.t.sol:PQVaultTest`).
 
 | Test | What it proves |
 |---|---|
@@ -21,6 +21,7 @@ Result (2026-12-31): **12 passed, 0 failed, 0 skipped** (`test/PQVault.t.sol:PQV
 | `testWithdrawUSDTAndClaimFees` | USDT withdrawal path and fee claim work |
 | `testNormalRotationDelayCancelAndFinalize` | 48h normal rotation: initiate (EVM + PQ), cancel by old PQ key, finalize after delay |
 | `testRecoveryCanBeCancelledByOldPQ` | 7d EVM-only recovery can be cancelled by the old PQ key |
+| `testRecoveryCancelLocksRecoveryForSevenDays` | After a PQ-key cancel, `initiateRecovery` reverts `NotReady` for the full 7-day `recoveryLockedUntil` window (checked right away and at lockout − 1 s), the lockout is per-account (bob unaffected), and recovery can be initiated again once the lockout passes (new pending recovery with a fresh ETA) |
 | `testRecoveryFinalizeAfterDelayAndCancelAfterEtaReverts` | Recovery cannot finalize before 7d, finalizes at the ETA, and cancelling at/after the ETA reverts (`Expired`) |
 | `testCheckInRequiresDepositAndAccruesStreakAndSbt` | Check-in needs a deposit, accrues streak, mints SBT once |
 | `testSbtIsSoulboundAndOnlyVaultMints` | SBT is non-transferable and only the vault can mint |
@@ -35,7 +36,7 @@ pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.
 pnpm build
 ```
 
-Result: **4 tests passed** (3 files) (`digest.test.ts`: fixed vector; `mldsa.test.ts`: sign, verify, reject tampering; `vault.test.ts`: encrypt/decrypt, wrong passphrase + tampering). Re-run 2026-12-31 19:28 IST: 3 files passed, 4 tests passed. `pnpm build` (`tsc && vite build`) succeeds — re-run 2026-12-31 19:45 IST, `✓ built in 6.13s`, emitting `dist/assets/index-ByMxfAW_.js` (704.80 kB, gzip 214.47 kB). That is the same bundle hash as the 17:36 build and is newer than every file in `app/src` (latest: `VaultPage.tsx` 17:36:06), so the local production build contains the current UX pass.
+Result: **4 tests passed** (3 files) (`digest.test.ts`: fixed vector; `mldsa.test.ts`: sign, verify, reject tampering; `vault.test.ts`: encrypt/decrypt, wrong passphrase + tampering). Re-run 2026-12-31 after the proof-panel change: 3 files passed, 4 tests passed. `pnpm build` (`tsc && vite build`) succeeds — re-run 2026-12-31, `✓ built in 6.17s`, emitting `dist/assets/index-85vCxE82.js` (705.14 kB, gzip 214.54 kB), `dist/assets/index-BEBhYZij.css` and `dist/assets/ccip-EI_CpGwm.js`. That bundle replaces `index-ByMxfAW_.js` (the build before the proof-panel fix) and is newer than every file in `app/src`, so the local production build contains the current UX pass and the read-only proof-panel fix.
 
 ## 3. Live ML-DSA-65 precompile check (read-only, no funds)
 
@@ -101,7 +102,7 @@ Not run on mainnet (do not infer otherwise):
 
 - **Finalize rotation/recovery after the ETA** — covered by Foundry tests with `warp`; waiting 48h/7d was not done for the smoke run.
 - **USDT deposit/withdraw** — covered by Foundry tests (`testWithdrawUSDTAndClaimFees` and deposit cap tests); only OKB deposit/withdraw has a mainnet smoke tx.
-- **Recovery re-initiation during the 7-day lockout** — the lockout is implemented in `src/PQVault.sol` (`cancelPending` sets `recoveryLockedUntil` when a recovery is cancelled; `initiateRecovery` reverts `NotReady` until it expires), but the current Foundry suite has **no dedicated test** for it and no mainnet re-initiation was attempted during the lockout.
+- **Recovery re-initiation during the 7-day lockout** — the lockout is implemented in `src/PQVault.sol` (`cancelPending` sets `recoveryLockedUntil` when a recovery is cancelled; `initiateRecovery` reverts `NotReady` until it expires) and covered by the Foundry test `testRecoveryCancelLocksRecoveryForSevenDays` (reverts at once and at lockout − 1 s, succeeds at expiry). No mainnet re-initiation was attempted during the lockout.
 
 ## 6. Live app and automation
 
@@ -114,7 +115,7 @@ Not run on mainnet (do not infer otherwise):
 
 The workflow runs above are for the latest pushed commit `dfce621`. Local uncommitted work after that commit is verified by the commands in sections 1–3 and 7, not by those runs.
 
-**Which build is live (2026-12-31 14:00 UTC).** The GitHub Pages site serves `assets/index-DMuqfXRo.js`. The local production build of the working tree (`app/dist/assets/index-ByMxfAW_.js`) contains the newer UX strings (`Already checked in today`, `Read-only · PQ key locked`, `Remove this key from this browser`, `Recovery is locked for`); the live bundle does not. So the UX pass in section 7 is in the repo and verified locally, but is **not yet deployed**. Pushing `feat/pq-vault` triggers CI + Deploy Pages, which build `app/dist` from the same sources — after that run completes, re-check the live bundle hash the same way:
+**Which build is live (2026-12-31 14:00 UTC).** The GitHub Pages site serves `assets/index-DMuqfXRo.js`. The local production build of the working tree (`app/dist/assets/index-85vCxE82.js`) contains the newer UX strings (`Already checked in today`, `Read-only · PQ key locked`, `Remove this key from this browser`, `Recovery is locked for`); the live bundle does not. So the UX pass in section 7 is in the repo and verified locally, but is **not yet deployed**. Pushing `feat/pq-vault` triggers CI + Deploy Pages, which build `app/dist` from the same sources — after that run completes, re-check the live bundle hash the same way:
 
 ```bash
 curl -sL https://tejas0111.github.io/pq-vault-xlayer/ | grep -o 'assets/[^"]*\.js'
@@ -132,21 +133,25 @@ Known cosmetic issue: the mobile captures show right-edge clipping of the hero t
 
 ## 7. Web app UX pass (in working tree, not yet on Pages)
 
-What was run (2026-12-31 13:55–14:16 UTC):
+What was run (2026-12-31, after the proof-panel fix):
 
-1. `pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` → 4 passed. `pnpm build` → `✓ built in 6.13s`, emits `dist/assets/index-ByMxfAW_.js` (same hash as the earlier build, so the browser check below applies to the current sources).
-2. Served `app/dist` on `127.0.0.1:4179` and loaded it in headless Chromium (Playwright, 1440×1000) with `waitUntil: networkidle`:
-   - "Live onchain proof" panel present and populated from the RPC: `TOTAL OKB IN VAULT 0.001 OKB <0.01% OF 20 OKB CAP`, `TOTAL USDT IN VAULT 0 USDT 0% OF 20,000 USDT CAP`, `WITHDRAWAL FEE 0.25%`, accrued fees, SBT, delays, precompile; `9` links to `/tx/` in the panel; "TEAM SMOKE TESTS · NOT USER ACTIVITY" label.
+1. `pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` → 4 passed. `pnpm build` → `✓ built in 6.17s`, emits `dist/assets/index-85vCxE82.js` (705.14 kB, gzip 214.54 kB) and `dist/assets/index-BEBhYZij.css`.
+2. Served `app/dist` on `127.0.0.1:4181` and loaded it in headless Chromium (Playwright, 1440×1000) with an injected read-only EIP-1193 mock wallet (`window.ethereum`: `eth_requestAccounts` → `0x2e421d2f1CFffEcD0C13bfF645778ED04DEC41eC`, `eth_chainId` → `0xc4`), then clicked **Connect wallet**. No PQ key payload was loaded, so the connected account's key stayed locked:
+   - "Live onchain proof" panel populated from the public RPC: `TOTAL OKB IN VAULT 0.001 OKB <0.01% OF 20 OKB CAP`, `TOTAL USDT IN VAULT 0 USDT 0% OF 20,000 USDT CAP`, `WITHDRAWAL FEE 0.25%`, `ACCRUED FEES · UNCLAIMED 0.000003 OKB / 0 USDT`, SBT, delays (Rotation 48h / Recovery 7d), precompile; `9` links to `/evm/tx/` in the panel; "TEAM SMOKE TESTS · NOT USER ACTIVITY" label.
+   - Account block: `POINTS 10`, `STREAK 1`, `LAST CHECK-IN 2026-12-30 UTC`, `Recovery lockout: active until 2027-01-06 20:39 UTC`. The check-in note read **"Account state allows a check-in today (UTC). Sending it also needs the registered ML-DSA key unlocked in this browser."** The old wording "Onchain check-in is available today" was **absent**.
+   - Key badge showed `Read-only · PQ key locked`; `Key unlocked · can transact` was absent. The proof strip showed `13/13 tests`.
    - 0 console errors, 0 page errors.
+   - Earlier pass (2026-12-31 13:55–14:16 UTC) on the prior build `index-ByMxfAW_.js`, without a connected wallet: proof panel populated from the RPC with 9 tx links and 0 console errors. That build predates the proof-panel fix and is superseded by the run above.
 3. Code paths inspected against the claimed behaviour:
    - own balances + read-only states: `PositionCard` in `app/src/pages/VaultPage.tsx` (`accounts(yourAddress)`, badges `Key unlocked · can transact`, `Read-only · PQ key locked`, `Read-only · different key`, recovery lockout line).
-   - guarded check-in: `checkInEligibility()` returns the "Already checked in today (UTC day N)", "needs a positive vault balance" or "Unlock the registered ML-DSA key" reason and `handleCheckIn()` refuses before sending.
+   - guarded check-in: `checkInEligibility(account, canSign)` is used only where unlock state is known (the check-in card with `!!signer`, and `handleCheckIn()`, which returns early without a signer) and returns the "Already checked in today (UTC day N)", "needs a positive vault balance" or "Unlock the registered ML-DSA key" reason.
+   - read-only proof panel: `LiveOnchainPanel` no longer calls `checkInEligibility(account, true)`; it uses `checkInAccountNote(account)`, which reads only `lastCheckInDay` and balances and says that sending a check-in also needs the registered key unlocked in this browser.
    - clear-on-success / Max / over-balance: `submitAmount()` rejects `parsed > max` client-side and calls `clear('')` only when `run()` returned a tx hash (receipt confirmed).
    - remove-key confirmation: `confirmingRemove` dialog with `Remove this key from this browser?`.
    - verify failures: `SecurityPage.tsx` toasts `Verification failed: signature invalid locally and on the X Layer precompile` and `Verification failed on the X Layer precompile: …`.
    - recovery lockout: `RotationPage.tsx` disables `initiateRecovery` while `lockedUntil > now` and shows the remaining time.
 
-Not verified: a browser run **with a connected wallet** (no browser wallet in this environment), so the deposit / withdraw / check-in / rotation / recovery button flows and their toasts were checked by reading code and the passing build, not by clicking through them on chain. No mainnet transaction was sent during this pass.
+Not verified: a browser run **with a real wallet extension or an unlocked PQ key**. The connected-wallet check above used an injected read-only mock provider and no PQ key payload, so the deposit / withdraw / check-in / rotation / recovery button flows and their toasts were checked by reading code and the passing build, not by clicking through them on chain. No mainnet transaction was sent during this pass.
 
 ## 8. Demo film
 
@@ -162,7 +167,7 @@ Not verified: a browser run **with a connected wallet** (no browser wallet in th
 ## 9. Open items / not verified
 
 - No third-party audit. Contracts are unaudited beta with hard caps.
-- The 7-day recovery lockout after a cancel is untested (no Foundry test, no mainnet exercise).
+- The 7-day recovery lockout after a cancel is covered by a Foundry test (`testRecoveryCancelLocksRecoveryForSevenDays`, `warp`) but was not exercised on mainnet.
 - No external users beyond the deployer smoke transactions; no user, TVL, revenue or yield claims.
 - The section 7 UX pass is not yet on the public Pages URL (needs a push to `feat/pq-vault`); wallet-gated flows were not exercised in a connected-wallet browser run.
 - Film is motion graphics + live-site stills with TTS narration, not a screen recording; a human-recorded walkthrough has not been produced.

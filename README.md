@@ -31,7 +31,7 @@ Built for the X Layer × Pump.fun Post-Quantum Ecosystem Hackathon (Build X Seri
 What the Vault tab shows, so you can check the claim before depositing:
 
 - **Your own position, not the vault TVL.** OKB and USDT balances are read from `accounts(yourAddress)` on X Layer, with a `Key unlocked · can transact` / `Read-only · PQ key locked` / `Read-only · different key` badge. The registered key hash and the recovery-lockout state sit under the balances.
-- **Live onchain proof panel.** Totals against both caps, the 0.25% fee, accrued fees, SBT address, rotation/recovery delays, the ML-DSA-65 precompile address, and the nine real mainnet transactions below. It refreshes every 15 s; if an RPC read fails it says so instead of showing guessed values.
+- **Live onchain proof panel.** Totals against both caps, the 0.25% fee, accrued fees, SBT address, rotation/recovery delays, the ML-DSA-65 precompile address, and the nine real mainnet transactions below. It refreshes every 15 s; if an RPC read fails it says so instead of showing guessed values. It is a read-only chain reader: its check-in note is derived from onchain account state only (already checked in today / needs a positive balance / account state allows a check-in, sending also needs the key unlocked in this browser) and never claims your PQ key is unlocked.
 - **Guards that give a reason.** Check-in is disabled with the exact reason when you already checked in today (UTC), hold no balance, or the key is locked. Deposit/withdraw keep your amount if the transaction fails and clear it only after a confirmed receipt; over-balance amounts are rejected and **Max** fills your balance; removing a browser key asks for confirmation; the Security tab reports a failed local or precompile check instead of only a success toast.
 
 > **Deploy note (2026-12-31 14:00 UTC):** the public GitHub Pages build was commit `dfce621`. The UX pass above is in `app/src`, was verified in a local production build, and publishes on the next push to `feat/pq-vault` (CI + Deploy Pages). Once a Deploy Pages run for a later commit has succeeded, the live build includes it — `docs/VERIFICATION.md` §6 shows how to confirm from the bundle name. The film's live-site stills were captured from the public site on 2026-12-31, so they show the earlier UI, not this panel.
@@ -45,7 +45,7 @@ git clone https://github.com/tejas0111/pq-vault-xlayer.git
 cd pq-vault-xlayer
 git submodule update --init --recursive
 
-# Contracts: 12 passed
+# Contracts: 13 passed
 forge test -vvv
 
 cd app
@@ -88,15 +88,15 @@ flowchart LR
 3. Deposit OKB or approve + deposit USDT. The first deposit mints the PQ Saver SBT.
 4. Withdraw. The bound EVM address must send the transaction (`msg.sender`) and the PQ key must sign the withdrawal digest; the contract verifies it through the X Layer ML-DSA-65 precompile.
 5. Check in once per UTC day with the PQ key to build an onchain streak and points (no monetary value).
-6. Rotate: normal rotation (EVM + current PQ key, 48h) or recovery (EVM only, 7d). The current PQ key can cancel either before finalization. After a recovery cancel, the contract locks recovery for 7 days (v2 fix) so a stolen EVM key cannot immediately re-arm it; this lockout is enforced in `PQVault.sol` but has no dedicated Foundry test yet (see [docs/VERIFICATION.md](docs/VERIFICATION.md)).
+6. Rotate: normal rotation (EVM + current PQ key, 48h) or recovery (EVM only, 7d). The current PQ key can cancel either before finalization. After a recovery cancel, the contract locks recovery for 7 days (v2 fix) so a stolen EVM key cannot immediately re-arm it; this lockout is enforced in `PQVault.sol` and covered by the Foundry test `testRecoveryCancelLocksRecoveryForSevenDays` in `test/PQVault.t.sol` (see [docs/VERIFICATION.md](docs/VERIFICATION.md)).
 
 ## Verify
 
 | Check | Command | Observed (2026-12-31) |
 |---|---|---|
-| Contracts | `forge test -vvv` | 12 passed, 0 failed |
+| Contracts | `forge test -vvv` | 13 passed, 0 failed |
 | App crypto | `cd app && pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` | 4 passed |
-| Frontend build | `cd app && pnpm build` | `tsc` + Vite build succeed (`✓ built in 6.13s`, emits `assets/index-ByMxfAW_.js`) |
+| Frontend build | `cd app && pnpm build` | `tsc` + Vite build succeed (`✓ built in 6.17s`, emits `assets/index-85vCxE82.js`) |
 | Live precompile (read-only) | `cd app && pnpm exec tsx scripts/verify-precompile.ts` | `valid signature: true`, `tampered signature: false` |
 | Demo film | `ffprobe docs/demo.mp4`; `ffmpeg -v error -i docs/demo.mp4 -f null -` | 85.0 s, 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo; decodes clean, exit 0 |
 | Live app | https://tejas0111.github.io/pq-vault-xlayer/ | HTTP 200; CI and Deploy Pages workflows succeeded on pushed commit `dfce621` (2026-12-31). See the deploy note above: the UX pass in `app/src` is not in that build yet |
@@ -157,10 +157,10 @@ What is real in the film, and what is illustration:
 ## Security notes and limitations
 
 - **Unaudited beta.** Hard caps limit loss. No admin, no upgrade, no yield.
-- **If the EVM key is lost, funds are frozen in v1.** There is no EVM-owner recovery.
+- **If the EVM key is lost, funds are frozen in v2.** There is no EVM-owner recovery.
 - **If both the EVM and PQ keys are stolen, funds can be withdrawn.** No contract can stop both factors being compromised.
 - **A stolen EVM key can initiate recovery**, but the current PQ key can cancel within 7 days; after a cancel, the contract locks recovery for 7 days. If the PQ key is also lost, the attacker can finalize.
-- **Finalize-after-ETA and the 7-day recovery lockout are not exercised by mainnet smoke txs.** Rotation and recovery finalization is covered by Foundry tests; the lockout is implemented onchain but not yet covered by a dedicated test.
+- **Finalize-after-ETA and the 7-day recovery lockout are not exercised by mainnet smoke txs.** Rotation and recovery finalization, and the lockout after a recovery cancel, are covered by Foundry tests (`warp`); the lockout was not exercised on mainnet.
 - **There is no USDT smoke transaction.** USDT deposit/withdraw is covered by Foundry tests only.
 - **No EVM private key or seed phrase is ever requested.** The PQ key never leaves the browser unencrypted.
 - PQ Saver SBT and check-in points have no monetary value. USDT issuer risk, X Layer network/RPC risk, and browser key-management risk apply.

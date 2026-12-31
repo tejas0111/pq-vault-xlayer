@@ -21,9 +21,9 @@ On top of the security core:
 - **Key rotation** — normal rotation requires EVM + current PQ key and waits 48 hours; recovery requires only the EVM wallet and waits 7 days. The current PQ key can cancel either permissionlessly before finalization. After a recovery cancel, recovery is locked for 7 days (v2 fix) so a stolen EVM key cannot grief-loop re-arm recovery.
 - **Hard caps and fee** — 20 OKB and 20,000 USDT deposit caps, 0.25% withdrawal fee accrued to an immutable `feeRecipient`, no admin, no upgrade, no yield.
 
-The web app shows the connected account's own vault balances (`accounts(yourAddress)`) with unlocked / key-locked / different-key states, the registered key hash and the recovery-lockout state. A live onchain proof panel reads totals against both caps, the fee, accrued fees, SBT, delays, the precompile and the nine real mainnet transactions straight from the chain, and reports a failed RPC read rather than guessing. Check-in is disabled with the exact reason when it is already done for the UTC day, the balance is zero or the key is locked; deposit/withdraw amounts clear only after a confirmed receipt and over-balance amounts are rejected; removing a browser key asks for confirmation; the Security verify reports failures too.
+The web app shows the connected account's own vault balances (`accounts(yourAddress)`) with unlocked / key-locked / different-key states, the registered key hash and the recovery-lockout state. A live onchain proof panel reads totals against both caps, the fee, accrued fees, SBT, delays, the precompile and the nine real mainnet transactions straight from the chain, and reports a failed RPC read rather than guessing. Check-in is disabled with the exact reason when it is already done for the UTC day, the balance is zero or the key is locked; the read-only proof panel never assumes the key is unlocked and derives its check-in note from onchain account state only; deposit/withdraw amounts clear only after a confirmed receipt and over-balance amounts are rejected; removing a browser key asks for confirmation; the Security verify reports failures too.
 
-The repo contains the Solidity contracts, 12 Foundry tests, a Vite/React frontend with 4 crypto tests, deployment and verification scripts, and real X Layer mainnet smoke transactions.
+The repo contains the Solidity contracts, 13 Foundry tests (including the 7-day recovery lockout), a Vite/React frontend with 4 crypto tests, deployment and verification scripts, and real X Layer mainnet smoke transactions.
 
 ## Team
 
@@ -66,7 +66,7 @@ Real mainnet smoke transactions (v2):
 
 Checks:
 
-- `forge test -vvv` → 12 passed, 0 failed.
+- `forge test -vvv` → 13 passed, 0 failed.
 - `cd app && pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` → 4 passed.
 - `cd app && pnpm build` → TypeScript + Vite build succeed.
 - `cd app && pnpm exec tsx scripts/verify-precompile.ts` → valid `true`, tampered `false`.
@@ -92,11 +92,11 @@ Checks:
 ## Honest limitations
 
 - Unaudited beta. Hard caps limit loss. No admin, no upgrade, no yield.
-- If the EVM key is lost, funds are frozen in v1 — there is no EVM-owner recovery.
+- If the EVM key is lost, funds are frozen in v2 — there is no EVM-owner recovery.
 - If both the EVM and PQ keys are stolen, funds can be withdrawn.
 - A stolen EVM key can initiate recovery; the current PQ key can cancel within 7 days. If the PQ key is also lost, the attacker can finalize after 7 days. After a recovery cancel, recovery is locked for 7 days.
 - Finalizing rotation/recovery after the delay is covered by Foundry tests (`warp`); it was not waited out on mainnet. Likewise, USDT deposit/withdraw is covered by Foundry tests only, with no USDT smoke transaction.
-- The 7-day recovery lockout after a cancel is implemented in the contract (`cancelPending` / `initiateRecovery`) but has no dedicated Foundry test and was not exercised on mainnet.
+- The 7-day recovery lockout after a cancel is implemented in the contract (`cancelPending` / `initiateRecovery`) and covered by the Foundry test `testRecoveryCancelLocksRecoveryForSevenDays`: after a PQ-key cancel, `initiateRecovery` reverts `NotReady` immediately and at lockout expiry minus one second, and succeeds again once the 7 days pass. It was not exercised on mainnet.
 - PQ Saver SBT and check-in points have no monetary value.
 - Onchain activity is real but early (smoke transactions); no user, TVL, or revenue metrics are claimed.
 - The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout, key-removal confirmation) is in `app/src` and verified in a local production build plus a headless-browser check of the proof panel. As of 2026-12-31 14:00 UTC it was not yet on the public Pages build (`dfce621`); it publishes on the next push (`docs/VERIFICATION.md` §6 shows how to confirm from the served bundle). The wallet-gated flows were not walked through in a browser with a connected wallet.

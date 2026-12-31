@@ -20,7 +20,7 @@
 
 1. **Read the deployed code:** open the Sourcify link above — exact match for creation and runtime bytecode.
 2. **Run the tests:**
-   - `forge test -vvv` → 12 passed, 0 failed.
+   - `forge test -vvv` → 13 passed, 0 failed.
    - `cd app && pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` → 4 passed.
    - `cd app && pnpm build` → `tsc` + Vite build succeed.
 3. **Check the live precompile:** `cd app && pnpm exec tsx scripts/verify-precompile.ts` → `valid signature: true`, `tampered signature: false` (read-only, no funds).
@@ -36,7 +36,7 @@ Full commands, outputs, block numbers and untested paths: [`docs/VERIFICATION.md
 - Deposit OKB or USDT (hard caps: 20 OKB / 20,000 USDT). The first deposit mints the soulbound PQ Saver SBT.
 - **Withdrawals need both factors:** the bound EVM wallet must send the transaction (`msg.sender`), and a valid ML-DSA-65 signature is verified through the X Layer precompile `0x786C617965720000000000000000000000000100`.
 - Daily ML-DSA check-in builds an onchain streak and points (no monetary value).
-- Normal rotation: EVM + current PQ key, 48h delay. Recovery: EVM only, 7-day delay. The current PQ key can cancel either permissionlessly before finalization. After a recovery cancel, recovery is locked for 7 days (v2 fix; contract-enforced, no dedicated test yet).
+- Normal rotation: EVM + current PQ key, 48h delay. Recovery: EVM only, 7-day delay. The current PQ key can cancel either permissionlessly before finalization. After a recovery cancel, recovery is locked for 7 days (v2 fix; contract-enforced and covered by `testRecoveryCancelLocksRecoveryForSevenDays`, which proves `initiateRecovery` reverts `NotReady` until the lockout passes and succeeds again at expiry).
 - 0.25% withdrawal fee to an immutable `feeRecipient`. No admin, no upgrade, no yield.
 
 ## Frontend surfaces (read these too)
@@ -52,7 +52,7 @@ Full commands, outputs, block numbers and untested paths: [`docs/VERIFICATION.md
 Verified by a local production build and a headless-Chromium check of the proof panel (0 console errors, 9 tx links rendered from live reads); the wallet-gated flows were verified by code review and the build, not by a connected-wallet browser run.
 
 - **Own balances, not vault TVL.** The Vault tab reads `accounts(yourAddress)` and shows the connected account's own OKB and USDT with a `Key unlocked · can transact` / `Read-only · PQ key locked` / `Read-only · different key` badge, the registered key hash, and the recovery-lockout state.
-- **Live onchain proof panel.** Total OKB/USDT against both caps, the 0.25% fee, accrued fees, SBT, rotation/recovery delays, the precompile address and the nine real mainnet transactions, refreshed every 15 s. A failed RPC read is shown as a failure rather than filled with stale or guessed values.
+- **Live onchain proof panel.** Total OKB/USDT against both caps, the 0.25% fee, accrued fees, SBT, rotation/recovery delays, the precompile address and the nine real mainnet transactions, refreshed every 15 s. A failed RPC read is shown as a failure rather than filled with stale or guessed values. The panel is a read-only chain reader: its check-in note comes from onchain account state only (checked in today / needs a balance / account allows, sending also needs the unlocked key) and never assumes the PQ key is unlocked. Verified in headless Chromium with a connected mock wallet and no unlocked key: the panel showed `Read-only · PQ key locked` and the account-state note, 9 tx links, 0 console errors.
 - **Guarded check-in.** Disabled with the exact reason when the account already checked in today (UTC), has no balance, or the PQ key is locked.
 - **Amount handling.** Deposit/withdraw inputs clear only after a confirmed receipt; an over-balance amount is rejected client-side; **Max** fills the account's balance.
 - **Recovery lockout is visible.** Shown on the position card and the Rotation tab disables recovery initiation while the 7-day lock is active.
@@ -71,7 +71,7 @@ Finalize-after-ETA (48h/7d) and USDT deposit/withdraw are covered by Foundry tes
 
 ## Verification summary
 
-- `forge test -vvv` => 12/12 pass (re-run 2026-12-31).
+- `forge test -vvv` => 13/13 pass (re-run 2026-12-31; includes the 7-day recovery-lockout test).
 - `cd app && pnpm exec vitest run src/lib/mldsa.test.ts src/lib/digest.test.ts src/lib/vault.test.ts` => 4/4 pass (re-run 2026-12-31).
 - `cd app && pnpm build` => passes; `app/dist` is newer than every `app/src` file.
 - `cd app && pnpm exec tsx scripts/verify-precompile.ts` => `valid signature: true`, `tampered signature: false`.
@@ -89,9 +89,9 @@ Finalize-after-ETA (48h/7d) and USDT deposit/withdraw are covered by Foundry tes
 ## Known limitations / risks (honest)
 
 - Unaudited beta; hard caps limit loss. No admin, no upgrade, no yield.
-- If the EVM key is lost, funds are frozen in v1 — there is no EVM-owner recovery.
+- If the EVM key is lost, funds are frozen in v2 — there is no EVM-owner recovery.
 - If both the EVM and PQ keys are stolen, funds can be withdrawn.
-- 7-day recovery race: a stolen EVM key can initiate recovery; the current PQ key can cancel within the window. After a cancel, recovery is locked for 7 days; this lockout is implemented onchain but untested.
+- 7-day recovery race: a stolen EVM key can initiate recovery; the current PQ key can cancel within the window. After a cancel, recovery is locked for 7 days; this lockout is enforced onchain and covered by a Foundry test (`warp`, not exercised on mainnet).
 - Onchain activity is early: smoke txs are real but there are no external users, TVL or revenue metrics yet.
 - Demo film: motion graphics plus live-site stills with real TTS narration. It is not a screen recording and performs no wallet transaction on camera; the onchain evidence is the 9 real transactions, Sourcify and the test suites. Scenes 01–02 are labelled illustrations.
 - The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout) is in the repo and verified locally; as of 2026-12-31 14:00 UTC it is not yet on the public Pages URL. A connected-wallet browser walkthrough of those flows was not run.

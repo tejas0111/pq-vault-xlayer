@@ -92,10 +92,17 @@ function fmtPct(pct: number): string {
   if (pct < 0.01) return '<0.01%';
   return `${pct.toFixed(2)}%`;
 }
-function checkInEligibility(account: VaultAccount, canSign: boolean) {
+function checkInAccountState(account: VaultAccount) {
   const today = Math.floor(Date.now() / 86_400_000);
-  const checkedInToday = Number(account.lastCheckInDay) >= today;
-  const hasBalance = account.okbBalance + account.usdtBalance > 0n;
+  return {
+    today,
+    checkedInToday: Number(account.lastCheckInDay) >= today,
+    hasBalance: account.okbBalance + account.usdtBalance > 0n,
+  };
+}
+/** Eligibility for surfaces that know whether the registered key is unlocked (the check-in card, the handler). */
+function checkInEligibility(account: VaultAccount, canSign: boolean) {
+  const { today, checkedInToday, hasBalance } = checkInAccountState(account);
   if (checkedInToday) {
     return {
       eligible: false,
@@ -114,6 +121,13 @@ function checkInEligibility(account: VaultAccount, canSign: boolean) {
     return { eligible: false, checkedInToday, reason: 'Unlock the registered ML-DSA key to check in.' };
   }
   return { eligible: true, checkedInToday, reason: null };
+}
+/** Read-only note for the proof panel: account state only, so it never claims the PQ key is unlocked. */
+function checkInAccountNote(account: VaultAccount): string {
+  const { today, checkedInToday, hasBalance } = checkInAccountState(account);
+  if (checkedInToday) return `Already checked in today (UTC day ${today}). The next check-in opens after 00:00 UTC.`;
+  if (!hasBalance) return 'Check-in needs a positive vault balance. Deposit OKB or USDT first.';
+  return 'Account state allows a check-in today (UTC). Sending it also needs the registered ML-DSA key unlocked in this browser.';
 }
 
 /* ------------------------------------------------------------------ */
@@ -168,7 +182,7 @@ function LiveProofStrip({ onNavigate }: { onNavigate?: (tab: 'security' | 'docs'
       >
         <span className="mono-label">Contract tests</span>
         <span className="proof-link mt-1 group-hover:text-signal">
-          12/12 tests
+          13/13 tests
           <ChevronRight size={12} className="shrink-0 text-mute transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </button>
@@ -795,7 +809,9 @@ function LiveOnchainPanel({
 }) {
   const now = Math.floor(Date.now() / 1000);
   const lockActive = lockedUntil > BigInt(now);
-  const check = account ? checkInEligibility(account, true) : null;
+  // This panel is a read-only chain reader and does not know whether the PQ key is unlocked,
+  // so it reports account state only and never assumes canSign = true.
+  const checkNote = account ? checkInAccountNote(account) : null;
   const okbPct = meta ? pctOf(meta.totalOkb, meta.maxOkb) : 0;
   const usdtPct = meta ? pctOf(meta.totalUsdt, meta.maxUsdt) : 0;
 
@@ -973,9 +989,7 @@ function LiveOnchainPanel({
                 <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
                   {account.pqKeyHash === ZERO
                     ? 'No PQ key registered for this address yet. Points, streak and check-in begin after registration.'
-                    : check?.eligible
-                      ? 'Onchain check-in is available today (UTC). Signing it needs the unlocked registered key.'
-                      : check?.reason}
+                    : checkNote}
                 </p>
                 <p className="mt-1.5 text-[11.5px] leading-relaxed text-mute">
                   Recovery lockout:{' '}
@@ -1637,7 +1651,7 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                   </div>
                 </dl>
                 <p className="mt-3 border-t border-line pt-3">
-                  No admin. No upgrade. Not audited. If you lose the EVM key, funds are frozen in v1.
+                  No admin. No upgrade. Not audited. If you lose the EVM key, funds are frozen in v2.
                 </p>
               </section>
             </>

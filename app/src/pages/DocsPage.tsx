@@ -12,7 +12,7 @@ const STEPS = [
 
 const DISCLOSURES = [
   'Unaudited beta. No admin, no upgrade, no yield. Hard caps limit loss.',
-  'Losing the EVM key freezes funds in v1. Losing the PQ key can be recovered with the EVM wallet after 7 days.',
+  'Losing the EVM key freezes funds in v2. Losing the PQ key can be recovered with the EVM wallet after 7 days.',
   'Losing both keys means funds can be taken. Never share your passphrase, secret key, or backup file.',
   'PQ Saver SBT and points have no monetary value; they are activity receipts.',
   'No EVM private key or seed phrase is ever requested by this app.',

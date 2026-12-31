@@ -271,7 +271,7 @@ export function SecurityPage() {
         <ul className="mt-3 grid list-disc gap-x-8 gap-y-1.5 pl-5 text-xs leading-relaxed text-bone-dim md:grid-cols-2">
           <li>Not audited. Beta TVL caps are hard and immutable for a reason. Use small amounts.</li>
           <li>No yield in v1. This is a security vault, not an investment product.</li>
-          <li>If the EVM key is lost, funds are frozen in v1. There is no EVM-owner recovery.</li>
+          <li>If the EVM key is lost, funds are frozen in v2. There is no EVM-owner recovery.</li>
           <li>If both EVM and PQ keys are stolen, funds can be withdrawn. No contract can stop that.</li>
           <li>A stolen EVM key can initiate recovery, but the current PQ key can cancel within 7 days.</li>
           <li>USDT issuer risk, X Layer network/RPC risk, browser key-management risk.</li>

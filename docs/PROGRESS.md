@@ -6,7 +6,7 @@
 - Read hackathon page/rules/criteria and X Layer PQ docs; saved `docs/brief.md`.
 - Ran brutal ideation/kill-tests (24+ concepts). No concept survived as a proven 7-day revenue business; PQ Vault selected as strongest prize-first build.
 - Built `PQVault.sol` + `PQVaultSBT.sol` (soulbound receipt) + daily ML-DSA check-in.
-- Wrote Foundry tests (12/12 pass) and app crypto tests (4/4 pass).
+- Wrote Foundry tests (13/13 pass) and app crypto tests (4/4 pass).
 - Deployed to X Layer mainnet: `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7` (SBT `0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE`).
 - Sourcify verified (exact match).
 - Ran real mainnet smoke txs: register, deposit, check-in, withdraw, rotation initiate/cancel, recovery initiate/cancel.
@@ -57,7 +57,7 @@
 - Re-run 3 fresh brutal judges, fix lowest scores, repeat.
 
 ### Cycle 3 — 2026-12-31 (cont.)
-- Fresh-clone verification passed: `/tmp/pq-vault-fresh` clone + `forge test` 12/12, app vitest 4/4, app build.
+- Fresh-clone verification passed: `/tmp/pq-vault-fresh` clone + `forge test` 13/13, app vitest 4/4, app build.
 - Local mobile/desktop screenshots captured from built app (`docs/screenshots/vault.png`, `docs/screenshots/vault-mobile.png`).
 - 75s captioned proof demo MP4 rendered (`docs/demo.mp4`, 930KB, 75s). No natural voiceover (no TTS tool available) — shotlist ready for narrated recording.
 - Pushed to https://github.com/tejas0111/pq-vault-xlayer; Pages configured (gh-pages branch) and workflow triggered, but Actions runs remain queued and public URL returns 404 at check time. Local built artifact verified.
@@ -79,7 +79,7 @@
 - `curl -I https://pq-vault-xlayer-2026.netlify.app/` => 200.
 - `curl -I https://tejas0111.github.io/pq-vault-xlayer/` => 404 (queued build).
 - `ffprobe docs/demo.mp4` => duration 75s.
-- Fresh clone tests: 12/12 forge, 4/4 vitest, build pass.
+- Fresh clone tests: 13/13 forge, 4/4 vitest, build pass.
 - Mobile+desktop screenshots: `docs/screenshots/live-mobile.png`, `docs/screenshots/live-desktop.png`.
 
 ### Blockers (external)

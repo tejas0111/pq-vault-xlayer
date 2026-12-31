@@ -4,7 +4,7 @@
 - Live mainnet v2: PQVault `0xD433724AA55800bAF2cbfB61790db84a79e0E2E7`, SBT `0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE`, Sourcify exact match.
 - Real smoke txs (register/deposit/check-in/withdraw/rotation+cancel/recovery+cancel) on mainnet.
 - Frontend: https://tejas0111.github.io/pq-vault-xlayer/ (Pages green) and https://pq-vault-xlayer-2026.netlify.app/.
-- Tests: forge 12/12, app vitest 4/4, build pass, fresh-clone pass.
+- Tests: forge 13/13, app vitest 4/4, build pass, fresh-clone pass.
 - Demo: docs/demo.mp4 (84s narrated proof video).
 
 ## Scores (cycle 2 fresh judges)

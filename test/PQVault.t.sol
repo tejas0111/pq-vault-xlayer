@@ -269,6 +269,61 @@ contract PQVaultTest is Test {
         assertEq(a.pqNonce, 3);
     }
 
+    function testRecoveryCancelLocksRecoveryForSevenDays() public {
+        _register(alice, pk, block.timestamp + 1 hours);
+        _register(bob, pk2, block.timestamp + 1 hours);
+        _depositOKB(alice, 1 ether);
+        uint256 deadline = block.timestamp + 1 hours;
+        bytes32 oldKh = keccak256(pk);
+        bytes32 newKh = keccak256(pk2);
+
+        // EVM-only recovery opened while the PQ key is still held.
+        vm.prank(alice);
+        vault.initiateRecovery(pk2);
+        PQVault.Account memory a = vault.getAccount(alice);
+        assertEq(a.pendingKind, 2);
+        assertEq(a.pqNonce, 2);
+        assertEq(vault.recoveryLockedUntil(alice), 0);
+
+        // The current PQ key cancels it (relayed by bob, so cancellation is permissionless).
+        bytes32 c = _digest(PQVault.Action.CancelPending, alice, oldKh, address(0), 0, newKh, 2, deadline);
+        vault.setValidDigest(c, true);
+        vm.prank(bob);
+        vault.cancelPending(alice, pk, sig, deadline);
+
+        uint64 lockUntil = vault.recoveryLockedUntil(alice);
+        assertEq(vault.RECOVERY_DELAY(), 7 days);
+        assertEq(lockUntil, uint64(block.timestamp + 7 days));
+        a = vault.getAccount(alice);
+        assertEq(a.pendingKeyHash, bytes32(0));
+        assertEq(a.pqNonce, 3);
+
+        // A stolen EVM key cannot immediately re-arm recovery: blocked at once and one second before expiry.
+        vm.prank(alice);
+        vm.expectRevert(PQVault.NotReady.selector);
+        vault.initiateRecovery(pk2);
+
+        vm.warp(lockUntil - 1);
+        vm.prank(alice);
+        vm.expectRevert(PQVault.NotReady.selector);
+        vault.initiateRecovery(pk2);
+
+        // The lockout is per-account: bob, who never cancelled a recovery, is unaffected.
+        assertEq(vault.recoveryLockedUntil(bob), 0);
+
+        // Once the 7-day lockout has passed, recovery can be initiated again.
+        bytes memory pk3 = new bytes(1952);
+        pk3[0] = 0x44;
+        vm.warp(lockUntil);
+        vm.prank(alice);
+        vault.initiateRecovery(pk3);
+        a = vault.getAccount(alice);
+        assertEq(a.pendingKind, 2);
+        assertEq(a.pendingKeyHash, keccak256(pk3));
+        assertEq(a.pqNonce, 4);
+        assertEq(a.pendingEta, uint64(lockUntil + 7 days));
+    }
+
     function testRecoveryFinalizeAfterDelayAndCancelAfterEtaReverts() public {
         _register(alice, pk, block.timestamp + 1 hours);
         _depositOKB(alice, 1 ether);

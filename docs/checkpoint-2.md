@@ -4,7 +4,7 @@
 - STOP file: absent. Deadline: 2027-01-06 23:59 UTC.
 - Live site: https://tejas0111.github.io/pq-vault-xlayer/ (HTTP 200, assets 200). CI/Pages green.
 - Contract v2: 0xD433724AA55800bAF2cbfB61790db84a79e0E2E7 (Sourcify exact match), SBT 0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE.
-- Tests: forge 12/12, vitest 4/4, build pass, fresh-clone pass.
+- Tests: forge 13/13, vitest 4/4, build pass, fresh-clone pass.
 - Demo: docs/demo.mp4 (84s, H.264+AAC narration) + shotlist.
 - Real mainnet smoke txs recorded (register/deposit/check-in/withdraw/rotation+cancel/recovery+cancel).
 

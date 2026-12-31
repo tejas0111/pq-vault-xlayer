@@ -20,7 +20,7 @@ _Captured: 2026-12-30/31 (session). Sources linked; facts marked verified vs inf
 | **Level of commercialization** | clear target audience, viable business model, credible path to long-term operation | X Layer savers/PQ traders; 0.25% withdrawal fee (immutable onchain), hard caps; roadmap: yield share, white-label vaults |
 | **User and onchain activity** | real user growth/retention and onchain engagement | Mainnet contract + real txs (register/deposit/check-in/withdraw/rotate/cancel/recovery/cancel); PQ Saver SBT + daily ML-DSA check-in for repeat activity; open for real users |
 | **Post-quantum integration** | mainnet PQ capabilities, PQ SDK, innovative experiences around OKX Wallet upcoming PQ upgrade, SBTs, other ecosystem features | Direct ML-DSA-65 precompile verification in vault; browser ML-DSA keygen/sign; PQ action digests; PQ Saver SBT; rotation/recovery UX for PQ keys |
-| **Completeness and UX** | working build, smooth flows | Foundry tests 12/12, app tests 4/4, deployed/verified mainnet, frontend, docs, demo script |
+| **Completeness and UX** | working build, smooth flows | Foundry tests 13/13, app tests 4/4, deployed/verified mainnet, frontend, docs, demo script |
 
 ## X Layer PQ facts (verified)
 
