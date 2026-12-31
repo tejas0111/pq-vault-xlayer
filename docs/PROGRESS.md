@@ -179,3 +179,7 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Fresh judges: 17/40 sponsor, 17/40 veteran, 20/40 skeptic (avg 4.5/10). No score gain; traction/users remains external blocker.
 - Fixed stale JUDGE_PACKET deployment notes (Pages now live).
 - Alternate traction path: TRY_IT.md published; onchain status/verify scripts; honest proof labeling. Outreach remains user-action blocked.
+
+### Cycle 11 — 2026-12-31
+- Added docs/PILOT.md: honest public pilot log (empty) + verifiable participation instructions.
+- No fake users/txs added. Outreach remains user-action blocked.
