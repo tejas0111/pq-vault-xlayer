@@ -2,6 +2,8 @@
 
 This is a real X Layer mainnet beta. Use small amounts you can afford to lose. No admin, no upgrade, no yield.
 
+**Pilot offer (for X Layer teams/treasuries):** use PQ Vault as a capped two-factor vault for a small treasury test. You get verifiable onchain ML-DSA withdrawal proof, a live UI, and a public tx log. We do not fabricate users or metrics.
+
 ## Fastest path (browser)
 1. Open https://tejas0111.github.io/pq-vault-xlayer/
 2. Connect OKX Wallet / MetaMask on **X Layer mainnet (chain 196)**.

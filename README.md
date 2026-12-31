@@ -116,10 +116,11 @@ Full commands, outputs, tx hashes and untested paths: [docs/VERIFICATION.md](doc
 | Explorer | `https://www.okx.com/web3/explorer/xlayer` |
 
 
-## Try it / verify
+## Try it / verify (B2B pilot-ready)
 
 - **Browser:** https://tejas0111.github.io/pq-vault-xlayer/ (X Layer mainnet, chain 196)
 - **Step-by-step:** [`docs/TRY_IT.md`](docs/TRY_IT.md)
+- **Pilot offer (teams/treasuries):** run a capped beta vault, verify ML-DSA two-factor withdrawals on mainnet, and record real tx evidence in [`docs/PILOT.md`](docs/PILOT.md) (no fake users).
 - **Public pilot log (real users only):** [`docs/PILOT.md`](docs/PILOT.md)
 - **Onchain status script:** `cd app && npx tsx scripts/status.ts`
 - **Precompile proof:** `cd app && npx tsx scripts/verify-precompile.ts`

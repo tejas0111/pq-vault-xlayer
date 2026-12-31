@@ -196,3 +196,8 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 ### Cycle 15 — 2026-12-31
 - Added README try-it/verify/pilot links. Re-verified Pages 200, tests green.
 - No further non-blocked score-moving work identified (external outreach/users required).
+
+### Cycle 16 — 2026-12-31 (strategy change: no score gain in 10 cycles)
+- Scores stuck ~17-20/40 across 10+ judge cycles. Root cause: commercialization/traction criteria require external users/revenue evidence; cannot fake.
+- Strategy change: reposition as B2B/team-treasury pilot (clear buyer, pilot CTA, verifiable proof flow) instead of generic "savers" pitch; keep product honest/unaudited.
+- Action this cycle: sharpen B2B pilot positioning in README/TRY_IT/PILOT docs.
