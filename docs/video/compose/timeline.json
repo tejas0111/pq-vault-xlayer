@@ -1,0 +1,18 @@
+{
+  "title": "PQ Vault — Launch Film",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total": 85.0,
+  "voice": "en-US-AndrewNeural",
+  "scenes": [
+    { "id": "s1", "start": 0.0,  "dur": 5.8,  "vo": 0.5,  "chapter": "01 — The problem" },
+    { "id": "s2", "start": 5.8,  "dur": 5.5,  "vo": 0.45, "chapter": "02 — The old way" },
+    { "id": "s3", "start": 11.3, "dur": 8.6,  "vo": 0.55, "chapter": "03 — The vault" },
+    { "id": "s4", "start": 19.9, "dur": 15.4, "vo": 0.65, "chapter": "04 — Two gates" },
+    { "id": "s5", "start": 35.3, "dur": 13.6, "vo": 0.7,  "chapter": "05 — Onchain proof" },
+    { "id": "s6", "start": 48.9, "dur": 9.1,  "vo": 0.55, "chapter": "06 — SBT & check-in" },
+    { "id": "s7", "start": 58.0, "dur": 14.8, "vo": 0.5,  "chapter": "07 — Rotation & recovery" },
+    { "id": "s8", "start": 72.8, "dur": 12.2, "vo": 0.6,  "chapter": "08 — The fine print" }
+  ]
+}

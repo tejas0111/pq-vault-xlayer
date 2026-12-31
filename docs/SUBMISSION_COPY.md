@@ -1,6 +1,6 @@
 # PQ Vault — Submission Form Copy
 
-Copy-ready answers for the X Layer × Pump.fun Post-Quantum Ecosystem Hackathon form. Everything below is limited to what is built, deployed, and verifiable in this repo. Replace `<>` placeholders before submitting.
+Copy-ready answers for the X Layer × Pump.fun Post-Quantum Ecosystem Hackathon form. Everything below is limited to what is built, deployed, and verifiable in this repo; no placeholders remain. If the form requires a hosted demo-video URL, upload `docs/demo.mp4` and paste the link in the Demo video section.
 
 ## Project name
 
@@ -20,6 +20,8 @@ On top of the security core:
 - **Daily ML-DSA check-in** — one PQ-verified transaction per UTC day builds an onchain streak and points (no monetary value).
 - **Key rotation** — normal rotation requires EVM + current PQ key and waits 48 hours; recovery requires only the EVM wallet and waits 7 days. The current PQ key can cancel either permissionlessly before finalization. After a recovery cancel, recovery is locked for 7 days (v2 fix) so a stolen EVM key cannot grief-loop re-arm recovery.
 - **Hard caps and fee** — 20 OKB and 20,000 USDT deposit caps, 0.25% withdrawal fee accrued to an immutable `feeRecipient`, no admin, no upgrade, no yield.
+
+The web app shows the connected account's own vault balances (`accounts(yourAddress)`) with unlocked / key-locked / different-key states, the registered key hash and the recovery-lockout state. A live onchain proof panel reads totals against both caps, the fee, accrued fees, SBT, delays, the precompile and the nine real mainnet transactions straight from the chain, and reports a failed RPC read rather than guessing. Check-in is disabled with the exact reason when it is already done for the UTC day, the balance is zero or the key is locked; deposit/withdraw amounts clear only after a confirmed receipt and over-balance amounts are rejected; removing a browser key asks for confirmation; the Security verify reports failures too.
 
 The repo contains the Solidity contracts, 12 Foundry tests, a Vite/React frontend with 4 crypto tests, deployment and verification scripts, and real X Layer mainnet smoke transactions.
 
@@ -71,17 +73,21 @@ Checks:
 
 ## Demo video
 
-`<DEMO_VIDEO_URL — pending>` (shotlist: `docs/DEMO_VIDEO_SHOTLIST.md`)
+`docs/demo.mp4` in the repo — 85.0 s, 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo (27.5 MB). Eight scenes: the problem, the old way, the vault, two gates, onchain proof, SBT and check-in, rotation and recovery, fine print and close. Real narration (edge-tts `en-US-AndrewNeural`) over an original synthesized score, with motion graphics and 2× stills of the live site. It is not a screen recording and not a recorded wallet session; scenes 01–02 are labelled illustrations, scene 04 shows the contract's real `InvalidKey` / `InvalidSignature` errors from a passing Foundry test, scene 05 lists the nine confirmed mainnet transactions and Sourcify fields, and finalize-after-delay / the 7-day recovery lock are stated on screen as test-covered contract logic. No user counts, TVL, volume, revenue, audit or yield claims appear in the film.
+
+- Narration stem: `docs/demo-voiceover.mp3` (85.0 s, 48 kHz stereo). Editable sources: `docs/video/` (`script.md`, `compose/`, `audio/`, `assets/`, `stills/`; rebuild steps in `docs/video/README.md`). Shotlist and truth notes: `docs/DEMO_VIDEO_SHOTLIST.md`.
+- Hosted URL: not uploaded yet. If the form requires a link, upload `docs/demo.mp4` and paste the URL here.
 
 ## Links
 
 - Repo: https://github.com/tejas0111/pq-vault-xlayer
-- Live app: `<LIVE_APP_URL — pending>`
+- Live app: https://tejas0111.github.io/pq-vault-xlayer/ (backup: https://pq-vault-xlayer-2026.netlify.app/)
 - Contract on X Layer explorer: https://www.okx.com/web3/explorer/xlayer/evm/address/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
 - Sourcify: https://sourcify.dev/server/v2/contract/196/0xD433724AA55800bAF2cbfB61790db84a79e0E2E7
 - Deploy tx: `0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e` (explorer: https://www.okx.com/web3/explorer/xlayer)
-- Demo script (long form): `docs/DEMO_SCRIPT.md`
+- Launch film: `docs/demo.mp4`, voiceover stem `docs/demo-voiceover.mp3`, sources `docs/video/script.md` and `docs/video/`
 - Launch film shotlist: `docs/DEMO_VIDEO_SHOTLIST.md`
+- Long-form demo script: `docs/DEMO_SCRIPT.md`
 
 ## Honest limitations
 
@@ -89,7 +95,10 @@ Checks:
 - If the EVM key is lost, funds are frozen in v1 — there is no EVM-owner recovery.
 - If both the EVM and PQ keys are stolen, funds can be withdrawn.
 - A stolen EVM key can initiate recovery; the current PQ key can cancel within 7 days. If the PQ key is also lost, the attacker can finalize after 7 days. After a recovery cancel, recovery is locked for 7 days.
-- Finalizing rotation/recovery after the delay is covered by Foundry tests (`warp`); it was not waited out on mainnet.
+- Finalizing rotation/recovery after the delay is covered by Foundry tests (`warp`); it was not waited out on mainnet. Likewise, USDT deposit/withdraw is covered by Foundry tests only, with no USDT smoke transaction.
+- The 7-day recovery lockout after a cancel is implemented in the contract (`cancelPending` / `initiateRecovery`) but has no dedicated Foundry test and was not exercised on mainnet.
 - PQ Saver SBT and check-in points have no monetary value.
 - Onchain activity is real but early (smoke transactions); no user, TVL, or revenue metrics are claimed.
+- The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout, key-removal confirmation) is in `app/src` and verified in a local production build plus a headless-browser check of the proof panel. As of 2026-12-31 14:00 UTC it was not yet on the public Pages build (`dfce621`); it publishes on the next push (`docs/VERIFICATION.md` §6 shows how to confirm from the served bundle). The wallet-gated flows were not walked through in a browser with a connected wallet.
+- The demo film is motion graphics plus live-site stills with TTS narration; it is not a screen recording, and no wallet transaction is performed on camera.
 - USDT issuer, X Layer network/RPC, and browser key-management risks apply.

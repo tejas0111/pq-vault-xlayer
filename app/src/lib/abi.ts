@@ -15,6 +15,7 @@ export const pqVaultAbi = parseAbi([
   'function quoteFee(uint256 amount) view returns (uint256)',
   'function accounts(address) view returns (bytes32 pqKeyHash, bytes32 pendingKeyHash, uint64 pendingEta, uint8 pendingKind, uint256 pqNonce, uint256 okbBalance, uint256 usdtBalance, uint64 lastCheckInDay, uint64 streak, uint256 points)',
   'function feeRecipient() view returns (address)',
+  'function FEE_BPS() view returns (uint256)',
   'function sbt() view returns (address)',
   'function totalOkb() view returns (uint256)',
   'function totalUsdt() view returns (uint256)',

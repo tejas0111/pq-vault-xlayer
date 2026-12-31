@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { hexToBytes, zeroAddress, type Hex } from 'viem';
-import { Check, ExternalLink, Hourglass, KeyRound, RefreshCw, Undo2 } from 'lucide-react';
+import { Check, ExternalLink, Hourglass, KeyRound, Lock, RefreshCw, Undo2 } from 'lucide-react';
 import { useKeyring } from '../keyring/KeyringProvider.js';
 import { useEvmWallet } from '../wallet/EvmWalletProvider.js';
 import { EXPLORER, VAULT_ADDRESS, publicClient } from '../config.js';
@@ -158,6 +158,18 @@ export function RotationPage() {
   const pending = !!account && account.pendingKeyHash !== ZERO;
   const remaining = pending && account ? account.pendingEta - BigInt(now) : 0n;
   const kind = account?.pendingKind === 2 ? 'Recovery' : 'Normal rotation';
+  const lockActive = lockedUntil > BigInt(now);
+  const lockRemaining = lockActive ? lockedUntil - BigInt(now) : 0n;
+  const lockUntilLabel = new Date(Number(lockedUntil) * 1000).toUTCString();
+  const registrationReason = !account
+    ? 'Reading account…'
+    : account.pqKeyHash === ZERO
+      ? 'Register a PQ key on the Vault tab first.'
+      : pending
+        ? 'A key change is already pending. Cancel or finalize it first.'
+        : null;
+  const recoveryBlockedReason =
+    registrationReason ?? (lockActive ? `Recovery is locked for ${formatRemaining(lockRemaining)} (until ${lockUntilLabel}).` : null);
 
   return (
     <div className="space-y-6">
@@ -171,6 +183,38 @@ export function RotationPage() {
           7 days; your current PQ key can cancel either one before finalization.
         </p>
       </header>
+
+      {lockActive && (
+        <section
+          role="status"
+          aria-labelledby="recovery-lock-heading"
+          className="rounded-2xl border border-warn/35 bg-warn/[0.06] p-5 sm:p-6"
+        >
+          <div className="flex items-start gap-3.5">
+            <span
+              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-warn/30 bg-warn/[0.08] text-warn"
+              aria-hidden="true"
+            >
+              <Hourglass size={16} />
+            </span>
+            <div className="min-w-0">
+              <p className="eyebrow text-warn">Recovery lockout active</p>
+              <h3 id="recovery-lock-heading" className="mt-1.5 text-base font-semibold tracking-[-0.015em] text-bone">
+                Recovery is locked for {formatRemaining(lockRemaining)}
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-bone-dim">
+                The contract&apos;s{' '}
+                <code className="code-inline">recoveryLockedUntil(account)</code> is{' '}
+                <time dateTime={new Date(Number(lockedUntil) * 1000).toISOString()} className="font-mono text-bone">
+                  {lockUntilLabel}
+                </time>
+                . A cancelled recovery starts a 7-day cooldown that blocks a new EVM-only recovery. Normal rotation with your
+                EVM wallet + current PQ key is still available below.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {pending && account && (
         <section className="rounded-2xl border border-warn/35 bg-warn/[0.06] p-5 sm:p-6" aria-label="Pending key change">
@@ -268,7 +312,7 @@ export function RotationPage() {
             <div className="rounded-xl border border-line bg-ink-950/50 p-3.5">
               <button
                 type="button"
-                disabled={busy || !signer || !newPublicKey || pending}
+                disabled={busy || !signer || !newPublicKey || !!registrationReason}
                 onClick={() => void run('Normal rotation initiated', () => initiateRotation(signer!, hexToBytes(newPublicKey!)))}
                 className="btn btn-bone w-full sm:w-auto"
               >
@@ -277,11 +321,16 @@ export function RotationPage() {
               <p className="mt-2 text-[11.5px] leading-relaxed text-mute">
                 48-hour delay. Current PQ key can cancel before finalization.
               </p>
+              {registrationReason && (
+                <p className="mt-1.5 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-warn">
+                  <Lock size={12} className="mt-0.5 shrink-0" aria-hidden="true" /> {registrationReason}
+                </p>
+              )}
             </div>
             <div className="rounded-xl border border-warn/25 bg-warn/[0.04] p-3.5">
               <button
                 type="button"
-                disabled={busy || !tx || !newPublicKey || pending || lockedUntil > BigInt(now)}
+                disabled={busy || !tx || !newPublicKey || !!recoveryBlockedReason}
                 onClick={() => void run('Recovery initiated', () => initiateRecovery(tx!, hexToBytes(newPublicKey!)))}
                 className="btn btn-ghost-warn w-full sm:w-auto"
               >
@@ -291,6 +340,11 @@ export function RotationPage() {
                 7-day delay. Use if the current PQ key is lost. A stolen EVM key can initiate this, but the current PQ key can
                 cancel permissionlessly before finalization.
               </p>
+              {recoveryBlockedReason && (
+                <p role="status" className="mt-1.5 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-warn">
+                  <Lock size={12} className="mt-0.5 shrink-0" aria-hidden="true" /> {recoveryBlockedReason}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -317,7 +371,13 @@ export function RotationPage() {
             </div>
             <div>
               <dt className="mono-label">Recovery lockout</dt>
-              <dd className="mt-1 font-mono text-sm text-bone">{lockedUntil > 0n ? (lockedUntil > BigInt(now) ? 'active until ' + new Date(Number(lockedUntil) * 1000).toUTCString() : 'expired') : 'none'}</dd>
+              <dd className={`mt-1 font-mono text-sm ${lockActive ? 'text-warn' : 'text-bone'}`}>
+                {lockedUntil === 0n
+                  ? 'none'
+                  : lockActive
+                    ? `active until ${lockUntilLabel} (${formatRemaining(lockRemaining)} left)`
+                    : 'expired'}
+              </dd>
             </div>
           </dl>
         </div>

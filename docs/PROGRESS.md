@@ -129,6 +129,22 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Premium human screen-recorded voiceover: no recording/TTS human pipeline. Alternate path: 84s narrated AAC video generated from real screenshots/tx evidence + shotlist for human re-record.
 - Final submission: manual form only.
 
-### Cycle 6 — 2026-12-31
-- Produced real screen-captured narrated demo: Playwright Chromium recording of live GitHub Pages site muxed with AAC voiceover (edge-tts, en-US-GuyNeural). `docs/demo.mp4` = 84s, H.264+AAC, 4.4MB.
-- External blockers remain: real external users/outreach and manual form submission. No STOP file.
+### Cycle 6 — first pass (2026-12-31, superseded)
+- Produced an interim screen-captured narrated demo: Playwright Chromium capture of the live GitHub Pages site muxed with AAC voiceover (edge-tts, en-US-GuyNeural). `docs/demo.mp4` = 84s, H.264+AAC, 4.4MB.
+- Superseded later the same day by the 85s launch film below; the 84s file and the `docs/video_frames/` stills are no longer in the repo.
+
+### Cycle 6 — final (2026-12-31)
+
+**Research done.** `docs/RESEARCH.md` (11:32–12:00 UTC): re-verified event rules/rubric/submission form and the 2027-01-06 23:59 UTC deadline (6.1 days left at time of writing); competitive scan of Lattice (pre-launch, same two-signature vault thesis), VECT/QBOUNTY, QFun, PQ20, QINX, the OKX PQ stack and adjacent-chain vaults; measured our own baseline from chain reads (0.001 OKB TVL, 0 accrued USDT fees, lifetime fee at both caps ≈ $55); tested free TTS options and picked edge-tts `en-US-AndrewNeural`; drafted five UX/commercial upgrades and recorded search limits. No fabricated metrics.
+
+**Repo cleaned.** `.gitignore` rewritten (tracked `.env.example` kept, `tmp/`, `*.tsbuildinfo`, `.netlify/`, `app/dist/` ignored); removed `docs/video_frames/` stills; added `docs/video/` film sources (script, compose stage, per-scene audio, site captures, stills), `docs/demo-voiceover.mp3`, `docs/RESEARCH.md`; added `.env.example` files. `docs/demo.mp4` grew from 4.4 MB to 27.5 MB (accepted, linked as the release film).
+
+**Web UX improved** (`app/src`, verified in a local production build): Vault tab shows the connected account's own OKB/USDT balances (`accounts(yourAddress)`) with unlocked / key-locked / different-key badges and the recovery-lockout state; new "Live onchain proof" panel reads totals vs caps, fee, accrued fees, SBT, delays, precompile and 9 real tx links straight from the chain (15 s refresh, shows RPC failure instead of guessing); check-in disabled with an exact reason (already checked in today UTC / no balance / key locked); deposit/withdraw inputs clear only after a confirmed receipt; over-balance blocked and Max fills the balance; key removal asks for confirmation; Security verify reports failures as well as success.
+
+**85s cinematic narrated demo produced.** `docs/demo.mp4`: 85.0 s, 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo, 27.5 MB. Eight scenes (problem → old way → vault → two gates → onchain proof → SBT/check-in → rotation/recovery → fine print); real TTS narration `en-US-AndrewNeural` over an original synthesized score/SFX; motion graphics plus 2× live-site stills; nine confirmed mainnet txs, Sourcify fields and test counts on screen; scenes 01–02 labelled illustrations, not a screen recording. Stem `docs/demo-voiceover.mp3`; sources `docs/video/` (`script.md`, `compose/`, `audio/`, `stills/`); EDL/truth notes `docs/DEMO_VIDEO_SHOTLIST.md`.
+
+**Verified.** `forge test` 12 passed / 0 failed / 0 skipped (re-run 2026-12-31); vitest 4/4 (re-run 19:28 IST); `pnpm build` passes (re-run 19:45 IST, 6.13 s, bundle `index-ByMxfAW_.js`), dist newer than all of `app/src`; `verify-precompile.ts` at block 79957043 → valid `true`, tampered `false`; `cast receipt` status `true` for all 9 mainnet hashes (re-checked 14:09 UTC); onchain reads `totalOkb` 1e15, `accruedFeesOkb` 2.5e12, `totalUsdt` 0; `ffprobe` 85.000 s / 1920×1080 / 30 fps / H.264 High/yuv420p + AAC-LC 48 kHz, `ffmpeg -f null -` exit 0; headless Chromium on the local production build: "Live onchain proof" panel renders with live reads and 9 tx links, 0 console errors; GitHub Pages + Netlify both HTTP 200; CI/Deploy Pages green on `dfce621`.
+
+**Unresolved / not claimed.** The UX pass is in the working tree and **not on the public Pages build yet** (`dfce621` serves the older bundle); it publishes on the next push. Wallet-gated flows were verified by code review + build, not by a connected-wallet browser run. No external users, TVL growth, revenue or audit. No hosted video URL (upload `docs/demo.mp4` when the form asks).
+
+**Blockers (external, unchanged).** Real outreach/users need the user's own X/Telegram accounts; final Google Form submission is manual; a human-recorded screen walkthrough has not been produced.

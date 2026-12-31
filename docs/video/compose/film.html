@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PQ Vault — Launch Film</title>
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f130f" stroke="rgba(239,233,220,0.24)"/>
+      <path d="M11 14V11.5C11 8.46 13.24 6 16 6C18.76 6 21 8.46 21 11.5V14" stroke="#d6ff3f" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <rect x="8.5" y="14" width="15" height="11.5" rx="2.6" fill="#efe9dc"/>
+      <circle cx="16" cy="18.8" r="1.9" fill="#0f130f"/>
+      <rect x="15.1" y="19.2" width="1.8" height="3.6" rx="0.9" fill="#0f130f"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/>
+      <circle cx="16.5" cy="7.5" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+      <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <circle cx="5.5" cy="6.5" r="1.7"/><circle cx="10.2" cy="6.5" r="1.7"/><circle cx="14.8" cy="6.5" r="1.7"/><circle cx="19.5" cy="6.5" r="1.7"/>
+        <circle cx="5.5" cy="12" r="1.7"/><circle cx="10.2" cy="12" r="1.7"/><circle cx="14.8" cy="12" r="1.7"/><circle cx="19.5" cy="12" r="1.7"/>
+        <circle cx="5.5" cy="17.5" r="1.7"/><circle cx="10.2" cy="17.5" r="1.7"/><circle cx="14.8" cy="17.5" r="1.7"/><circle cx="19.5" cy="17.5" r="1.7"/>
+      </g>
+    </symbol>
+    <symbol id="i-device" viewBox="0 0 24 24">
+      <rect x="6" y="2.5" width="12" height="19" rx="3"/><rect x="9" y="5.5" width="6" height="4.5" rx="1"/><circle cx="12" cy="16" r="1.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="bg"></div>
+  <div id="glowA"></div>
+
+  <!-- ================= S1 — THE STOLEN KEY ================= -->
+  <div class="scene" id="s1" style="display:none">
+    <div class="abs" id="s1-l1">One stolen key.</div>
+    <div class="abs serif" id="s1-l2">Empty wallet.</div>
+    <div class="abs" id="s1-rule"></div>
+    <div class="abs mono" id="s1-note"><span class="sq"></span>Illustration &middot; re-creation, not a real account</div>
+
+    <div class="abs" id="s1-stage" style="left:880px;top:110px;width:960px;height:860px;perspective:1700px">
+      <div class="abs" id="s1-glow" style="left:180px;top:120px;width:680px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,124,.38),transparent 70%);filter:blur(26px);opacity:0"></div>
+      <div class="abs glass" id="s1-back" style="left:254px;top:214px;width:540px;height:372px;border-radius:30px;opacity:.32;transform:rotate(-4.5deg)"></div>
+      <div class="abs glass" id="s1-card" style="left:220px;top:164px;width:540px;height:372px;border-radius:30px;padding:34px 38px;overflow:hidden;transform-style:preserve-3d">
+        <div class="abs" id="s1-wash" style="left:0;top:0;right:0;bottom:0;border-radius:30px;background:radial-gradient(120% 110% at 18% 0%,rgba(255,138,124,.32),transparent 62%);opacity:0"></div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:center">
+          <div class="mono" style="font-size:12.5px;color:#979e91">Savings wallet</div>
+          <div class="pill" style="font-size:10.5px;padding:5px 11px;border-color:rgba(255,138,124,.42);color:#ff8a7c"><span class="dot" style="background:#ff8a7c"></span>EVM key only</div>
+        </div>
+        <div id="s1-balwrap">
+          <div id="s1-bal">8.500</div>
+          <div style="font-size:28px;font-weight:500;color:#979e91">OKB</div>
+        </div>
+        <div id="s1-barwrap"><div id="s1-bar"></div></div>
+        <div id="s1-rowbottom">
+          <span class="mono" id="s1-prot" style="font-size:10.5px;color:#979e91">Protected by &middot; EVM private key</span>
+          <span class="mono" id="s1-stolen" style="position:absolute;left:0;top:0;font-size:10.5px;color:#ff8a7c;opacity:0">Private key copied</span>
+          <span class="mono" style="font-size:10px;color:#7b8376">Illustration</span>
+        </div>
+      </div>
+      <div class="abs glass" id="s1-key" style="opacity:0">
+        <div class="icbox red"><svg class="ic" style="width:24px;height:24px"><use href="#i-key"/></svg></div>
+        <div><div class="mono" style="font-size:12.5px;color:#ff8a7c">EVM key</div><div class="mono" style="font-size:10px;color:#979e91;margin-top:5px;letter-spacing:.15em">Stolen copy</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= S2 — THE OLD WAY ================= -->
+  <div class="scene" id="s2" style="display:none">
+    <div class="abs" id="s2-h1">Better habits.</div>
+    <div class="abs serif" id="s2-h2">Same <span id="s2-h2b" style="color:#ffc04d">single key.</span></div>
+    <div class="abs" id="s2-body">Seed phrase, hardware wallet, fresh address. Different wrappers, same trust assumption: one key can move everything.</div>
+    <div class="abs mono" id="s2-foot" style="font-size:12.5px;color:#8a9285;letter-spacing:.18em"><span class="dot" style="background:#ffc04d"></span>One signature moves the whole balance</div>
+
+    <svg class="abs" id="s2-lines" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+      <path id="s2-p1" d="M 1272 299 C 1380 299 1392 384 1474 432" stroke="rgba(239,233,220,0.34)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s2-p2" d="M 1272 443 C 1362 443 1398 462 1450 468" stroke="rgba(239,233,220,0.34)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s2-p3" d="M 1272 587 C 1380 587 1392 538 1474 508" stroke="rgba(239,233,220,0.34)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+
+    <div class="abs" id="s2-c1" style="left:900px;top:236px;width:372px;height:126px;perspective:1200px">
+      <div class="glass abs" style="inset:0;border-radius:20px;padding:0 22px;display:flex;align-items:center;gap:16px">
+        <div class="icbox"><svg class="ic"><use href="#i-seed"/></svg></div>
+        <div><div class="mono" style="font-size:13.5px;letter-spacing:.15em">Seed phrase</div><div style="font-size:17.5px;color:#979e91;margin-top:5px">12 or 24 words on paper</div></div>
+      </div>
+    </div>
+    <div class="abs" id="s2-c2" style="left:900px;top:380px;width:372px;height:126px;perspective:1200px">
+      <div class="glass abs" style="inset:0;border-radius:20px;padding:0 22px;display:flex;align-items:center;gap:16px">
+        <div class="icbox"><svg class="ic"><use href="#i-device"/></svg></div>
+        <div><div class="mono" style="font-size:13.5px;letter-spacing:.15em">Hardware wallet</div><div style="font-size:17.5px;color:#979e91;margin-top:5px">An offline signing device</div></div>
+      </div>
+    </div>
+    <div class="abs" id="s2-c3" style="left:900px;top:524px;width:372px;height:126px;perspective:1200px">
+      <div class="glass abs" style="inset:0;border-radius:20px;padding:0 22px;display:flex;align-items:center;gap:16px">
+        <div class="icbox"><svg class="ic"><use href="#i-wallet"/></svg></div>
+        <div><div class="mono" style="font-size:13.5px;letter-spacing:.15em">New wallet</div><div style="font-size:17.5px;color:#979e91;margin-top:5px">A fresh address, same model</div></div>
+      </div>
+    </div>
+
+    <div class="abs" id="s2-ring" style="left:1432px;top:332px;width:276px;height:276px;border-radius:50%;border:1px dashed rgba(239,233,220,.2)"></div>
+    <div class="abs" id="s2-core" style="left:1450px;top:350px;width:240px;height:240px">
+      <div class="abs" id="s2-corebg" style="inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#1c231b,#0b0e0b 72%);border:1px solid rgba(239,233,220,.22);box-shadow:0 34px 70px rgba(0,0,0,.6),inset 0 2px 0 rgba(239,233,220,.09)"></div>
+      <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+        <svg class="ic" id="s2-coreicon" style="width:88px;height:88px;stroke-width:1.35;color:#efe9dc"><use href="#i-key"/></svg>
+        <div class="mono" style="font-size:10px;color:#979e91;letter-spacing:.2em">The only signer</div>
+      </div>
+    </div>
+    <div class="abs mono" id="s2-corelabel" style="left:1330px;top:640px;width:480px;text-align:center;font-size:15px;letter-spacing:.2em;color:#efe9dc">One signing key</div>
+    <div class="abs mono" id="s2-coresub" style="left:1330px;top:676px;width:480px;text-align:center;font-size:12.5px;letter-spacing:.18em;color:#ffc04d">Single point of failure</div>
+  </div>
+
+  <!-- ================= S3 — MEET PQ VAULT ================= -->
+  <div class="scene" id="s3" style="display:none">
+    <div id="s3-title">
+      <div class="abs" style="left:118px;top:318px;display:flex;align-items:center;gap:34px">
+        <svg class="bm" id="s3-mark" style="width:132px;height:132px"><use href="#mark"/></svg>
+        <div>
+          <div id="s3-name" style="font-size:172px;font-weight:600;letter-spacing:-.045em;line-height:.92">PQ Vault</div>
+          <div class="mono" id="s3-sub" style="font-size:17px;letter-spacing:.24em;color:#d6ff3f;margin-top:20px">Post-quantum savings &middot; X Layer mainnet</div>
+        </div>
+      </div>
+      <div class="abs mono" id="s3-titledisc" style="left:122px;top:560px;font-size:13px;letter-spacing:.18em;color:#8a9285">Capped OKB / USDT &middot; two independent factors &middot; unaudited beta</div>
+    </div>
+
+    <div class="abs" id="s3-win" style="left:190px;top:104px;width:1540px;height:908px;opacity:0">
+      <div id="s3-chrome">
+        <span class="cd"></span><span class="cd"></span><span class="cd"></span>
+        <span id="s3-url">tejas0111.github.io/pq-vault-xlayer</span>
+        <span id="s3-live"><span class="dot" style="width:7px;height:7px"></span>Live site</span>
+      </div>
+      <div id="s3-view">
+        <div id="s3-zoom">
+          <img src="../assets/site/hero.png" width="1540" height="866" alt="" style="display:block">
+          <div id="s3-gatehl" class="abs" style="left:911px;top:99px;width:303px;height:416px;border:2px solid #d6ff3f;border-radius:20px;opacity:0;box-shadow:0 0 0 7px rgba(214,255,63,.10),0 0 70px rgba(214,255,63,.30)"></div>
+          <div id="s3-gatetag" class="pill abs" style="left:962px;top:44px;background:#101510;border-color:rgba(214,255,63,.55);color:#d6ff3f;opacity:0;box-shadow:0 14px 36px rgba(0,0,0,.5)"><svg class="ic" style="width:14px;height:14px;stroke-width:2.2"><use href="#i-lock"/></svg>2 of 2 &middot; both required</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="abs pill" id="s3-livechip" style="left:224px;top:950px;opacity:0;background:#0d120c;border-color:rgba(239,233,220,.22);padding:10px 18px;font-size:12px;box-shadow:0 20px 50px rgba(0,0,0,.6)"><span class="dot"></span>Live site &middot; tejas0111.github.io/pq-vault-xlayer</div>
+  </div>
+
+  <!-- ================= S4 — TWO GATES ================= -->
+  <div class="scene" id="s4" style="display:none">
+    <div class="abs mono" style="left:120px;top:128px;font-size:14px;letter-spacing:.2em;color:#a9b0a3;display:flex;align-items:center;gap:12px"><span class="dot"></span>04 &mdash; How a withdrawal works</div>
+    <div class="abs" id="s4-h1" style="left:114px;top:158px;font-size:74px;font-weight:600;letter-spacing:-.038em;line-height:1">Two gates.</div>
+    <div class="abs serif" id="s4-h2" style="left:498px;top:148px;font-size:88px;color:#d6ff3f;line-height:1">Both required.</div>
+    <div class="abs mono" id="s4-note" style="right:96px;top:192px;font-size:12px;letter-spacing:.18em;color:#8a9285;text-align:right">No admin &middot; no upgrade<br>hard caps &middot; 0.25% exit fee</div>
+
+    <svg class="abs" id="s4-lines" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+      <path id="s4-lA" d="M 366 606 C 366 640 536 628 700 646" stroke="rgba(214,255,63,0.55)" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s4-lB" d="M 1554 606 C 1554 640 1384 628 1220 646" stroke="rgba(214,255,63,0.55)" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s4-lV" d="M 960 766 L 960 820" stroke="rgba(214,255,63,0.6)" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s4-lP" d="M 1324 706 C 1436 700 1456 874 1324 872" stroke="rgba(214,255,63,0.5)" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s4-lH1" d="M 616 488 H 916" stroke="rgba(239,233,220,0.22)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="s4-lH2" d="M 1004 488 H 1304" stroke="rgba(239,233,220,0.22)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+
+    <div class="abs" id="s4-c1" style="left:116px;top:372px;perspective:1500px">
+      <div class="glass s4-card" id="s4-c1in">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="icbox lime"><svg class="ic"><use href="#i-wallet"/></svg></div>
+          <div><div class="mono" style="font-size:12px;letter-spacing:.16em;color:#d6ff3f">Factor 01 &middot; sends</div><div class="s4-ctitle">EVM wallet sends</div></div>
+        </div>
+        <div class="s4-cbody">The bound account pays gas and submits the transaction.</div>
+        <div class="s4-chips"><span class="s4-chip">msg.sender = bound wallet</span></div>
+      </div>
+    </div>
+
+    <div class="abs" id="s4-c2" style="left:1304px;top:372px;perspective:1500px">
+      <div class="glass s4-card" id="s4-c2in">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="icbox lime"><svg class="ic"><use href="#i-key"/></svg></div>
+          <div><div class="mono" style="font-size:12px;letter-spacing:.16em;color:#d6ff3f">Factor 02 &middot; authorizes</div><div class="s4-ctitle">ML-DSA-65 key authorizes</div></div>
+        </div>
+        <div class="s4-cbody">Created in your browser and encrypted with AES-256-GCM + scrypt. Never leaves it.</div>
+        <div class="s4-chips"><span class="s4-chip">pk 1,952 B</span><span class="s4-chip">sig 3,309 B</span><span class="s4-chip">signs action digest</span></div>
+      </div>
+    </div>
+
+    <div class="abs mono" id="s4-and">AND</div>
+
+    <div class="abs glass s4-block" id="s4-vault" style="left:596px;top:646px;width:728px;height:120px;padding:0 28px;display:flex;align-items:center;gap:20px">
+      <div class="icbox lime" style="width:56px;height:56px;border-radius:15px"><svg class="ic" style="width:28px;height:28px"><use href="#i-shield"/></svg></div>
+      <div>
+        <div class="mono" style="font-size:12px;letter-spacing:.17em;color:#d6ff3f">PQVault &middot; X Layer mainnet</div>
+        <div class="mono" style="font-size:21.5px;letter-spacing:.015em;color:#efe9dc;margin-top:9px;text-transform:none">0xD433724AA55800bAF2cbfB61790db84a79e0E2E7</div>
+      </div>
+    </div>
+
+    <div class="abs glass s4-block" id="s4-pc" style="left:596px;top:820px;width:728px;height:104px;padding:0 28px;display:flex;align-items:center;gap:20px">
+      <div class="icbox" id="s4-pcicon" style="width:52px;height:52px;border-radius:14px"><svg class="ic" style="width:26px;height:26px"><use href="#i-cpu"/></svg></div>
+      <div style="flex:1">
+        <div class="mono" style="font-size:11.5px;letter-spacing:.16em;color:#979e91">X Layer precompile &middot; ML-DSA-65 verify</div>
+        <div class="mono" style="font-size:21.5px;letter-spacing:.015em;color:#efe9dc;margin-top:7px;text-transform:none">0x786C617965720000000000000000000000000100</div>
+      </div>
+      <div class="pill mono" id="s4-pcbadge" style="position:absolute;right:-12px;bottom:-16px;opacity:0;background:#0c1410;border-color:rgba(134,232,176,.55);color:#86e8b0;font-size:13px;padding:8px 14px;box-shadow:0 12px 30px rgba(0,0,0,.55)">returns 1 &middot; valid</div>
+    </div>
+
+    <div class="s4-pkt" id="s4-pkt1" style="opacity:0">tx &middot; gas paid</div>
+    <div class="s4-pkt" id="s4-pkt2" style="opacity:0">pk + sig</div>
+    <div class="s4-pkt" id="s4-pkt3" style="opacity:0">verify()</div>
+    <div class="s4-pkt" id="s4-pkt4" style="opacity:0;color:#86e8b0;border-color:rgba(134,232,176,.55)">valid &rarr; 1</div>
+
+    <div class="abs" id="s4-verdict">
+      <span class="mono" id="s4-vlabel" style="font-size:12px;letter-spacing:.2em;color:#7b8376;width:92px">Verdict</span>
+      <span id="s4-vtext" style="color:#979e91">Awaiting both factors</span>
+      <span id="s4-vsub" class="mono" style="margin-left:auto;font-size:11.5px;letter-spacing:.14em;color:#7b8376"></span>
+      <div class="abs" id="s4-vreject" style="left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(90deg,rgba(255,138,124,.18),rgba(255,138,124,.08));opacity:0">
+        <svg class="ic" style="width:30px;height:30px;stroke-width:2.4;color:#ff8a7c"><use href="#i-x"/></svg>
+        <span style="font-size:34px;font-weight:700;letter-spacing:.06em;color:#ff8a7c">REJECTED</span>
+        <span class="mono" style="font-size:12.5px;letter-spacing:.16em;color:#ffb3a8;margin-left:12px">Wrong wallet or bad signature &middot; no withdrawal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= S5 — LIVE PROOF LEDGER ================= -->
+  <div class="scene" id="s5" style="display:none">
+    <div class="abs mono" style="left:120px;top:142px;font-size:14px;letter-spacing:.2em;color:#a9b0a3;display:flex;align-items:center;gap:12px"><span class="dot"></span>05 &mdash; Onchain proof</div>
+    <div class="abs" id="s5-h1" style="left:114px;top:172px;font-size:78px;font-weight:600;letter-spacing:-.04em;line-height:1">Live on mainnet.</div>
+    <div class="abs serif" id="s5-h2" style="left:110px;top:252px;font-size:88px;color:#d6ff3f;line-height:1">Verified onchain.</div>
+
+    <div class="abs" id="s5-contract" style="left:120px;top:382px;width:650px">
+      <div class="mono" style="font-size:12px;letter-spacing:.18em;color:#8a9285">PQVault &middot; X Layer mainnet &middot; chain 196</div>
+      <div class="mono" style="font-size:21px;letter-spacing:.02em;color:#efe9dc;text-transform:none;margin-top:13px">0xD433724AA55800bAF2cbfB61790db84a79e0E2E7</div>
+      <div style="height:1px;background:rgba(239,233,220,.14);margin-top:24px"></div>
+    </div>
+
+    <div class="abs glass" id="s5-sourcify" style="left:120px;top:474px;width:650px;height:164px;border-radius:20px;padding:20px 24px;opacity:0">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="icbox" style="width:36px;height:36px;border-radius:10px;color:#86e8b0;border-color:rgba(134,232,176,.4);background:rgba(134,232,176,.08)"><svg class="ic" style="width:19px;height:19px;stroke-width:2.2"><use href="#i-check"/></svg></div>
+        <div class="mono" style="font-size:13.5px;letter-spacing:.17em;color:#86e8b0">Sourcify &middot; exact match</div>
+        <div class="mono" style="margin-left:auto;font-size:11px;letter-spacing:.14em;color:#8a9285">match #64445719</div>
+      </div>
+      <div class="mono" style="margin-top:14px;font-size:12.5px;line-height:1.85;letter-spacing:.03em;color:#a9b0a3;text-transform:none">
+        <div style="display:flex;justify-content:space-between"><span>creationMatch</span><span style="color:#cdc7b9">exact_match</span></div>
+        <div style="display:flex;justify-content:space-between"><span>runtimeMatch</span><span style="color:#cdc7b9">exact_match</span></div>
+        <div style="display:flex;justify-content:space-between"><span>verifiedAt</span><span style="color:#cdc7b9">2026-12-30T20:38:07Z</span></div>
+      </div>
+    </div>
+
+    <div class="abs" id="s5-chips" style="left:120px;top:660px;display:flex;gap:12px">
+      <span class="pill s5-chip" style="color:#86e8b0;border-color:rgba(134,232,176,.35)">12 / 12 Foundry tests</span>
+      <span class="pill s5-chip">4 / 4 app tests</span>
+      <span class="pill s5-chip">Hard caps</span>
+    </div>
+    <div class="abs mono" id="s5-url" style="left:120px;top:726px;font-size:13.5px;letter-spacing:.1em;color:#a9b0a3;display:flex;align-items:center;gap:10px;text-transform:none"><span class="dot"></span><span style="text-transform:none">Live app &middot; tejas0111.github.io/pq-vault-xlayer</span></div>
+    <div class="abs serif" id="s5-quote" style="left:114px;top:792px;font-size:34px;color:#cdc7b9;line-height:1.25">Every row is a confirmed mainnet transaction.</div>
+    <div class="abs mono" id="s5-quote2" style="left:120px;top:852px;font-size:12px;letter-spacing:.16em;color:#7b8376">Source: rpc.xlayer.tech &middot; chain 196 &middot; checked 2026-12-31</div>
+
+    <div class="abs glass" id="s5-ledger" style="opacity:0">
+      <div class="abs" style="left:0;right:0;top:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(239,233,220,.1)">
+        <div class="mono" style="font-size:12.5px;letter-spacing:.18em;color:#cdc7b9;display:flex;align-items:center;gap:10px"><span class="dot"></span>Transaction ledger</div>
+        <div class="mono" style="font-size:11px;letter-spacing:.16em;color:#8a9285">X Layer &middot; chain 196 &middot; status 0x1</div>
+      </div>
+      <div id="s5-rows"></div>
+      <div class="abs" style="left:0;right:0;bottom:0;height:86px;border-top:1px solid rgba(239,233,220,.11);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(239,233,220,.02)">
+        <div style="display:flex;align-items:baseline;gap:12px"><span id="s5-count" style="font-size:36px;font-weight:600;letter-spacing:-.03em">9 / 9</span><span class="mono" style="font-size:11.5px;letter-spacing:.18em;color:#86e8b0">confirmed</span></div>
+        <div class="mono" style="text-align:right;font-size:11.5px;line-height:1.75;letter-spacing:.13em;color:#a9b0a3">Blocks 79,894,028 &rarr; 79,894,152<br><span style="color:#7b8376">9 real mainnet transactions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= S6 — SBT & DAILY CHECK-IN ================= -->
+  <div class="scene" id="s6" style="display:none">
+    <div class="abs mono" style="left:120px;top:130px;font-size:14px;letter-spacing:.2em;color:#a9b0a3;display:flex;align-items:center;gap:12px"><span class="dot"></span>06 &mdash; SBT &amp; daily check-in</div>
+    <div class="abs" id="s6-h1" style="left:114px;top:160px;font-size:72px;font-weight:600;letter-spacing:-.04em;line-height:1">Proof you showed up.</div>
+    <div class="abs serif" id="s6-h2" style="left:110px;top:236px;font-size:86px;color:#d6ff3f;line-height:1">Every single day.</div>
+
+    <div class="abs" id="s6-sbt" style="opacity:0">
+      <div class="glass" id="s6-sbtcard">
+        <div class="abs" id="s6-sheen"></div>
+        <div style="position:relative;display:flex;align-items:center;gap:14px">
+          <svg class="bm" style="width:46px;height:46px"><use href="#mark"/></svg>
+          <div><div class="mono" style="font-size:17px;letter-spacing:.17em;color:#efe9dc;font-weight:600">PQ Saver SBT</div><div class="mono" style="font-size:10px;letter-spacing:.2em;color:#8a9285;margin-top:5px">Soulbound receipt token</div></div>
+          <div class="pill" style="margin-left:auto;font-size:10.5px;padding:6px 11px;color:#d6ff3f;border-color:rgba(214,255,63,.45)"><svg class="ic" style="width:13px;height:13px;stroke-width:2.2"><use href="#i-lock"/></svg>Soulbound</div>
+        </div>
+        <div style="position:relative;margin-top:38px;display:flex;align-items:flex-end;gap:18px">
+          <div class="serif" style="font-size:84px;line-height:.95;color:#d6ff3f;letter-spacing:-.02em">Non-transferable.</div>
+        </div>
+        <div style="position:relative;font-size:22px;color:#a9b0a3;margin-top:16px;line-height:1.4">Minted automatically on your first deposit. One per saver, bound to your vault account.</div>
+        <div style="position:relative;height:1px;background:rgba(239,233,220,.12);margin-top:26px"></div>
+        <div style="position:relative;margin-top:18px">
+          <div class="mono" style="font-size:10.5px;letter-spacing:.2em;color:#7b8376">SBT contract &middot; chain 196</div>
+          <div class="mono" style="font-size:15.5px;letter-spacing:.03em;color:#efe9dc;margin-top:8px;text-transform:none">0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE</div>
+          <div class="mono" style="font-size:11px;letter-spacing:.1em;color:#8a9285;margin-top:12px;text-transform:none">First mint &middot; depositOKB tx 0x0ecf2bc5&hellip;3b2ad7 &middot; block 79,894,137</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="abs glass" id="s6-check" style="opacity:0">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="mono" style="font-size:13px;letter-spacing:.18em;color:#efe9dc;display:flex;align-items:center;gap:10px"><span class="dot"></span>Daily ML-DSA check-in</div>
+        <div class="pill" style="font-size:10.5px;padding:5px 11px;color:#cdc7b9">One per UTC day</div>
+      </div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:16px">
+        <div style="font-size:35px;font-weight:600;letter-spacing:-.03em">One signature. Once a day.</div>
+        <div class="mono" style="font-size:10px;letter-spacing:.18em;color:#7b8376;padding-bottom:6px">Schematic</div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:18px" id="s6-days">
+        <div class="s6-day">D1</div><div class="s6-day">D2</div><div class="s6-day">D3</div><div class="s6-day" id="s6-today">D4</div><div class="s6-day">D5</div><div class="s6-day">D6</div><div class="s6-day">D7</div>
+      </div>
+      <div class="mono" style="display:flex;align-items:center;gap:10px;margin-top:18px;font-size:11.5px;letter-spacing:.1em;color:#a9b0a3;text-transform:none"><span class="dot" style="background:#86e8b0"></span>checkIn() tx 0xb37b8af2&hellip;dcbf6c &nbsp;&middot;&nbsp; block 79,894,140</div>
+    </div>
+
+    <div class="abs glass s6-tile" id="s6-tileB" style="left:840px;top:660px;opacity:0">
+      <div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:#8a9285">Every check-in</div>
+      <div style="font-size:31px;font-weight:600;letter-spacing:-.025em;margin-top:10px">Its own PQ-verified tx.</div>
+      <div style="font-size:18.5px;color:#a9b0a3;margin-top:9px;line-height:1.4">Signed with your ML-DSA-65 key and verified by the vault onchain.</div>
+    </div>
+    <div class="abs glass s6-tile" id="s6-tileA" style="left:1332px;top:660px;opacity:0;border-color:rgba(255,192,77,.4)">
+      <div class="mono" style="font-size:11.5px;letter-spacing:.18em;color:#ffc04d">Streak &amp; points</div>
+      <div class="serif" style="font-size:48px;line-height:1.05;color:#ffc04d;margin-top:8px">No monetary value.</div>
+      <div style="font-size:18px;color:#a9b0a3;margin-top:8px;line-height:1.4">Engagement only. Not tokens, not yield, not redeemable.</div>
+    </div>
+  </div>
+
+  <!-- ================= S7 — ROTATION & RECOVERY ================= -->
+  <div class="scene" id="s7" style="display:none">
+    <div class="abs mono" style="left:120px;top:118px;font-size:14px;letter-spacing:.2em;color:#a9b0a3;display:flex;align-items:center;gap:12px"><span class="dot"></span>07 &mdash; Rotation &amp; recovery</div>
+    <div class="abs" id="s7-h1" style="left:114px;top:146px;font-size:70px;font-weight:600;letter-spacing:-.04em;line-height:1">Keys leak.</div>
+    <div class="abs serif" id="s7-h2" style="left:452px;top:136px;font-size:84px;color:#d6ff3f;line-height:1">So keys rotate.</div>
+    <div class="abs mono" id="s7-note" style="right:96px;top:170px;font-size:12px;letter-spacing:.17em;color:#8a9285;text-align:right">Initiate + cancel: real mainnet txs<br>finalize-after-delay: Foundry tests</div>
+
+    <!-- Lane A -->
+    <div class="abs glass s7-lane" id="s7-laneA" style="top:268px;opacity:0">
+      <div class="mono" style="font-size:12px;letter-spacing:.18em;color:#7b8376">Lane A</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:8px">
+        <div style="font-size:36px;font-weight:600;letter-spacing:-.03em">Normal rotation</div>
+        <div class="pill" style="font-size:11px;padding:5px 12px;color:#d6ff3f;border-color:rgba(214,255,63,.45)"><svg class="ic" style="width:13px;height:13px;stroke-width:2.1"><use href="#i-clock"/></svg>48 hours</div>
+      </div>
+      <div style="font-size:19.5px;color:#a9b0a3;margin-top:9px;width:560px;line-height:1.4">EVM wallet + current PQ key. The current PQ key can cancel before finalization.</div>
+      <div class="mono" style="display:flex;gap:20px;margin-top:14px;font-size:11.5px;letter-spacing:.06em;color:#8a9285;text-transform:none">
+        <span>init <span style="color:#cdc7b9">0xfb51c243&hellip;e579a7c</span></span><span>cancel <span style="color:#cdc7b9">0x949661a6&hellip;a1e3cd8</span></span>
+      </div>
+      <div class="s7-track" style="left:660px;top:72px">
+        <div class="s7-bar" id="s7-barA" style="background:linear-gradient(90deg,rgba(214,255,63,.22),rgba(214,255,63,.9))"></div>
+        <div class="s7-tick" style="left:16.6%"></div><div class="s7-tick" style="left:33.3%"></div><div class="s7-tick" style="left:50%"></div><div class="s7-tick" style="left:66.6%"></div><div class="s7-tick" style="left:83.3%"></div>
+      </div>
+      <div class="mono" style="position:absolute;left:660px;top:120px;font-size:11px;letter-spacing:.18em;color:#8a9285">Initiate</div>
+      <div class="mono" style="position:absolute;right:30px;top:120px;font-size:11px;letter-spacing:.18em;color:#8a9285">Finalize after 48h</div>
+      <div class="s7-stamp" id="s7-stampA" style="left:1236px;top:66px;opacity:0;transform:rotate(-3deg)">Canceled by current PQ key</div>
+    </div>
+
+    <!-- Lane B -->
+    <div class="abs glass s7-lane" id="s7-laneB" style="top:472px;opacity:0">
+      <div class="mono" style="font-size:12px;letter-spacing:.18em;color:#7b8376">Lane B</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:8px">
+        <div style="font-size:36px;font-weight:600;letter-spacing:-.03em">Recovery</div>
+        <div class="pill" id="s7-pillB" style="font-size:11px;padding:5px 12px;color:#ffc04d;border-color:rgba(255,192,77,.45)"><svg class="ic" style="width:13px;height:13px;stroke-width:2.1"><use href="#i-clock"/></svg>7 days &middot; EVM wallet only</div>
+      </div>
+      <div style="font-size:19.5px;color:#a9b0a3;margin-top:9px;width:560px;line-height:1.4">If your PQ key is lost, the EVM wallet alone can start recovery. The current PQ key can still cancel it.</div>
+      <div class="mono" style="display:flex;gap:20px;margin-top:14px;font-size:11.5px;letter-spacing:.06em;color:#8a9285;text-transform:none">
+        <span>init <span style="color:#cdc7b9">0x6ff9b024&hellip;1db2188</span></span><span>cancel <span style="color:#cdc7b9">0xc20b20bf&hellip;12a7ee2</span></span>
+      </div>
+      <div class="s7-track" style="left:660px;top:72px">
+        <div class="s7-bar" id="s7-barB" style="background:linear-gradient(90deg,rgba(255,192,77,.18),rgba(255,192,77,.82))"></div>
+        <div class="s7-tick" style="left:14.2%"></div><div class="s7-tick" style="left:28.5%"></div><div class="s7-tick" style="left:42.8%"></div><div class="s7-tick" style="left:57.1%"></div><div class="s7-tick" style="left:71.4%"></div><div class="s7-tick" style="left:85.7%"></div>
+      </div>
+      <div class="mono" style="position:absolute;left:660px;top:120px;font-size:11px;letter-spacing:.18em;color:#8a9285">Initiate</div>
+      <div class="mono" style="position:absolute;right:30px;top:120px;font-size:11px;letter-spacing:.18em;color:#8a9285">Finalize after 7 days</div>
+      <div class="s7-stamp" id="s7-stampB" style="left:1000px;top:66px;opacity:0;transform:rotate(-3deg)">Canceled by current PQ key</div>
+    </div>
+
+    <!-- Lane C -->
+    <div class="abs s7-lane" id="s7-laneC" style="top:676px;opacity:0;background:linear-gradient(180deg,rgba(36,28,14,.92),rgba(18,14,9,.96));border:1px solid rgba(255,192,77,.38)">
+      <div class="mono" style="font-size:12px;letter-spacing:.18em;color:#ffc04d">Lane C &middot; after a recovery cancel</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:8px">
+        <div style="font-size:36px;font-weight:600;letter-spacing:-.03em">Recovery locks for 7 days</div>
+        <div class="pill" id="s7-pillC" style="font-size:11px;padding:5px 12px;color:#ffc04d;border-color:rgba(255,192,77,.5)"><svg class="ic" style="width:13px;height:13px;stroke-width:2.1"><use href="#i-lock"/></svg>Locked</div>
+      </div>
+      <div style="font-size:19.5px;color:#d6c6a8;margin-top:9px;width:580px;line-height:1.4">A stolen EVM key cannot immediately restart recovery. The lock stops the grief loop; the PQ key stays in control.</div>
+      <div style="position:absolute;left:680px;top:56px;width:920px;height:76px;border-radius:14px;border:1px solid rgba(255,192,77,.35);background:repeating-linear-gradient(135deg,rgba(255,192,77,.14) 0 14px,rgba(255,192,77,.05) 14px 28px);overflow:hidden">
+        <div id="s7-barC" class="abs" style="left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(255,192,77,.25),rgba(255,192,77,.7))"></div>
+      </div>
+      <div class="mono" style="position:absolute;left:704px;top:80px;font-size:13px;letter-spacing:.2em;color:#1a1408;font-weight:600" id="s7-locklabel">Recovery locked &middot; 7 days</div>
+      <div class="abs" id="s7-lockicon" style="left:1478px;top:64px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ffc04d;color:#1a1408;opacity:0;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 40px rgba(255,192,77,.35)">
+        <svg class="ic" style="width:28px;height:28px;stroke-width:2.2"><use href="#i-lock"/></svg>
+      </div>
+    </div>
+
+    <div class="abs mono" id="s7-foot" style="left:120px;top:896px;font-size:12px;letter-spacing:.14em;color:#7b8376;opacity:0">Initiate + cancel are real mainnet txs &middot; finalize-after-delay is covered by Foundry tests (warp) &middot; lock prevents re-arming recovery immediately</div>
+  </div>
+
+  <!-- ================= S8 — THE FINE PRINT / CLOSE ================= -->
+  <div class="scene" id="s8" style="display:none">
+    <div id="s8-a">
+      <div class="abs mono" style="left:120px;top:142px;font-size:14px;letter-spacing:.2em;color:#a9b0a3;display:flex;align-items:center;gap:12px"><span class="dot"></span>08 &mdash; The fine print, up front</div>
+      <div class="s8-row" id="s8-r1" style="top:212px"><span class="n">01</span><span class="t">Unaudited beta.</span></div>
+      <div class="s8-row" id="s8-r2" style="top:344px"><span class="n">02</span><span class="t">Hard caps.</span></div>
+      <div class="abs" id="s8-r2sub" style="left:194px;top:462px;display:flex;gap:12px"><span class="pill" style="font-size:12px">20 OKB</span><span class="pill" style="font-size:12px">20,000 USDT</span><span class="pill" style="font-size:12px">0.25% exit fee to immutable recipient</span></div>
+      <div class="s8-row" id="s8-r3" style="top:526px"><span class="n">03</span><span class="t">No admin. No upgrade.</span></div>
+      <div class="s8-row" id="s8-r4" style="top:658px"><span class="n">04</span><span class="serif t" style="color:#d6ff3f;font-size:112px">No yield.</span></div>
+      <div class="abs" id="s8-gate" style="opacity:0">
+        <div class="abs glass" style="inset:0;border-radius:24px;padding:14px;overflow:hidden;transform:rotateY(-15deg) rotateX(3deg) rotateZ(1deg)">
+          <img src="../assets/site/gate.png" alt="" style="width:408px;height:556px;object-fit:cover;object-position:center;border-radius:14px;display:block;opacity:.96">
+        </div>
+        <div class="abs mono" style="left:0;top:620px;width:100%;text-align:center;font-size:11px;letter-spacing:.18em;color:#8a9285">From the live app &middot; withdrawal gate</div>
+      </div>
+    </div>
+
+    <div id="s8-b" style="position:absolute;inset:0;opacity:0">
+      <div class="abs" id="s8-brand" style="left:116px;top:100px;display:flex;align-items:center;gap:14px">
+        <svg class="bm" style="width:50px;height:50px"><use href="#mark"/></svg>
+        <div><div style="font-size:31px;font-weight:600;letter-spacing:-.025em;line-height:1">PQ Vault</div><div class="mono" style="font-size:9.5px;letter-spacing:.2em;color:#979e91;margin-top:5px">Post-quantum savings</div></div>
+        <div class="pill" style="margin-left:14px;font-size:11px;padding:6px 12px;color:#ffc04d;border-color:rgba(255,192,77,.42)">Unaudited beta</div>
+      </div>
+
+      <div class="abs" id="s8-headline" style="left:110px;top:212px;white-space:nowrap">
+        <div id="s8-l1" style="font-size:112px;font-weight:600;letter-spacing:-.045em;line-height:1.02;color:#efe9dc">
+          <span class="w" data-w="A" style="display:inline-block">A</span>
+          <span class="w" data-w="stolen" style="display:inline-block">stolen</span>
+          <span class="w" data-w="EVM" style="display:inline-block">EVM</span>
+          <span class="w" data-w="key" style="display:inline-block">key</span>
+          <span class="w" data-w="alone" style="display:inline-block">alone</span>
+        </div>
+        <div id="s8-l2" class="serif" style="font-size:128px;line-height:1.04;color:#d6ff3f;margin-top:2px;white-space:nowrap">
+          <span class="w" data-w="cannot" style="display:inline-block">cannot</span>
+          <span class="w" data-w="drain" style="display:inline-block">drain</span>
+          <span class="w" data-w="your" style="display:inline-block">your</span>
+          <span class="w" data-w="savings" style="display:inline-block">savings.</span>
+        </div>
+        <div class="abs" id="s8-underline" style="left:2px;top:266px;width:1206px;height:4px;border-radius:2px;background:#d6ff3f;transform-origin:0 50%;transform:scaleX(0);opacity:.75"></div>
+      </div>
+
+      <div id="s8-detail" style="opacity:0">
+        <div class="s8-tile glass" style="left:116px"><div class="lb">PQVault &middot; chain 196</div><div class="ad">0xD433724AA55800bAF2cbfB61790db84a79e0E2E7</div><div class="sb">Withdrawal = bound EVM wallet + ML-DSA-65 signature</div></div>
+        <div class="s8-tile glass" style="left:684px"><div class="lb">PQ Saver SBT</div><div class="ad">0x88054FADB4573F4e8E8B984a8B2E3aEbB065a1DE</div><div class="sb">ERC-5192-style &middot; soulbound &middot; minted on first deposit</div></div>
+        <div class="s8-tile glass" style="left:1252px"><div class="lb">ML-DSA-65 precompile</div><div class="ad">0x786C617965720000000000000000000000000100</div><div class="sb">Verifies signatures on X Layer mainnet</div></div>
+
+        <div class="s8-link" style="left:116px"><div class="lb">Live app</div><div class="vl">tejas0111.github.io/pq-vault-xlayer</div></div>
+        <div class="s8-link" style="left:684px"><div class="lb">Code &amp; tests</div><div class="vl">github.com/tejas0111/pq-vault-xlayer</div></div>
+        <div class="s8-link" style="left:1252px"><div class="lb">Verify</div><div class="vl">Sourcify exact match &middot; 12/12 tests</div></div>
+
+        <div class="abs mono" style="left:116px;top:862px;width:1690px;font-size:11.5px;letter-spacing:.16em;line-height:2;color:#7b8376">
+          Unaudited beta &middot; no admin &middot; no upgrade &middot; no yield &middot; caps 20 OKB / 20,000 USDT &middot; 0.25% withdrawal fee<br>
+          SBT &amp; points have no monetary value &middot; if your EVM key is lost, funds are frozen in v1
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHROME ================= -->
+  <div id="chrome">
+    <div id="brand" style="opacity:0">
+      <svg class="bm" style="width:40px;height:40px"><use href="#mark"/></svg>
+      <div><div class="bn">PQ Vault</div><div class="bs mono">Post-quantum savings</div></div>
+    </div>
+    <div id="chapter" class="mono">01 — The problem</div>
+    <div id="beta" class="pill mono" style="opacity:0"><span class="dot" style="background:#ffc04d;width:6px;height:6px"></span>Unaudited beta</div>
+    <div id="footer">
+      <span>X Layer mainnet &middot; chain 196 &middot; PQVault 0xD433&hellip;E2E7</span>
+      <span>No admin &middot; no upgrade &middot; no yield</span>
+    </div>
+    <div id="progress"><div id="progressfill"></div></div>
+  </div>
+</div>
+
+<div id="err" style="position:fixed;left:0;top:0;color:red;background:#000;font:14px monospace;z-index:99;display:none"></div>
+<script src="film.js"></script>
+</body>
+</html>

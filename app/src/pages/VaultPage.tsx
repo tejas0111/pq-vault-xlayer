@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { bytesToHex, formatEther, formatUnits, hexToBytes, parseEther, parseUnits, zeroAddress, type Address, type Hex } from 'viem';
 import {
+  Activity,
   ArrowUpRight,
   BadgeCheck,
   ChevronRight,
@@ -14,6 +15,7 @@ import {
   Lock,
   LockOpen,
   PenLine,
+  RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Terminal,
@@ -30,7 +32,9 @@ import {
   depositOKB,
   depositUSDT,
   keyFromSeedHex,
+  ML_DSA_PRECOMPILE,
   readAccount,
+  readRecoveryLockedUntil,
   readSbtBalance,
   readVaultMeta,
   registerKey,
@@ -53,6 +57,63 @@ function fmtUsdt(value: bigint | undefined): string {
 }
 function shortHash(hash: string): string {
   return `${hash.slice(0, 10)}…${hash.slice(-6)}`;
+}
+function shortAddress(address: string): string {
+  return `${address.slice(0, 6)}…${address.slice(-4)}`;
+}
+function briefError(e: unknown): string {
+  const message = e instanceof Error ? e.message : typeof e === 'string' ? e : 'Unknown error';
+  const first = message.split('\n')[0]?.trim() || 'Unknown error';
+  return first.length > 160 ? `${first.slice(0, 160)}…` : first;
+}
+function formatDuration(seconds: bigint): string {
+  if (seconds <= 0n) return 'ready';
+  const s = Number(seconds);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  if (h > 0) return `${h}h ${m}m ${sec}s`;
+  return `${m}m ${sec}s`;
+}
+function utcDay(day: bigint | number): string {
+  return new Date(Number(day) * 86_400_000).toISOString().slice(0, 10);
+}
+function utcDateTime(unixSeconds: bigint | number): string {
+  return `${new Date(Number(unixSeconds) * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
+function pctOf(value: bigint, cap: bigint): number {
+  if (cap <= 0n) return 0;
+  return Math.min(100, Number((value * 1_000_000n) / cap) / 10_000);
+}
+function fmtPct(pct: number): string {
+  if (pct <= 0) return '0%';
+  if (pct < 0.01) return '<0.01%';
+  return `${pct.toFixed(2)}%`;
+}
+function checkInEligibility(account: VaultAccount, canSign: boolean) {
+  const today = Math.floor(Date.now() / 86_400_000);
+  const checkedInToday = Number(account.lastCheckInDay) >= today;
+  const hasBalance = account.okbBalance + account.usdtBalance > 0n;
+  if (checkedInToday) {
+    return {
+      eligible: false,
+      checkedInToday,
+      reason: `Already checked in today (UTC day ${today}). The next check-in opens after 00:00 UTC.`,
+    };
+  }
+  if (!hasBalance) {
+    return {
+      eligible: false,
+      checkedInToday,
+      reason: 'Check-in needs a positive vault balance. Deposit OKB or USDT first.',
+    };
+  }
+  if (!canSign) {
+    return { eligible: false, checkedInToday, reason: 'Unlock the registered ML-DSA key to check in.' };
+  }
+  return { eligible: true, checkedInToday, reason: null };
 }
 
 /* ------------------------------------------------------------------ */
@@ -112,17 +173,16 @@ function LiveProofStrip({ onNavigate }: { onNavigate?: (tab: 'security' | 'docs'
         </span>
       </button>
 
-      <button
-        type="button"
-        onClick={() => onNavigate?.('security')}
+      <a
+        href="#onchain-proof"
         className="group col-span-2 flex flex-col justify-center bg-ink-900 px-4 py-3 text-left transition-colors hover:bg-ink-850 lg:col-span-1"
       >
         <span className="mono-label">Onchain proof</span>
         <span className="proof-link mt-1 group-hover:text-signal">
-          Real mainnet txs
+          Live state + real txs
           <ChevronRight size={12} className="shrink-0 text-mute transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
-      </button>
+      </a>
     </section>
   );
 }
@@ -139,6 +199,7 @@ function KeyPanel() {
   const [importPass, setImportPass] = useState('');
   const [secretInput, setSecretInput] = useState('');
   const [busy, setBusy] = useState(false);
+  const [confirmingRemove, setConfirmingRemove] = useState(false);
   async function run(label: string, fn: () => Promise<unknown>) {
     setBusy(true);
     try {
@@ -153,6 +214,10 @@ function KeyPanel() {
 
   const active = keyring.activeVault;
   const payload = keyring.payload;
+
+  useEffect(() => {
+    setConfirmingRemove(false);
+  }, [active?.fingerprint, payload]);
 
   return (
     <section className="card" aria-labelledby="pq-key-heading">
@@ -299,7 +364,14 @@ function KeyPanel() {
             </div>
           </dl>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => keyring.lock()} className="btn btn-ghost btn-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmingRemove(false);
+                keyring.lock();
+              }}
+              className="btn btn-ghost btn-sm"
+            >
               <Lock size={13} aria-hidden="true" /> Lock
             </button>
             <button
@@ -320,14 +392,48 @@ function KeyPanel() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (active) void run('Key removed', () => keyring.deleteVault(active));
-              }}
+              disabled={busy}
+              onClick={() => setConfirmingRemove(true)}
               className="btn btn-ghost-danger btn-sm"
             >
               <Trash2 size={13} aria-hidden="true" /> Remove
             </button>
           </div>
+          {confirmingRemove && active && (
+            <div
+              role="alertdialog"
+              aria-labelledby="remove-key-heading"
+              aria-describedby="remove-key-desc"
+              className="mt-3 rounded-xl border border-danger/35 bg-danger/[0.07] p-3.5"
+            >
+              <p id="remove-key-heading" className="flex items-center gap-2 text-sm font-semibold text-danger">
+                <TriangleAlert size={14} className="shrink-0" aria-hidden="true" /> Remove this key from this browser?
+              </p>
+              <p id="remove-key-desc" className="mt-1.5 text-xs leading-relaxed text-bone-dim">
+                This deletes the encrypted key file for {shortAddress(active.boundAddress)} from this browser. If you have not
+                saved the backup file and its passphrase, the key is gone for good and you will not be able to withdraw, check
+                in or rotate with it. The onchain registration is unchanged.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" autoFocus onClick={() => setConfirmingRemove(false)} className="btn btn-ghost btn-sm">
+                  Cancel, keep key
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    setConfirmingRemove(false);
+                    void run('Key removed from this browser', async () => {
+                      await keyring.deleteVault(active);
+                    });
+                  }}
+                  className="btn btn-danger btn-sm"
+                >
+                  <Trash2 size={13} aria-hidden="true" /> Yes, remove key
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -429,19 +535,20 @@ function PassportCard({
   account,
   sbtBalance,
   busy,
-  canCheckIn,
+  canSign,
   onCheckIn,
 }: {
   address: Address;
   account: VaultAccount;
   sbtBalance: bigint;
   busy: boolean;
-  canCheckIn: boolean;
+  canSign: boolean;
   onCheckIn: () => void;
 }) {
   const minted = sbtBalance > 0n;
   const today = Math.floor(Date.now() / 86_400_000);
   const lastDay = Number(account.lastCheckInDay);
+  const check = checkInEligibility(account, canSign);
   const checkInText =
     lastDay === 0 ? 'Not yet' : lastDay >= today ? 'Today' : lastDay === today - 1 ? 'Yesterday' : `${today - lastDay} days ago`;
   const keyId = `${account.pqKeyHash.slice(0, 10)}…${account.pqKeyHash.slice(-6)}`;
@@ -497,21 +604,45 @@ function PassportCard({
           </div>
         </dl>
 
-        <div className="mt-4 flex flex-col gap-3 border-t border-paper-ink/15 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <p className="text-[13px] font-semibold">Daily ML-DSA check-in</p>
-            <p className="mt-0.5 text-[11.5px] leading-snug text-paper-mute">
-              One check-in per UTC day. Points and SBT are activity receipts with no monetary value.
-            </p>
+        <div className="mt-4 border-t border-paper-ink/15 pt-3.5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold">Daily ML-DSA check-in</p>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-paper-mute">
+                One check-in per UTC day. Points and SBT are activity receipts with no monetary value.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={busy || !check.eligible}
+              onClick={onCheckIn}
+              aria-describedby="checkin-status"
+              className="btn btn-ink btn-sm w-full shrink-0 sm:w-auto"
+            >
+              {check.checkedInToday ? (
+                <CircleCheck size={13} aria-hidden="true" />
+              ) : (
+                <PenLine size={13} aria-hidden="true" />
+              )}
+              {check.checkedInToday ? 'Checked in today' : 'Daily ML-DSA check-in'}
+            </button>
           </div>
-          <button
-            type="button"
-            disabled={busy || !canCheckIn}
-            onClick={onCheckIn}
-            className="btn btn-ink btn-sm w-full shrink-0 sm:w-auto"
+          <p
+            id="checkin-status"
+            role="status"
+            className="mt-2.5 flex items-start gap-1.5 text-[11.5px] font-medium leading-snug text-paper-ink"
           >
-            <PenLine size={13} aria-hidden="true" /> Daily ML-DSA check-in
-          </button>
+            {check.eligible ? (
+              <CircleCheck size={13} className="mt-px shrink-0" aria-hidden="true" />
+            ) : (
+              <Lock size={12} className="mt-px shrink-0" aria-hidden="true" />
+            )}
+            <span>
+              {check.eligible
+                ? 'Eligible now: one ML-DSA-signed check-in is available today (UTC).'
+                : check.reason}
+            </span>
+          </p>
         </div>
 
         <p className="passport-mrz mt-4" aria-hidden="true">
@@ -521,6 +652,383 @@ function PassportCard({
         </p>
       </div>
     </article>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Personal vault position                                             */
+/* ------------------------------------------------------------------ */
+
+function PositionCard({
+  account,
+  status,
+  lockedUntil,
+  now,
+}: {
+  account: VaultAccount;
+  status: 'active' | 'locked' | 'other-key';
+  lockedUntil: bigint;
+  now: number;
+}) {
+  const lockActive = lockedUntil > BigInt(now);
+  const badge =
+    status === 'active'
+      ? {
+          label: 'Key unlocked · can transact',
+          className: 'bg-signal text-ink-950',
+          icon: <LockOpen size={11} aria-hidden="true" />,
+        }
+      : status === 'locked'
+        ? {
+            label: 'Read-only · PQ key locked',
+            className: 'bg-ink-800 text-bone-dim',
+            icon: <Lock size={11} aria-hidden="true" />,
+          }
+        : {
+            label: 'Read-only · different key',
+            className: 'bg-ink-800 text-bone-dim',
+            icon: <Lock size={11} aria-hidden="true" />,
+          };
+
+  return (
+    <section className="card" aria-labelledby="position-heading">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="eyebrow text-signal">Your account</p>
+          <h2 id="position-heading" className="mt-1.5 text-xl font-semibold tracking-[-0.025em] text-bone">
+            Your vault balances
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-mute">
+            Read from <code className="code-inline">accounts(yourAddress)</code> on X Layer. This is your own position, not the
+            vault TVL.
+          </p>
+        </div>
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] ${badge.className}`}
+        >
+          {badge.icon}
+          {badge.label}
+        </span>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-line bg-ink-950/60 p-4">
+          <p className="mono-label">Your OKB in the vault</p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tracking-[-0.03em] text-bone">{fmtOkb(account.okbBalance)}</p>
+        </div>
+        <div className="rounded-xl border border-line bg-ink-950/60 p-4">
+          <p className="mono-label">Your USDT in the vault</p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tracking-[-0.03em] text-bone">{fmtUsdt(account.usdtBalance)}</p>
+        </div>
+      </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-mute">
+        {status === 'active'
+          ? 'Deposit and withdraw below act on this account. Withdrawals need both your connected EVM wallet and the unlocked ML-DSA key; the withdrawal fee comes out of the withdrawn amount.'
+          : status === 'locked'
+            ? 'Balances stay readable onchain while the key is locked. Unlock the registered ML-DSA key in the key panel to withdraw, check in or rotate.'
+            : 'This account is bound to a different ML-DSA key. Import the original key backup to withdraw, check in or rotate.'}
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.11em] text-mute">
+        <span>
+          Registered key <span className="normal-case tracking-normal text-bone-dim">{shortHash(account.pqKeyHash)}</span>
+        </span>
+        <span>
+          Recovery lockout{' '}
+          <span className={lockActive ? 'text-warn' : 'text-bone-dim'}>
+            {lockActive
+              ? `active until ${utcDateTime(lockedUntil)} (${formatDuration(lockedUntil - BigInt(now))} left)`
+              : lockedUntil === 0n
+                ? 'none'
+                : 'expired'}
+          </span>
+        </span>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Live onchain proof panel                                            */
+/* ------------------------------------------------------------------ */
+
+const PROOF_TXS = [
+  { label: 'Deploy v2', hash: '0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e' },
+  { label: 'Register PQ key', hash: '0xcda38e2ddc2c0d06ada10dce7d0ac3ef6fe86c8d229b3e11b74de962431af421' },
+  { label: 'Deposit OKB', hash: '0x0ecf2bc50fa87aa848e214763b21d5f8dd7fee05e9c7c7ae96e9f72c443b2ad7' },
+  { label: 'Check-in (ML-DSA)', hash: '0xb37b8af2119554157e50a21cf63b2aea2ba419fa0cd355f719a40e6a01dcbf6c' },
+  { label: 'Withdraw OKB (EVM+PQ)', hash: '0x4bef2f9690e9b6ce408689494bb48e568e2e62be8d33cf76ade3c2c11162ff44' },
+  { label: 'Rotation initiated', hash: '0xfb51c243f4e35fee8a3e49db3d5c5bd33cc4363aa92d0da857b428ec1e579a7c' },
+  { label: 'Rotation cancelled', hash: '0x949661a6b964e28257e732af166dc4365f5f7011935531b40fa451fb8a1e3cd8' },
+  { label: 'Recovery initiated', hash: '0x6ff9b024ddf27522c46ee9e142a598c125102a4c911970b871426aadb1db2188' },
+  { label: 'Recovery cancelled', hash: '0xc20b20bf6622c49d05fbddb6ba588ea9d27765d2c8c0dd2724f93218e12a7ee2' },
+] as const;
+
+function StatCell({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0 bg-ink-900 px-4 py-3.5">
+      <dt className="mono-label">{label}</dt>
+      <dd className="mt-1.5 min-w-0 text-sm leading-snug text-bone">{children}</dd>
+    </div>
+  );
+}
+
+function LiveOnchainPanel({
+  meta,
+  metaError,
+  updatedAt,
+  account,
+  accountError,
+  lockedUntil,
+  walletAddress,
+  onRefresh,
+}: {
+  meta: VaultMeta | null;
+  metaError: string | null;
+  updatedAt: number | null;
+  account: VaultAccount | null;
+  accountError: string | null;
+  lockedUntil: bigint;
+  walletAddress: Address | null;
+  onRefresh: () => void;
+}) {
+  const now = Math.floor(Date.now() / 1000);
+  const lockActive = lockedUntil > BigInt(now);
+  const check = account ? checkInEligibility(account, true) : null;
+  const okbPct = meta ? pctOf(meta.totalOkb, meta.maxOkb) : 0;
+  const usdtPct = meta ? pctOf(meta.totalUsdt, meta.maxUsdt) : 0;
+
+  return (
+    <section
+      id="onchain-proof"
+      aria-labelledby="onchain-proof-heading"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-ink-900/60"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-5">
+        <div className="flex items-center gap-2.5">
+          <span className="live-dot" aria-hidden="true" />
+          <div>
+            <h2 id="onchain-proof-heading" className="text-sm font-semibold tracking-[-0.01em] text-bone">
+              Live onchain proof
+            </h2>
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.13em] text-mute">
+              Read from X Layer mainnet · chain 196 · refreshes every 15s
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mute" aria-live="polite">
+            {updatedAt
+              ? `Last read ${new Date(updatedAt).toISOString().slice(11, 19)} UTC`
+              : metaError
+                ? 'RPC read failed'
+                : meta
+                  ? 'Read ok'
+                  : 'Reading…'}
+          </span>
+          <button type="button" onClick={onRefresh} className="btn btn-ghost btn-xs" aria-label="Refresh onchain proof">
+            <RefreshCw size={12} aria-hidden="true" /> Refresh
+          </button>
+        </div>
+      </header>
+
+      <div className="space-y-4 p-4 sm:p-5">
+        {metaError && (
+          <p
+            role="alert"
+            className="flex items-start gap-2 rounded-xl border border-warn/30 bg-warn/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-warn"
+          >
+            <TriangleAlert size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              Latest RPC read failed ({metaError}).{' '}
+              {meta ? 'Showing the last successful read below.' : 'No values are shown rather than guessing.'}
+            </span>
+          </p>
+        )}
+
+        <div>
+          <div className="flex items-center gap-2">
+            <Activity size={13} className="text-signal" aria-hidden="true" />
+            <p className="mono-label">Vault contract · live read</p>
+          </div>
+          {meta ? (
+            <dl className="mt-2.5 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              <StatCell label="Total OKB in vault">
+                <span className="font-mono text-base font-semibold">{fmtOkb(meta.totalOkb)}</span>
+                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
+                  {fmtPct(okbPct)} of {fmtOkb(meta.maxOkb)} cap
+                </span>
+                <span className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-ink-700" aria-hidden="true">
+                  <span className="block h-full rounded-full bg-signal" style={{ width: `${okbPct}%` }} />
+                </span>
+              </StatCell>
+              <StatCell label="Total USDT in vault">
+                <span className="font-mono text-base font-semibold">{fmtUsdt(meta.totalUsdt)}</span>
+                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
+                  {fmtPct(usdtPct)} of {fmtUsdt(meta.maxUsdt)} cap
+                </span>
+                <span className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-ink-700" aria-hidden="true">
+                  <span className="block h-full rounded-full bg-lilac" style={{ width: `${usdtPct}%` }} />
+                </span>
+              </StatCell>
+              <StatCell label="Withdrawal fee">
+                <span className="font-mono text-base font-semibold">{Number(meta.feeBps) / 100}%</span>
+                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
+                  FEE_BPS = {meta.feeBps.toString()} onchain
+                </span>
+                <span className="mt-1 block text-[11.5px] text-mute">Paid to feeRecipient on each withdrawal.</span>
+              </StatCell>
+              <StatCell label="Accrued fees · unclaimed">
+                <span className="block font-mono text-[13px]">{fmtOkb(meta.accruedFeesOkb)}</span>
+                <span className="mt-0.5 block font-mono text-[13px]">{fmtUsdt(meta.accruedFeesUsdt)}</span>
+                <span className="mt-1 block text-[11.5px] text-mute">Only feeRecipient can claim.</span>
+              </StatCell>
+              <StatCell label="Fee recipient">
+                <a
+                  className="inline-flex items-center gap-1 font-mono text-[12px] text-bone-dim underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
+                  href={`${EXPLORER}/evm/address/${meta.feeRecipient}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {shortAddress(meta.feeRecipient)} <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <span className="mt-1 block text-[11.5px] text-mute">Immutable; no admin can change it.</span>
+              </StatCell>
+              <StatCell label="PQ Saver SBT">
+                <a
+                  className="inline-flex items-center gap-1 font-mono text-[12px] text-bone-dim underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
+                  href={`${EXPLORER}/evm/address/${meta.sbt}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {shortAddress(meta.sbt)} <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <span className="mt-1 block text-[11.5px] text-mute">Soulbound; minted on first deposit.</span>
+              </StatCell>
+              <StatCell label="Key-change delays">
+                <span className="block font-mono text-[13px]">Rotation {Number(meta.rotationDelay / 3600n)}h</span>
+                <span className="mt-0.5 block font-mono text-[13px]">Recovery {Number(meta.recoveryDelay / 86400n)}d</span>
+                <span className="mt-1 block text-[11.5px] text-mute">ROTATION_DELAY / RECOVERY_DELAY.</span>
+              </StatCell>
+              <StatCell label="ML-DSA-65 precompile">
+                <span className="break-all font-mono text-[12px] text-bone-dim">{ML_DSA_PRECOMPILE}</span>
+                <span className="mt-1 block text-[11.5px] text-mute">Verifier for every PQ-gated action.</span>
+              </StatCell>
+            </dl>
+          ) : !metaError ? (
+            <p className="mt-2.5 flex items-center gap-2 text-xs text-mute">
+              <LoaderCircle size={14} className="animate-spin text-signal" aria-hidden="true" /> Reading vault state from the X
+              Layer RPC…
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="rounded-xl border border-line bg-ink-950/50 p-4">
+            <div className="flex items-center gap-2">
+              <Wallet size={13} className="text-signal" aria-hidden="true" />
+              <p className="mono-label">Your account · live read</p>
+            </div>
+            {!walletAddress ? (
+              <p className="mt-2.5 text-xs leading-relaxed text-mute">
+                Connect your wallet to read your own points, streak, last check-in day and recovery lockout straight from the
+                contract. Values here are never simulated.
+              </p>
+            ) : accountError && !account ? (
+              <p role="alert" className="mt-2.5 text-xs leading-relaxed text-warn">
+                Could not read your account from the RPC ({accountError}). Retrying automatically.
+              </p>
+            ) : !account ? (
+              <p className="mt-2.5 flex items-center gap-2 text-xs text-mute">
+                <LoaderCircle size={13} className="animate-spin text-signal" aria-hidden="true" /> Reading account…
+              </p>
+            ) : (
+              <>
+                {accountError && (
+                  <p role="alert" className="mt-2.5 text-[11.5px] leading-relaxed text-warn">
+                    Latest account refresh failed ({accountError}); showing the last successful read.
+                  </p>
+                )}
+                <dl className="mt-3 grid grid-cols-3 gap-3">
+                  <div>
+                    <dt className="mono-label">Points</dt>
+                    <dd className="mt-1 font-mono text-lg font-semibold text-bone">
+                      {account.points.toLocaleString('en-US')}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="mono-label">Streak</dt>
+                    <dd className="mt-1 font-mono text-lg font-semibold text-bone">
+                      {account.streak.toLocaleString('en-US')}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="mono-label">Last check-in</dt>
+                    <dd className="mt-1 font-mono text-[13px] leading-snug text-bone">
+                      {Number(account.lastCheckInDay) === 0 ? 'Never' : `${utcDay(account.lastCheckInDay)} UTC`}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
+                  {account.pqKeyHash === ZERO
+                    ? 'No PQ key registered for this address yet. Points, streak and check-in begin after registration.'
+                    : check?.eligible
+                      ? 'Onchain check-in is available today (UTC). Signing it needs the unlocked registered key.'
+                      : check?.reason}
+                </p>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-mute">
+                  Recovery lockout:{' '}
+                  <span className={lockActive ? 'font-medium text-warn' : 'text-bone-dim'}>
+                    {lockActive
+                      ? `active until ${utcDateTime(lockedUntil)} (${formatDuration(lockedUntil - BigInt(now))} left)`
+                      : lockedUntil === 0n
+                        ? 'none'
+                        : 'expired'}
+                  </span>
+                </p>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.11em] text-mute">
+                  Address {shortAddress(walletAddress)} · points and SBT have no monetary value
+                </p>
+              </>
+            )}
+          </div>
+
+          <div className="rounded-xl border border-line bg-ink-950/50 p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={13} className="text-signal" aria-hidden="true" />
+                <p className="mono-label">Real mainnet transactions</p>
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
+                Team smoke tests · not user activity
+              </span>
+            </div>
+            <ul className="mt-2.5 grid gap-x-5 gap-y-1.5 sm:grid-cols-2">
+              {PROOF_TXS.map((tx) => (
+                <li key={tx.hash} className="flex min-w-0 items-center justify-between gap-2">
+                  <span className="truncate text-xs text-bone-dim">{tx.label}</span>
+                  <a
+                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] text-mute underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
+                    href={`${EXPLORER}/evm/tx/${tx.hash}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={tx.hash}
+                  >
+                    {shortHash(tx.hash)} <ExternalLink size={10} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[11px] leading-relaxed text-mute">
+              Each link is a real v2 deployment or smoke-test transaction on X Layer mainnet, including the ML-DSA check-in and
+              the EVM + PQ withdrawal. They prove the contract works; they are not evidence of organic users. Open any hash in
+              the OKX explorer to verify.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -538,6 +1046,10 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
   const [account, setAccount] = useState<VaultAccount | null>(null);
   const [meta, setMeta] = useState<VaultMeta | null>(null);
   const [sbtBalance, setSbtBalance] = useState<bigint>(0n);
+  const [lockedUntil, setLockedUntil] = useState<bigint>(0n);
+  const [metaError, setMetaError] = useState<string | null>(null);
+  const [accountError, setAccountError] = useState<string | null>(null);
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [lastTx, setLastTx] = useState<Hex | null>(null);
   const [okbAmount, setOkbAmount] = useState('');
@@ -546,22 +1058,59 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
   const [withdrawUsdtAmount, setWithdrawUsdtAmount] = useState('');
 
   const vaultReady = VAULT_ADDRESS.toLowerCase() !== zeroAddress;
+  const activeAddressRef = useRef<Address | null>(wallet.address);
 
-  const refresh = useCallback(async () => {
-    if (!wallet.address || !vaultReady) return;
+  const refreshMeta = useCallback(async () => {
+    if (!vaultReady) return;
     try {
-      const [a, m, s] = await Promise.all([
-        readAccount(publicClient, VAULT_ADDRESS, wallet.address),
-        readVaultMeta(publicClient, VAULT_ADDRESS),
-        readSbtBalance(publicClient, VAULT_ADDRESS, wallet.address),
-      ]);
-      setAccount(a);
-      setMeta(m);
-      setSbtBalance(s);
+      const next = await readVaultMeta(publicClient, VAULT_ADDRESS);
+      setMeta(next);
+      setMetaError(null);
+      setUpdatedAt(Date.now());
     } catch (e) {
       console.error(e);
+      setMetaError(briefError(e));
+    }
+  }, [vaultReady]);
+
+  const refreshAccount = useCallback(async () => {
+    const address = wallet.address;
+    if (!address || !vaultReady) {
+      setAccount(null);
+      setSbtBalance(0n);
+      setLockedUntil(0n);
+      setAccountError(null);
+      return;
+    }
+    try {
+      const [a, s, lock] = await Promise.all([
+        readAccount(publicClient, VAULT_ADDRESS, address),
+        readSbtBalance(publicClient, VAULT_ADDRESS, address),
+        readRecoveryLockedUntil(publicClient, VAULT_ADDRESS, address),
+      ]);
+      if (activeAddressRef.current !== address) return;
+      setAccount(a);
+      setSbtBalance(s);
+      setLockedUntil(lock);
+      setAccountError(null);
+    } catch (e) {
+      console.error(e);
+      if (activeAddressRef.current !== address) return;
+      setAccountError(briefError(e));
     }
   }, [wallet.address, vaultReady]);
+
+  const refresh = useCallback(async () => {
+    await Promise.all([refreshMeta(), refreshAccount()]);
+  }, [refreshMeta, refreshAccount]);
+
+  useEffect(() => {
+    activeAddressRef.current = wallet.address;
+    setAccount(null);
+    setSbtBalance(0n);
+    setLockedUntil(0n);
+    setAccountError(null);
+  }, [wallet.address]);
 
   useEffect(() => {
     void refresh();
@@ -586,18 +1135,61 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
   const hasOtherKey = !!payload && !!account && account.pqKeyHash !== ZERO && !registered;
   const accountRegistered = !!account && account.pqKeyHash !== ZERO;
 
-  async function run(label: string, fn: () => Promise<Hex>) {
+  async function run(label: string, fn: () => Promise<Hex>): Promise<Hex | null> {
     setBusy(true);
     try {
       const hash = await fn();
       setLastTx(hash);
       toast.success(label);
       await refresh();
+      return hash;
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Transaction failed');
+      toast.error(briefError(e));
+      return null;
     } finally {
       setBusy(false);
     }
+  }
+
+  function submitAmount(opts: {
+    raw: string;
+    parse: (value: string) => bigint;
+    clear: (value: string) => void;
+    label: string;
+    invalid: string;
+    max?: { value: bigint; label: string };
+    fn: (amount: bigint) => Promise<Hex>;
+  }) {
+    let parsed: bigint;
+    try {
+      parsed = opts.parse(opts.raw.trim());
+    } catch {
+      toast.error(opts.invalid);
+      return;
+    }
+    if (parsed <= 0n) {
+      toast.error(opts.invalid);
+      return;
+    }
+    if (opts.max && parsed > opts.max.value) {
+      toast.error(`Amount exceeds your vault balance (${opts.max.label}).`);
+      return;
+    }
+    void (async () => {
+      const hash = await run(opts.label, () => opts.fn(parsed));
+      // Keep the amount in the input on failure so the user can retry or adjust it.
+      if (hash) opts.clear('');
+    })();
+  }
+
+  async function handleCheckIn() {
+    if (!signer || !account) return;
+    const check = checkInEligibility(account, true);
+    if (!check.eligible) {
+      toast.error(check.reason ?? 'Check-in is not available right now.');
+      return;
+    }
+    await run('Daily check-in recorded', () => checkIn(signer));
   }
 
   if (!vaultReady) {
@@ -610,16 +1202,19 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
     );
   }
 
+  const now = Math.floor(Date.now() / 1000);
+  const feeBps = meta?.feeBps ?? 25n;
+  const feeLabel = `${Number(feeBps) / 100}%`;
   const okbFee = (() => {
     try {
-      return withdrawOkbAmount ? (parseEther(withdrawOkbAmount) * 25n) / 10_000n : 0n;
+      return withdrawOkbAmount ? (parseEther(withdrawOkbAmount) * feeBps) / 10_000n : 0n;
     } catch {
       return 0n;
     }
   })();
   const usdtFee = (() => {
     try {
-      return withdrawUsdtAmount ? (parseUnits(withdrawUsdtAmount, 6) * 25n) / 10_000n : 0n;
+      return withdrawUsdtAmount ? (parseUnits(withdrawUsdtAmount, 6) * feeBps) / 10_000n : 0n;
     } catch {
       return 0n;
     }
@@ -740,27 +1335,25 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
               )}
 
               {accountRegistered && account && !registered && (
-                <section className="card">
-                  <p className="eyebrow text-signal">Account (read-only)</p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-[-0.025em] text-bone">Vault balances</h2>
-                  <p className="mt-2 text-sm text-mute">Unlock the registered PQ key to sign withdrawals/check-ins. Balances are readable onchain.</p>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl bg-slate-900/70 p-3"><p className="text-xs uppercase tracking-wide text-slate-500">OKB balance</p><p className="mt-1 text-lg font-semibold text-white">{fmtOkb(account.okbBalance)}</p></div>
-                    <div className="rounded-xl bg-slate-900/70 p-3"><p className="text-xs uppercase tracking-wide text-slate-500">USDT balance</p><p className="mt-1 text-lg font-semibold text-white">{fmtUsdt(account.usdtBalance)}</p></div>
-                  </div>
-                  <p className="mt-3 text-xs text-slate-500">Registered PQ key hash: <span className="font-mono text-slate-300">{account.pqKeyHash.slice(0,10)}…{account.pqKeyHash.slice(-8)}</span></p>
-                </section>
+                <PositionCard
+                  account={account}
+                  status={payload ? 'other-key' : 'locked'}
+                  lockedUntil={lockedUntil}
+                  now={now}
+                />
               )}
 
               {registered && account && (
                 <>
+                  <PositionCard account={account} status="active" lockedUntil={lockedUntil} now={now} />
+
                   <PassportCard
                     address={wallet.address}
                     account={account}
                     sbtBalance={sbtBalance}
                     busy={busy}
-                    canCheckIn={!!signer}
-                    onCheckIn={() => void run('Daily check-in recorded', () => checkIn(signer!))}
+                    canSign={!!signer}
+                    onCheckIn={() => void handleCheckIn()}
                   />
 
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-ink-900/60 px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.11em] text-mute">
@@ -779,7 +1372,7 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                     </span>
                     <span className="hidden h-3 w-px bg-line-strong sm:block" aria-hidden="true" />
                     <span>
-                      Withdrawal fee <span className="ml-1 normal-case tracking-normal text-bone">0.25%</span>
+                      Withdrawal fee <span className="ml-1 normal-case tracking-normal text-bone">{feeLabel}</span>
                     </span>
                   </div>
 
@@ -817,15 +1410,16 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                             type="button"
                             aria-label="Deposit OKB"
                             disabled={busy || !signer || !okbAmount}
-                            onClick={() => {
-                              try {
-                                const parsed = parseEther(okbAmount);
-                                void run('OKB deposited', () => depositOKB(signer!, parsed));
-                                setOkbAmount('');
-                              } catch {
-                                toast.error('Enter a valid OKB amount');
-                              }
-                            }}
+                            onClick={() =>
+                              submitAmount({
+                                raw: okbAmount,
+                                parse: parseEther,
+                                clear: setOkbAmount,
+                                label: 'OKB deposited',
+                                invalid: 'Enter a valid OKB amount greater than 0',
+                                fn: (amount) => depositOKB(signer!, amount),
+                              })
+                            }
                             className="btn btn-bone"
                           >
                             Deposit
@@ -850,15 +1444,16 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                             type="button"
                             aria-label="Deposit USDT"
                             disabled={busy || !signer || !usdtAmount}
-                            onClick={() => {
-                              try {
-                                const parsed = parseUnits(usdtAmount, 6);
-                                void run('USDT deposited', () => depositUSDT(signer!, parsed));
-                                setUsdtAmount('');
-                              } catch {
-                                toast.error('Enter a valid USDT amount');
-                              }
-                            }}
+                            onClick={() =>
+                              submitAmount({
+                                raw: usdtAmount,
+                                parse: (value) => parseUnits(value, 6),
+                                clear: setUsdtAmount,
+                                label: 'USDT deposited',
+                                invalid: 'Enter a valid USDT amount greater than 0',
+                                fn: (amount) => depositUSDT(signer!, amount),
+                              })
+                            }
                             className="btn btn-bone"
                           >
                             Deposit
@@ -866,6 +1461,16 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                         </div>
                       </div>
                     </div>
+                    {meta && (
+                      <p className="mt-3 border-t border-line pt-3 font-mono text-[10.5px] leading-relaxed text-mute">
+                        Remaining vault capacity:{' '}
+                        <span className="text-bone-dim">
+                          {fmtOkb(meta.maxOkb > meta.totalOkb ? meta.maxOkb - meta.totalOkb : 0n)} OKB ·{' '}
+                          {fmtUsdt(meta.maxUsdt > meta.totalUsdt ? meta.maxUsdt - meta.totalUsdt : 0n)} USDT
+                        </span>{' '}
+                        · read live from the contract
+                      </p>
+                    )}
                   </section>
 
                   <section className="card" aria-labelledby="withdraw-heading">
@@ -876,8 +1481,8 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                           Withdraw
                         </h3>
                         <p className="mt-1 text-xs leading-relaxed text-mute">
-                          Requires EVM wallet + ML-DSA signature. 0.25% withdrawal fee. A stolen EVM key alone cannot
-                          withdraw. Your EVM wallet sends the tx; this browser signs the PQ auth.
+                          Requires EVM wallet + ML-DSA signature. {feeLabel} withdrawal fee, taken from the amount. A stolen
+                          EVM key alone cannot withdraw. Your EVM wallet sends the tx; this browser signs the PQ auth.
                         </p>
                       </div>
                       <span className="badge-signal">
@@ -886,9 +1491,20 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                     </div>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="withdraw-okb" className="mono-label">
-                          OKB amount
-                        </label>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <label htmlFor="withdraw-okb" className="mono-label">
+                            OKB amount
+                          </label>
+                          <button
+                            type="button"
+                            disabled={busy || account.okbBalance === 0n}
+                            onClick={() => setWithdrawOkbAmount(formatEther(account.okbBalance))}
+                            title="Fill your full vault OKB balance"
+                            className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal disabled:opacity-45 disabled:no-underline"
+                          >
+                            Max {fmtOkb(account.okbBalance)}
+                          </button>
+                        </div>
                         <div className="mt-1.5 flex gap-2">
                           <input
                             id="withdraw-okb"
@@ -903,15 +1519,17 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                             type="button"
                             aria-label="Withdraw OKB"
                             disabled={busy || !signer || !withdrawOkbAmount}
-                            onClick={() => {
-                              try {
-                                const parsed = parseEther(withdrawOkbAmount);
-                                void run('OKB withdrawn', () => withdrawOKB(signer!, parsed));
-                                setWithdrawOkbAmount('');
-                              } catch {
-                                toast.error('Enter a valid OKB amount');
-                              }
-                            }}
+                            onClick={() =>
+                              submitAmount({
+                                raw: withdrawOkbAmount,
+                                parse: parseEther,
+                                clear: setWithdrawOkbAmount,
+                                label: 'OKB withdrawn',
+                                invalid: 'Enter a valid OKB amount greater than 0',
+                                max: { value: account.okbBalance, label: fmtOkb(account.okbBalance) },
+                                fn: (amount) => withdrawOKB(signer!, amount),
+                              })
+                            }
                             className="btn btn-signal"
                           >
                             Withdraw
@@ -924,9 +1542,20 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                         )}
                       </div>
                       <div>
-                        <label htmlFor="withdraw-usdt" className="mono-label">
-                          USDT amount
-                        </label>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <label htmlFor="withdraw-usdt" className="mono-label">
+                            USDT amount
+                          </label>
+                          <button
+                            type="button"
+                            disabled={busy || account.usdtBalance === 0n}
+                            onClick={() => setWithdrawUsdtAmount(formatUnits(account.usdtBalance, 6))}
+                            title="Fill your full vault USDT balance"
+                            className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal disabled:opacity-45 disabled:no-underline"
+                          >
+                            Max {fmtUsdt(account.usdtBalance)}
+                          </button>
+                        </div>
                         <div className="mt-1.5 flex gap-2">
                           <input
                             id="withdraw-usdt"
@@ -941,15 +1570,17 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
                             type="button"
                             aria-label="Withdraw USDT"
                             disabled={busy || !signer || !withdrawUsdtAmount}
-                            onClick={() => {
-                              try {
-                                const parsed = parseUnits(withdrawUsdtAmount, 6);
-                                void run('USDT withdrawn', () => withdrawUSDT(signer!, parsed));
-                                setWithdrawUsdtAmount('');
-                              } catch {
-                                toast.error('Enter a valid USDT amount');
-                              }
-                            }}
+                            onClick={() =>
+                              submitAmount({
+                                raw: withdrawUsdtAmount,
+                                parse: (value) => parseUnits(value, 6),
+                                clear: setWithdrawUsdtAmount,
+                                label: 'USDT withdrawn',
+                                invalid: 'Enter a valid USDT amount greater than 0',
+                                max: { value: account.usdtBalance, label: fmtUsdt(account.usdtBalance) },
+                                fn: (amount) => withdrawUSDT(signer!, amount),
+                              })
+                            }
                             className="btn btn-signal"
                           >
                             Withdraw
@@ -1013,6 +1644,17 @@ export function VaultPage({ onNavigate }: VaultPageProps) {
           )}
         </div>
       </div>
+
+      <LiveOnchainPanel
+        meta={meta}
+        metaError={metaError}
+        updatedAt={updatedAt}
+        account={account}
+        accountError={accountError}
+        lockedUntil={lockedUntil}
+        walletAddress={wallet.address}
+        onRefresh={() => void refresh()}
+      />
     </div>
   );
 }

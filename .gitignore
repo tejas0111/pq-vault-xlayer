@@ -1,14 +1,27 @@
-out
-cache
-broadcast
-node_modules
-app/node_modules
-app/dist
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Foundry + frontend build output
+out/
+cache/
+broadcast/
+app/dist/
+
+# Local env files (examples stay tracked)
 .env
 .env.*
-*.log
-.DS_Store
+!.env.example
+app/.env
 
-# Local Netlify folder
-.netlify
-.netlify
+# Local Netlify state
+.netlify/
+app/.netlify/
+
+# Temp / editor / OS artifacts
+tmp/
+.tmp/
+*.tmp
+*.log
+*.tsbuildinfo
+.DS_Store

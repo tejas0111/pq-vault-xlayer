@@ -235,6 +235,15 @@ button:not(:disabled) {
     background: rgba(255, 138, 124, 0.08);
   }
 
+  .btn-danger {
+    background: var(--color-danger);
+    color: #1a0806;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #ffa79c;
+  }
+
   .btn-warn {
     background: var(--color-warn);
     color: #1a1405;

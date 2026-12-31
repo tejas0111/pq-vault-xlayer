@@ -129,7 +129,7 @@ export function Hero() {
             <a href="#vault" className="btn btn-signal">
               Open the vault <ArrowDown size={15} aria-hidden="true" />
             </a>
-            <a href="#proof" className="btn btn-ghost">
+            <a href="#onchain-proof" className="btn btn-ghost">
               See the live proof <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>

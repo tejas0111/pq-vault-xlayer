@@ -28,6 +28,7 @@ export interface VaultAccount {
 
 export interface VaultMeta {
   feeRecipient: Address;
+  feeBps: bigint;
   sbt: Address;
   totalOkb: bigint;
   totalUsdt: bigint;
@@ -79,6 +80,7 @@ export async function readAccount(
 export async function readVaultMeta(publicClient: PublicClient, vault: Address): Promise<VaultMeta> {
   const [
     feeRecipient,
+    feeBps,
     sbt,
     totalOkb,
     totalUsdt,
@@ -90,6 +92,7 @@ export async function readVaultMeta(publicClient: PublicClient, vault: Address):
     recoveryDelay,
   ] = await Promise.all([
     publicClient.readContract({ address: vault, abi: pqVaultAbi, functionName: 'feeRecipient' }),
+    publicClient.readContract({ address: vault, abi: pqVaultAbi, functionName: 'FEE_BPS' }),
     publicClient.readContract({ address: vault, abi: pqVaultAbi, functionName: 'sbt' }),
     publicClient.readContract({ address: vault, abi: pqVaultAbi, functionName: 'totalOkb' }),
     publicClient.readContract({ address: vault, abi: pqVaultAbi, functionName: 'totalUsdt' }),
@@ -102,6 +105,7 @@ export async function readVaultMeta(publicClient: PublicClient, vault: Address):
   ]);
   return {
     feeRecipient: feeRecipient as Address,
+    feeBps: feeBps as bigint,
     sbt: sbt as Address,
     totalOkb: totalOkb as bigint,
     totalUsdt: totalUsdt as bigint,

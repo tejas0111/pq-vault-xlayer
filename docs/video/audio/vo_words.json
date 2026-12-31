@@ -1,0 +1,915 @@
+{
+ "s1": {
+  "text": "One stolen wallet key can drain your savings.",
+  "dur": 2.688,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.248,
+    "text": "One"
+   },
+   {
+    "t": 0.359,
+    "d": 0.33,
+    "text": "stolen"
+   },
+   {
+    "t": 0.701,
+    "d": 0.307,
+    "text": "wallet"
+   },
+   {
+    "t": 1.02,
+    "d": 0.2,
+    "text": "key"
+   },
+   {
+    "t": 1.232,
+    "d": 0.13,
+    "text": "can"
+   },
+   {
+    "t": 1.374,
+    "d": 0.295,
+    "text": "drain"
+   },
+   {
+    "t": 1.68,
+    "d": 0.106,
+    "text": "your"
+   },
+   {
+    "t": 1.798,
+    "d": 0.554,
+    "text": "savings"
+   }
+  ]
+ },
+ "s2": {
+  "text": "Seed phrases and hardware wallets help. But they still protect a single signing key.",
+  "dur": 4.584,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.283,
+    "text": "Seed"
+   },
+   {
+    "t": 0.395,
+    "d": 0.46,
+    "text": "phrases"
+   },
+   {
+    "t": 0.867,
+    "d": 0.059,
+    "text": "and"
+   },
+   {
+    "t": 0.937,
+    "d": 0.401,
+    "text": "hardware"
+   },
+   {
+    "t": 1.35,
+    "d": 0.307,
+    "text": "wallets"
+   },
+   {
+    "t": 1.668,
+    "d": 0.283,
+    "text": "help"
+   },
+   {
+    "t": 2.291,
+    "d": 0.165,
+    "text": "But"
+   },
+   {
+    "t": 2.467,
+    "d": 0.094,
+    "text": "they"
+   },
+   {
+    "t": 2.574,
+    "d": 0.236,
+    "text": "still"
+   },
+   {
+    "t": 2.821,
+    "d": 0.342,
+    "text": "protect"
+   },
+   {
+    "t": 3.175,
+    "d": 0.035,
+    "text": "a"
+   },
+   {
+    "t": 3.222,
+    "d": 0.366,
+    "text": "single"
+   },
+   {
+    "t": 3.6,
+    "d": 0.354,
+    "text": "signing"
+   },
+   {
+    "t": 3.965,
+    "d": 0.271,
+    "text": "key"
+   }
+  ]
+ },
+ "s3": {
+  "text": "Meet PQ Vault: a capped OKB and USDT savings vault on X Layer, where every withdrawal takes two independent factors.",
+  "dur": 7.728,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.283,
+    "text": "Meet"
+   },
+   {
+    "t": 0.395,
+    "d": 0.377,
+    "text": "PQ"
+   },
+   {
+    "t": 0.784,
+    "d": 0.271,
+    "text": "Vault"
+   },
+   {
+    "t": 1.315,
+    "d": 0.035,
+    "text": "a"
+   },
+   {
+    "t": 1.362,
+    "d": 0.318,
+    "text": "capped"
+   },
+   {
+    "t": 1.692,
+    "d": 0.649,
+    "text": "OKB"
+   },
+   {
+    "t": 2.435,
+    "d": 0.165,
+    "text": "and"
+   },
+   {
+    "t": 2.612,
+    "d": 0.542,
+    "text": "USDT"
+   },
+   {
+    "t": 3.166,
+    "d": 0.436,
+    "text": "savings"
+   },
+   {
+    "t": 3.614,
+    "d": 0.283,
+    "text": "vault"
+   },
+   {
+    "t": 3.909,
+    "d": 0.153,
+    "text": "on"
+   },
+   {
+    "t": 4.074,
+    "d": 0.189,
+    "text": "X"
+   },
+   {
+    "t": 4.275,
+    "d": 0.283,
+    "text": "Layer"
+   },
+   {
+    "t": 4.9,
+    "d": 0.153,
+    "text": "where"
+   },
+   {
+    "t": 5.065,
+    "d": 0.2,
+    "text": "every"
+   },
+   {
+    "t": 5.277,
+    "d": 0.519,
+    "text": "withdrawal"
+   },
+   {
+    "t": 5.808,
+    "d": 0.271,
+    "text": "takes"
+   },
+   {
+    "t": 6.091,
+    "d": 0.212,
+    "text": "two"
+   },
+   {
+    "t": 6.315,
+    "d": 0.472,
+    "text": "independent"
+   },
+   {
+    "t": 6.798,
+    "d": 0.578,
+    "text": "factors"
+   }
+  ]
+ },
+ "s4": {
+  "text": "Your EVM wallet sends the transaction. An ML-DSA-65 key, encrypted in your browser, authorizes it. The vault verifies that signature through X Layer's onchain precompile. Wrong wallet, or a bad signature? Rejected.",
+  "dur": 14.448,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.2,
+    "text": "Your"
+   },
+   {
+    "t": 0.312,
+    "d": 0.33,
+    "text": "EVM"
+   },
+   {
+    "t": 0.654,
+    "d": 0.318,
+    "text": "wallet"
+   },
+   {
+    "t": 0.984,
+    "d": 0.236,
+    "text": "sends"
+   },
+   {
+    "t": 1.232,
+    "d": 0.059,
+    "text": "the"
+   },
+   {
+    "t": 1.303,
+    "d": 0.719,
+    "text": "transaction"
+   },
+   {
+    "t": 2.361,
+    "d": 0.2,
+    "text": "An"
+   },
+   {
+    "t": 2.574,
+    "d": 1.875,
+    "text": "ML-DSA-65"
+   },
+   {
+    "t": 4.46,
+    "d": 0.33,
+    "text": "key"
+   },
+   {
+    "t": 5.062,
+    "d": 0.46,
+    "text": "encrypted"
+   },
+   {
+    "t": 5.534,
+    "d": 0.071,
+    "text": "in"
+   },
+   {
+    "t": 5.616,
+    "d": 0.094,
+    "text": "your"
+   },
+   {
+    "t": 5.722,
+    "d": 0.46,
+    "text": "browser"
+   },
+   {
+    "t": 6.536,
+    "d": 0.519,
+    "text": "authorizes"
+   },
+   {
+    "t": 7.066,
+    "d": 0.13,
+    "text": "it"
+   },
+   {
+    "t": 7.538,
+    "d": 0.153,
+    "text": "The"
+   },
+   {
+    "t": 7.703,
+    "d": 0.212,
+    "text": "vault"
+   },
+   {
+    "t": 7.927,
+    "d": 0.578,
+    "text": "verifies"
+   },
+   {
+    "t": 8.517,
+    "d": 0.13,
+    "text": "that"
+   },
+   {
+    "t": 8.659,
+    "d": 0.507,
+    "text": "signature"
+   },
+   {
+    "t": 9.177,
+    "d": 0.153,
+    "text": "through"
+   },
+   {
+    "t": 9.354,
+    "d": 0.224,
+    "text": "X"
+   },
+   {
+    "t": 9.59,
+    "d": 0.283,
+    "text": "Layer's"
+   },
+   {
+    "t": 9.885,
+    "d": 0.46,
+    "text": "onchain"
+   },
+   {
+    "t": 10.357,
+    "d": 0.719,
+    "text": "precompile"
+   },
+   {
+    "t": 11.418,
+    "d": 0.318,
+    "text": "Wrong"
+   },
+   {
+    "t": 11.748,
+    "d": 0.295,
+    "text": "wallet"
+   },
+   {
+    "t": 12.373,
+    "d": 0.047,
+    "text": "or"
+   },
+   {
+    "t": 12.432,
+    "d": 0.047,
+    "text": "a"
+   },
+   {
+    "t": 12.491,
+    "d": 0.2,
+    "text": "bad"
+   },
+   {
+    "t": 12.703,
+    "d": 0.507,
+    "text": "signature"
+   },
+   {
+    "t": 13.552,
+    "d": 0.554,
+    "text": "Rejected"
+   }
+  ]
+ },
+ "s5": {
+  "text": "It's live on X Layer mainnet, verified on Sourcify. Register, deposit, check in, withdraw, rotate, recover: nine real transactions, all confirmed onchain.",
+  "dur": 11.136,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.212,
+    "text": "It's"
+   },
+   {
+    "t": 0.324,
+    "d": 0.236,
+    "text": "live"
+   },
+   {
+    "t": 0.572,
+    "d": 0.141,
+    "text": "on"
+   },
+   {
+    "t": 0.725,
+    "d": 0.189,
+    "text": "X"
+   },
+   {
+    "t": 0.925,
+    "d": 0.212,
+    "text": "Layer"
+   },
+   {
+    "t": 1.15,
+    "d": 0.472,
+    "text": "mainnet"
+   },
+   {
+    "t": 1.94,
+    "d": 0.542,
+    "text": "verified"
+   },
+   {
+    "t": 2.494,
+    "d": 0.094,
+    "text": "on"
+   },
+   {
+    "t": 2.6,
+    "d": 0.625,
+    "text": "Sourcify"
+   },
+   {
+    "t": 3.564,
+    "d": 0.554,
+    "text": "Register"
+   },
+   {
+    "t": 4.378,
+    "d": 0.554,
+    "text": "deposit"
+   },
+   {
+    "t": 5.215,
+    "d": 0.295,
+    "text": "check"
+   },
+   {
+    "t": 5.522,
+    "d": 0.153,
+    "text": "in"
+   },
+   {
+    "t": 5.97,
+    "d": 0.413,
+    "text": "withdraw"
+   },
+   {
+    "t": 6.713,
+    "d": 0.436,
+    "text": "rotate"
+   },
+   {
+    "t": 7.515,
+    "d": 0.413,
+    "text": "recover"
+   },
+   {
+    "t": 8.246,
+    "d": 0.259,
+    "text": "nine"
+   },
+   {
+    "t": 8.517,
+    "d": 0.177,
+    "text": "real"
+   },
+   {
+    "t": 8.706,
+    "d": 0.802,
+    "text": "transactions"
+   },
+   {
+    "t": 9.708,
+    "d": 0.153,
+    "text": "all"
+   },
+   {
+    "t": 9.873,
+    "d": 0.448,
+    "text": "confirmed"
+   },
+   {
+    "t": 10.333,
+    "d": 0.448,
+    "text": "onchain"
+   }
+  ]
+ },
+ "s6": {
+  "text": "First deposit mints a soulbound PQ Saver SBT. Daily ML-DSA check-ins build an onchain streak. No monetary value.",
+  "dur": 8.064,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.354,
+    "text": "First"
+   },
+   {
+    "t": 0.466,
+    "d": 0.483,
+    "text": "deposit"
+   },
+   {
+    "t": 0.961,
+    "d": 0.189,
+    "text": "mints"
+   },
+   {
+    "t": 1.161,
+    "d": 0.047,
+    "text": "a"
+   },
+   {
+    "t": 1.22,
+    "d": 0.566,
+    "text": "soulbound"
+   },
+   {
+    "t": 1.798,
+    "d": 0.448,
+    "text": "PQ"
+   },
+   {
+    "t": 2.258,
+    "d": 0.33,
+    "text": "Saver"
+   },
+   {
+    "t": 2.6,
+    "d": 0.672,
+    "text": "SBT"
+   },
+   {
+    "t": 3.611,
+    "d": 0.33,
+    "text": "Daily"
+   },
+   {
+    "t": 3.953,
+    "d": 0.613,
+    "text": "ML-DSA"
+   },
+   {
+    "t": 4.59,
+    "d": 0.377,
+    "text": "check-ins"
+   },
+   {
+    "t": 4.979,
+    "d": 0.271,
+    "text": "build"
+   },
+   {
+    "t": 5.262,
+    "d": 0.083,
+    "text": "an"
+   },
+   {
+    "t": 5.357,
+    "d": 0.436,
+    "text": "onchain"
+   },
+   {
+    "t": 5.805,
+    "d": 0.366,
+    "text": "streak"
+   },
+   {
+    "t": 6.512,
+    "d": 0.248,
+    "text": "No"
+   },
+   {
+    "t": 6.772,
+    "d": 0.495,
+    "text": "monetary"
+   },
+   {
+    "t": 7.279,
+    "d": 0.425,
+    "text": "value"
+   }
+  ]
+ },
+ "s7": {
+  "text": "Keys can be rotated. Normal rotation takes forty-eight hours with both keys. Lost your PQ key? Recovery is EVM-only, takes seven days, and your PQ key can cancel it. After a cancel, recovery locks for seven more days.",
+  "dur": 13.848,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.307,
+    "text": "Keys"
+   },
+   {
+    "t": 0.418,
+    "d": 0.13,
+    "text": "can"
+   },
+   {
+    "t": 0.56,
+    "d": 0.13,
+    "text": "be"
+   },
+   {
+    "t": 0.701,
+    "d": 0.495,
+    "text": "rotated"
+   },
+   {
+    "t": 1.536,
+    "d": 0.354,
+    "text": "Normal"
+   },
+   {
+    "t": 1.901,
+    "d": 0.483,
+    "text": "rotation"
+   },
+   {
+    "t": 2.397,
+    "d": 0.259,
+    "text": "takes"
+   },
+   {
+    "t": 2.668,
+    "d": 0.483,
+    "text": "forty-eight"
+   },
+   {
+    "t": 3.163,
+    "d": 0.33,
+    "text": "hours"
+   },
+   {
+    "t": 3.505,
+    "d": 0.13,
+    "text": "with"
+   },
+   {
+    "t": 3.647,
+    "d": 0.248,
+    "text": "both"
+   },
+   {
+    "t": 3.906,
+    "d": 0.413,
+    "text": "keys"
+   },
+   {
+    "t": 4.661,
+    "d": 0.354,
+    "text": "Lost"
+   },
+   {
+    "t": 5.026,
+    "d": 0.083,
+    "text": "your"
+   },
+   {
+    "t": 5.121,
+    "d": 0.342,
+    "text": "PQ"
+   },
+   {
+    "t": 5.475,
+    "d": 0.259,
+    "text": "key"
+   },
+   {
+    "t": 6.076,
+    "d": 0.542,
+    "text": "Recovery"
+   },
+   {
+    "t": 6.63,
+    "d": 0.141,
+    "text": "is"
+   },
+   {
+    "t": 6.784,
+    "d": 0.684,
+    "text": "EVM-only"
+   },
+   {
+    "t": 7.739,
+    "d": 0.236,
+    "text": "takes"
+   },
+   {
+    "t": 7.986,
+    "d": 0.248,
+    "text": "seven"
+   },
+   {
+    "t": 8.246,
+    "d": 0.436,
+    "text": "days"
+   },
+   {
+    "t": 8.835,
+    "d": 0.118,
+    "text": "and"
+   },
+   {
+    "t": 8.965,
+    "d": 0.118,
+    "text": "your"
+   },
+   {
+    "t": 9.095,
+    "d": 0.366,
+    "text": "PQ"
+   },
+   {
+    "t": 9.472,
+    "d": 0.189,
+    "text": "key"
+   },
+   {
+    "t": 9.673,
+    "d": 0.13,
+    "text": "can"
+   },
+   {
+    "t": 9.814,
+    "d": 0.413,
+    "text": "cancel"
+   },
+   {
+    "t": 10.239,
+    "d": 0.118,
+    "text": "it"
+   },
+   {
+    "t": 10.699,
+    "d": 0.342,
+    "text": "After"
+   },
+   {
+    "t": 11.052,
+    "d": 0.047,
+    "text": "a"
+   },
+   {
+    "t": 11.111,
+    "d": 0.448,
+    "text": "cancel"
+   },
+   {
+    "t": 11.713,
+    "d": 0.389,
+    "text": "recovery"
+   },
+   {
+    "t": 12.114,
+    "d": 0.342,
+    "text": "locks"
+   },
+   {
+    "t": 12.467,
+    "d": 0.118,
+    "text": "for"
+   },
+   {
+    "t": 12.597,
+    "d": 0.271,
+    "text": "seven"
+   },
+   {
+    "t": 12.88,
+    "d": 0.177,
+    "text": "more"
+   },
+   {
+    "t": 13.069,
+    "d": 0.425,
+    "text": "days"
+   }
+  ]
+ },
+ "s8": {
+  "text": "Unaudited beta. Hard caps. No admin, no upgrade, no yield. PQ Vault: a stolen EVM key alone cannot drain your savings.",
+  "dur": 9.168,
+  "words": [
+   {
+    "t": 0.1,
+    "d": 0.519,
+    "text": "Unaudited"
+   },
+   {
+    "t": 0.631,
+    "d": 0.377,
+    "text": "beta"
+   },
+   {
+    "t": 1.347,
+    "d": 0.295,
+    "text": "Hard"
+   },
+   {
+    "t": 1.654,
+    "d": 0.448,
+    "text": "caps"
+   },
+   {
+    "t": 2.444,
+    "d": 0.283,
+    "text": "No"
+   },
+   {
+    "t": 2.739,
+    "d": 0.295,
+    "text": "admin"
+   },
+   {
+    "t": 3.364,
+    "d": 0.165,
+    "text": "no"
+   },
+   {
+    "t": 3.541,
+    "d": 0.389,
+    "text": "upgrade"
+   },
+   {
+    "t": 4.225,
+    "d": 0.141,
+    "text": "no"
+   },
+   {
+    "t": 4.378,
+    "d": 0.366,
+    "text": "yield"
+   },
+   {
+    "t": 5.085,
+    "d": 0.425,
+    "text": "PQ"
+   },
+   {
+    "t": 5.522,
+    "d": 0.271,
+    "text": "Vault"
+   },
+   {
+    "t": 6.076,
+    "d": 0.035,
+    "text": "a"
+   },
+   {
+    "t": 6.123,
+    "d": 0.389,
+    "text": "stolen"
+   },
+   {
+    "t": 6.524,
+    "d": 0.413,
+    "text": "EVM"
+   },
+   {
+    "t": 6.949,
+    "d": 0.165,
+    "text": "key"
+   },
+   {
+    "t": 7.125,
+    "d": 0.366,
+    "text": "alone"
+   },
+   {
+    "t": 7.503,
+    "d": 0.366,
+    "text": "cannot"
+   },
+   {
+    "t": 7.88,
+    "d": 0.248,
+    "text": "drain"
+   },
+   {
+    "t": 8.14,
+    "d": 0.094,
+    "text": "your"
+   },
+   {
+    "t": 8.246,
+    "d": 0.566,
+    "text": "savings"
+   }
+  ]
+ }
+}

@@ -28,7 +28,12 @@ const PROOF_TXS = [
 export function SecurityPage() {
   const keyring = useKeyring();
   const [message, setMessage] = useState('pq-vault mainnet verify');
-  const [result, setResult] = useState<{ local: boolean; precompile: boolean; digest: string } | null>(null);
+  const [result, setResult] = useState<{
+    local: boolean;
+    precompile: boolean;
+    digest: string;
+    precompileNote: string | null;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function verify() {
@@ -37,19 +42,40 @@ export function SecurityPage() {
       return;
     }
     setBusy(true);
+    setResult(null);
     try {
       const secretKey = hexToBytes(keyring.payload.secretKey);
       const publicKey = hexToBytes(keyring.payload.publicKey);
       const digest = keccak256(stringToBytes(message));
       const signature = signDigest(secretKey, digest);
       const local = verifyDigest(publicKey, digest, signature);
-      const call = await publicClient.call({
-        to: ML_DSA_PRECOMPILE,
-        data: bytesToHex(encodeVerifyInput(publicKey, signature, hexToBytes(digest))),
-      });
-      const precompile = call.data ? decodeOutput(call.data) : false;
-      setResult({ local, precompile, digest });
-      toast.success('Verified locally and on X Layer mainnet');
+
+      let precompile = false;
+      let precompileNote: string | null = null;
+      try {
+        const call = await publicClient.call({
+          to: ML_DSA_PRECOMPILE,
+          data: bytesToHex(encodeVerifyInput(publicKey, signature, hexToBytes(digest))),
+        });
+        if (call.data && call.data !== '0x') {
+          precompile = decodeOutput(call.data);
+        } else {
+          precompileNote = 'precompile returned empty output';
+        }
+      } catch (e) {
+        precompileNote = e instanceof Error ? e.message : 'precompile call failed';
+      }
+
+      setResult({ local, precompile, digest, precompileNote });
+      if (local && precompile) {
+        toast.success('Verified locally and on X Layer mainnet');
+      } else if (!local && !precompile) {
+        toast.error('Verification failed: signature invalid locally and on the X Layer precompile');
+      } else if (!local) {
+        toast.error('Verification failed: the local check rejected this signature');
+      } else {
+        toast.error(`Verification failed on the X Layer precompile: ${precompileNote ?? 'returned invalid'}`);
+      }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Verification failed');
     } finally {
@@ -143,7 +169,10 @@ export function SecurityPage() {
             <input
               id="verify-message"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                setResult(null);
+              }}
               className="field mt-1.5 font-mono"
             />
             <button
@@ -177,6 +206,13 @@ export function SecurityPage() {
                     precompile: {String(result.precompile)}
                   </span>
                 </div>
+                {(!result.local || !result.precompile) && (
+                  <p role="alert" className="mt-3 text-xs leading-relaxed text-danger">
+                    {result.precompileNote
+                      ? `Precompile call problem: ${result.precompileNote}`
+                      : 'This signature did not pass both checks, so it would not authorize a vault action.'}
+                  </p>
+                )}
               </>
             ) : (
               <p className="mt-2 text-xs leading-relaxed text-mute">
