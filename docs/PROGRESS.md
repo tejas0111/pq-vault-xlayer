@@ -159,3 +159,9 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Pages live with updated bundle confirmed (index-BXcQf2eW.js). Spawned 3 fresh brutal judges.
 - Alternate traction path (non-fake): publishing explicit try-it/verify flow for real users; blocker (outreach/accounts) documented.
 - Pending judge results.
+
+### Cycle 8 — judges (fresh) + alternate traction
+- Fresh judges: 17/40 sponsor, 18/40 veteran, 19/40 skeptical (avg 4.5/10). Core gap unchanged: no external users/onchain activity; commercialization capped.
+- Fixes this pass: 85s narrated demo, web UX/onchain proof panel, repo/docs cleanup, recovery-lockout test (13/13), v2 copy consistency, TRY_IT.md, Pages live.
+- Alternate traction path taken (no fake metrics): public try-it + onchain verification flow (docs/TRY_IT.md, app proof panel, status/verify scripts), honest smoke-test labeling.
+- External blocker (repeated): real outreach/users requires user accounts; cannot fabricate. Manual form submission required.
