@@ -154,3 +154,8 @@ Stop grinding code changes that risk the verified mainnet deployment. Remaining 
 - Fixes: added recovery-lockout Foundry test (now 13/13), fixed v2 wording, made proof-panel check-in note read-only/honest, rebuilt/pushed.
 - Live Pages bundle updated (index-BXcQf2eW.js contains "Live onchain proof").
 - Blocked (external, documented): real external user outreach/txs (cannot fake); human screen-recorded voiceover if required (84s AAC narrated demo exists); manual Google Form submission.
+
+### Cycle 8 — 2026-12-31
+- Pages live with updated bundle confirmed (index-BXcQf2eW.js). Spawned 3 fresh brutal judges.
+- Alternate traction path (non-fake): publishing explicit try-it/verify flow for real users; blocker (outreach/accounts) documented.
+- Pending judge results.
