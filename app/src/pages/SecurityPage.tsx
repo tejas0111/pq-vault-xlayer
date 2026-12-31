@@ -7,22 +7,15 @@ import { EXPLORER, USDT_ADDRESS, VAULT_ADDRESS, publicClient } from '../config.j
 import { decodeOutput, encodeVerifyInput, ML_DSA_PRECOMPILE, signDigest, verifyDigest } from '../lib/index.js';
 
 const PROOF_TXS = [
-  {
-    label: 'register tx',
-    href: `${EXPLORER}/evm/tx/0xcda38e2ddc2c0d06ada10dce7d0ac3ef6fe86c8d229b3e11b74de962431af421`,
-  },
-  {
-    label: 'ML-DSA check-in tx',
-    href: `${EXPLORER}/evm/tx/0xb37b8af2119554157e50a21cf63b2aea2ba419fa0cd355f719a40e6a01dcbf6c`,
-  },
-  {
-    label: 'PQ+EVM withdraw tx',
-    href: `${EXPLORER}/evm/tx/0x4bef2f9690e9b6ce408689494bb48e568e2e62be8d33cf76ade3c2c11162ff44`,
-  },
-  {
-    label: 'rotation cancel tx',
-    href: `${EXPLORER}/evm/tx/0x949661a6b964e28257e732af166dc4365f5f7011935531b40fa451fb8a1e3cd8`,
-  },
+  { label: 'deploy', href: `${EXPLORER}/evm/tx/0x5c0a6824697d528137d79cae3dc5da946a00aff53b6140512935e1d2d3a7a72e` },
+  { label: 'register', href: `${EXPLORER}/evm/tx/0xcda38e2ddc2c0d06ada10dce7d0ac3ef6fe86c8d229b3e11b74de962431af421` },
+  { label: 'deposit', href: `${EXPLORER}/evm/tx/0x0ecf2bc50fa87aa848e214763b21d5f8dd7fee05e9c7c7ae96e9f72c443b2ad7` },
+  { label: 'ML-DSA check-in', href: `${EXPLORER}/evm/tx/0xb37b8af2119554157e50a21cf63b2aea2ba419fa0cd355f719a40e6a01dcbf6c` },
+  { label: 'PQ+EVM withdraw', href: `${EXPLORER}/evm/tx/0x4bef2f9690e9b6ce408689494bb48e568e2e62be8d33cf76ade3c2c11162ff44` },
+  { label: 'rotation init', href: `${EXPLORER}/evm/tx/0xfb51c243f4e35fee8a3e49db3d5c5bd33cc4363aa92d0da857b428ec1e579a7c` },
+  { label: 'rotation cancel', href: `${EXPLORER}/evm/tx/0x949661a6b964e28257e732af166dc4365f5f7011935531b40fa451fb8a1e3cd8` },
+  { label: 'recovery init', href: `${EXPLORER}/evm/tx/0x6ff9b024ddf27522c46ee9e142a598c125102a4c911970b871426aadb1db2188` },
+  { label: 'recovery cancel', href: `${EXPLORER}/evm/tx/0xc20b20bf6622c49d05fbddb6ba588ea9d27765d2c8c0dd2724f93218e12a7ee2` },
 ] as const;
 
 export function SecurityPage() {
