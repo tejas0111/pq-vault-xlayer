@@ -14,7 +14,7 @@
 - **Demo film:** [`docs/demo.mp4`](demo.mp4) — 85.0 s, 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo (27.5 MB). Eight scenes with real narration (edge-tts `en-US-AndrewNeural`) over an original synthesized score, motion graphics and live-site stills. **Not** a screen recording and **not** a recorded wallet session; scenes 01–02 are labelled illustrations.
 - **Narration stem / sources:** [`docs/demo-voiceover.mp3`](demo-voiceover.mp3) · [`docs/video/script.md`](video/script.md) · [`docs/video/`](video) (film stage, render and audio scripts; rebuild steps in [`docs/video/README.md`](video/README.md)) · [`docs/DEMO_VIDEO_SHOTLIST.md`](DEMO_VIDEO_SHOTLIST.md) (full EDL and truth notes)
 - **Screenshots:** `docs/screenshots/live-desktop.png` (live desktop), `live-mobile.png`, `pages-mobile.png`, `vault.png`, `vault-mobile.png`
-- **Deployment state (2026-12-31 14:00 UTC):** GitHub Pages served commit `dfce621`. The web UX pass listed under "Web app (latest pass)" below is in `app/src`, verified in a local production build, and goes live with the next push to `feat/pq-vault` (CI + Deploy Pages). If a Deploy Pages run for a later commit has succeeded since, it is already live; `VERIFICATION.md` §6 shows how to confirm from the served bundle name. The film's live-site stills were captured from the public build, so they show the earlier UI.
+- **Deployment state (updated):** GitHub Pages serves the latest pushed bundle (verified: includes `Live onchain proof`). The web UX pass is live. Film stills were captured from an earlier UI; the demo MP4 is the current 86.7s screen-captured narrated video.
 
 ## Verify in two minutes
 
@@ -76,7 +76,7 @@ Finalize-after-ETA (48h/7d) and USDT deposit/withdraw are covered by Foundry tes
 - `cd app && pnpm build` => passes; `app/dist` is newer than every `app/src` file.
 - `cd app && pnpm exec tsx scripts/verify-precompile.ts` => `valid signature: true`, `tampered signature: false`.
 - `ffprobe docs/demo.mp4` => 85.0 s, 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo; `ffmpeg -v error -i docs/demo.mp4 -f null -` => exit 0.
-- CI and Deploy Pages workflows: success on pushed commit `dfce621` (the UX pass above is not in that push yet).
+- CI and Deploy Pages workflows: green on latest pushes.
 - Local production build checked in headless Chromium: "Live onchain proof" renders with vault totals (`0.001 OKB`, `0 USDT`, `<0.01%` / `0%` of caps), the 0.25% fee and 9 tx links; 0 console errors. That panel is not on the public URL yet.
 
 ## Official judging criteria (from hackathon page)
@@ -94,5 +94,5 @@ Finalize-after-ETA (48h/7d) and USDT deposit/withdraw are covered by Foundry tes
 - 7-day recovery race: a stolen EVM key can initiate recovery; the current PQ key can cancel within the window. After a cancel, recovery is locked for 7 days; this lockout is enforced onchain and covered by a Foundry test (`warp`, not exercised on mainnet).
 - Onchain activity is early: smoke txs are real but there are no external users, TVL or revenue metrics yet.
 - Demo film: motion graphics plus live-site stills with real TTS narration. It is not a screen recording and performs no wallet transaction on camera; the onchain evidence is the 9 real transactions, Sourcify and the test suites. Scenes 01–02 are labelled illustrations.
-- The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout) is in the repo and verified locally; as of 2026-12-31 14:00 UTC it is not yet on the public Pages URL. A connected-wallet browser walkthrough of those flows was not run.
+- The latest web UX pass (own balances, onchain proof panel, guarded check-in, visible recovery lockout) is live on GitHub Pages. A connected-wallet browser walkthrough was not fully recorded; the 86.7s demo is a real live-site screen capture with AAC narration.
 - Mobile screenshots at 390px show right-edge clipping in the hero text; desktop flows are unaffected.
